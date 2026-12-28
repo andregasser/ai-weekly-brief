@@ -1,7 +1,7 @@
 {
   "version": 1,
   "window_days": 30,
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-28",
   "methodology": {
     "principle": "Measure source contribution, not popularity. Metrics influence catalog maintenance and research effort, never automatic story ranking.",
     "counters": {
@@ -72,8 +72,8 @@
         "engineering",
         "builder_radar"
       ],
-      "observation_days": 21,
-      "last_observed": "2026-12-25",
+      "observation_days": 22,
+      "last_observed": "2026-12-28",
       "counters": {
         "items_seen": 146,
         "candidates": 1,
@@ -96,8 +96,8 @@
         "business_strategy",
         "engineering"
       ],
-      "observation_days": 21,
-      "last_observed": "2026-12-25",
+      "observation_days": 22,
+      "last_observed": "2026-12-28",
       "counters": {
         "items_seen": 54,
         "candidates": 1,
@@ -141,8 +141,8 @@
         "regulation",
         "engineering"
       ],
-      "observation_days": 29,
-      "last_observed": "2026-12-25",
+      "observation_days": 30,
+      "last_observed": "2026-12-28",
       "counters": {
         "items_seen": 111,
         "candidates": 6,
@@ -301,8 +301,8 @@
         "engineering",
         "builder_radar"
       ],
-      "observation_days": 28,
-      "last_observed": "2026-12-25",
+      "observation_days": 29,
+      "last_observed": "2026-12-28",
       "counters": {
         "items_seen": 160,
         "candidates": 10,
@@ -435,10 +435,10 @@
         "primary",
         "research"
       ],
-      "observation_days": 25,
-      "last_observed": "2026-12-22",
+      "observation_days": 26,
+      "last_observed": "2026-12-28",
       "counters": {
-        "items_seen": 50,
+        "items_seen": 51,
         "candidates": 0,
         "shortlisted": 0,
         "published": 0,
@@ -457,8 +457,8 @@
       "roles": [
         "primary"
       ],
-      "observation_days": 28,
-      "last_observed": "2026-12-25",
+      "observation_days": 29,
+      "last_observed": "2026-12-28",
       "counters": {
         "items_seen": 42,
         "candidates": 1,
@@ -549,8 +549,8 @@
         "engineering",
         "research"
       ],
-      "observation_days": 28,
-      "last_observed": "2026-12-25",
+      "observation_days": 29,
+      "last_observed": "2026-12-28",
       "counters": {
         "items_seen": 77,
         "candidates": 3,
@@ -571,8 +571,8 @@
       "roles": [
         "primary"
       ],
-      "observation_days": 28,
-      "last_observed": "2026-12-25",
+      "observation_days": 29,
+      "last_observed": "2026-12-28",
       "counters": {
         "items_seen": 28,
         "candidates": 2,
@@ -637,10 +637,10 @@
       "roles": [
         "independent_benchmarking"
       ],
-      "observation_days": 14,
-      "last_observed": "2026-12-25",
+      "observation_days": 15,
+      "last_observed": "2026-12-28",
       "counters": {
-        "items_seen": 35,
+        "items_seen": 36,
         "candidates": 3,
         "shortlisted": 1,
         "published": 1,
@@ -884,8 +884,8 @@
         "false_or_retracted": 0,
         "duplicate_only": 1
       },
-      "last_observed": "2026-12-25",
-      "observation_days": 21,
+      "last_observed": "2026-12-28",
+      "observation_days": 22,
       "notes": "Sep22 mandatory source sweep completed; mandatory status was a coverage floor only and conferred no editorial ranking priority."
     },
     "arXiv AI": {
@@ -906,9 +906,9 @@
         "builder_hits": 0,
         "false_or_retracted": 0
       },
-      "last_observed": "2026-12-25",
+      "last_observed": "2026-12-28",
       "notes": "Sep23 research-watch sweep found no fresh paper clearing novelty, reproducibility and decision-relevance gates.",
-      "observation_days": 18
+      "observation_days": 19
     },
     "arXiv Machine Learning": {
       "roles": [
@@ -928,8 +928,8 @@
         "false_or_retracted": 0,
         "duplicate_only": 16
       },
-      "last_observed": "2026-12-25",
-      "observation_days": 16,
+      "last_observed": "2026-12-28",
+      "observation_days": 17,
       "notes": "Sep23 research-watch sweep found no fresh paper clearing novelty, reproducibility and decision-relevance gates."
     },
     "GitHub Blog AI and ML": {
@@ -939,8 +939,8 @@
         "candidates": 1,
         "duplicate_only": 2
       },
-      "last_observed": "2026-12-25",
-      "observation_days": 16
+      "last_observed": "2026-12-28",
+      "observation_days": 17
     },
     "PyTorch Blog": {
       "roles": [],
@@ -948,23 +948,23 @@
         "items_seen": 35,
         "duplicate_only": 1
       },
-      "last_observed": "2026-12-25",
-      "observation_days": 16
+      "last_observed": "2026-12-28",
+      "observation_days": 17
     },
     "TechCrunch AI": {
       "roles": [
         "journalism"
       ],
       "counters": {
-        "items_seen": 240,
+        "items_seen": 246,
         "candidates": 3,
         "shortlisted": 2,
         "published": 2,
         "independent_confirmations": 2,
         "contrarian_hits": 2
       },
-      "last_observed": "2026-12-25",
-      "observation_days": 17,
+      "last_observed": "2026-12-28",
+      "observation_days": 18,
       "notes": "Sep23: corroborated Snorkel financing and supplied useful revenue-accounting context; did not override primary/Reuters evidence."
     },
     "Associated Press": {
@@ -1199,127 +1199,127 @@
       "counters": {
         "items_seen": 34
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Microsoft Research": {
       "counters": {
         "items_seen": 18
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Meta Engineering": {
       "counters": {
         "items_seen": 21
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "The Verge AI": {
       "counters": {
-        "items_seen": 128
+        "items_seen": 129
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Ars Technica AI": {
       "counters": {
         "items_seen": 102
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "MIT Technology Review AI": {
       "counters": {
         "items_seen": 39
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "IEEE Spectrum AI": {
       "counters": {
-        "items_seen": 48
+        "items_seen": 49
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Wired AI": {
       "counters": {
-        "items_seen": 83
+        "items_seen": 87
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "VentureBeat AI": {
       "counters": {
         "items_seen": 15
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "The Guardian AI": {
       "counters": {
-        "items_seen": 216
+        "items_seen": 228
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Financial Times AI": {
       "counters": {
-        "items_seen": 217
+        "items_seen": 222
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "404 Media": {
       "counters": {
-        "items_seen": 92
+        "items_seen": 93
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Platformer": {
       "counters": {
         "items_seen": 22
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "CNBC Technology": {
       "counters": {
-        "items_seen": 305
+        "items_seen": 309
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "BBC Technology": {
       "counters": {
-        "items_seen": 116
+        "items_seen": 119
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "NYT Technology": {
       "counters": {
-        "items_seen": 141
+        "items_seen": 144
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Simon Willison": {
       "counters": {
-        "items_seen": 106
+        "items_seen": 110
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Interconnects": {
       "counters": {
         "items_seen": 16
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "SemiAnalysis": {
       "counters": {},
@@ -1327,122 +1327,122 @@
     },
     "Latent Space": {
       "counters": {
-        "items_seen": 64
+        "items_seen": 65
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Import AI": {
       "counters": {
         "items_seen": 11
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "One Useful Thing": {
       "counters": {
         "items_seen": 5
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Understanding AI": {
       "counters": {
         "items_seen": 14
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "AI Snake Oil": {
       "counters": {
         "items_seen": 6
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Don't Worry About the Vase": {
       "counters": {
-        "items_seen": 25
+        "items_seen": 27
       },
-      "observation_days": 3,
-      "last_observed": "2026-12-25"
+      "observation_days": 4,
+      "last_observed": "2026-12-28"
     },
     "Marcus on AI": {
       "counters": {
-        "items_seen": 25
+        "items_seen": 26
       },
-      "observation_days": 3,
-      "last_observed": "2026-12-25"
+      "observation_days": 4,
+      "last_observed": "2026-12-28"
     },
     "ChinaTalk": {
       "counters": {
-        "items_seen": 38
+        "items_seen": 39
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Ahead of AI": {
       "counters": {
         "items_seen": 6
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Lil'Log": {
       "counters": {
         "items_seen": 0
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Andrej Karpathy": {
       "counters": {
         "items_seen": 1
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "LessWrong": {
       "counters": {
-        "items_seen": 150
+        "items_seen": 160
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "TLDR AI": {
       "counters": {
         "items_seen": 48
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "arXiv Computational Linguistics": {
       "counters": {
         "items_seen": 440
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "HF Daily Papers": {
       "counters": {
         "items_seen": 196
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "MIT News AI": {
       "counters": {
         "items_seen": 71
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Synced Review": {
       "counters": {
         "items_seen": 0
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "r/LocalLLaMA": {
       "counters": {
@@ -1462,204 +1462,204 @@
       "counters": {
         "items_seen": 130
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Azure Blog": {
       "counters": {
         "items_seen": 17
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Ollama Blog": {
       "counters": {
         "items_seen": 5
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "THE DECODER DE": {
       "counters": {
-        "items_seen": 135
+        "items_seen": 145
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "THE DECODER EN": {
       "counters": {
-        "items_seen": 138
+        "items_seen": 148
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "heise online": {
       "counters": {
-        "items_seen": 598
+        "items_seen": 628
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "t3n": {
       "counters": {
-        "items_seen": 270
+        "items_seen": 290
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "Google News DE/CH AI": {
       "counters": {
-        "items_seen": 584
+        "items_seen": 624
       },
-      "observation_days": 15,
-      "last_observed": "2026-12-25"
+      "observation_days": 16,
+      "last_observed": "2026-12-28"
     },
     "The Rundown AI": {
       "counters": {
         "items_seen": 0
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "Product Hunt": {
       "counters": {
-        "items_seen": 28
+        "items_seen": 37
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "GitHub Trending": {
       "counters": {
-        "items_seen": 15
+        "items_seen": 28
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "Codex Releases": {
       "counters": {
-        "items_seen": 10
+        "items_seen": 20
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "Claude Code Releases": {
       "counters": {
         "items_seen": 4
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "Gemini CLI Releases": {
       "counters": {
         "items_seen": 0
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "Ollama Releases": {
       "counters": {
         "items_seen": 3
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "Open WebUI Releases": {
       "counters": {
         "items_seen": 0
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "llama.cpp Releases": {
       "counters": {
-        "items_seen": 10
+        "items_seen": 20
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "Docker AI": {
       "counters": {
         "items_seen": 0
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "Microsoft Security": {
       "counters": {
         "items_seen": 4
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "GitHub Security": {
       "counters": {
         "items_seen": 1
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "AWS Security Bulletins": {
       "counters": {
         "items_seen": 1
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "UK NCSC": {
       "counters": {
         "items_seen": 0
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "OWASP GenAI": {
       "counters": {
         "items_seen": 0
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "Wiz Research": {
       "counters": {
         "items_seen": 2
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "Trail of Bits": {
       "counters": {
         "items_seen": 2
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "BleepingComputer": {
       "counters": {
-        "items_seen": 15
+        "items_seen": 20
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "SecurityWeek": {
       "counters": {
-        "items_seen": 10
+        "items_seen": 11
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "The Hacker News": {
       "counters": {
-        "items_seen": 38
+        "items_seen": 45
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     },
     "AI Incident Database": {
       "counters": {
-        "items_seen": 0
+        "items_seen": 40
       },
-      "observation_days": 1,
-      "last_observed": "2026-12-25"
+      "observation_days": 2,
+      "last_observed": "2026-12-28"
     }
   },
   "run_coverage": {
@@ -6431,6 +6431,423 @@
         "source": "heise online",
         "status": "ok",
         "items_seen": 40
+      },
+      {
+        "source": "t3n",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "Google News DE/CH AI",
+        "status": "ok",
+        "items_seen": 40
+      }
+    ],
+    "2026-12-28": [
+      {
+        "source": "OpenAI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Anthropic",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "Google DeepMind",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "Google AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "AWS Machine Learning",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "NVIDIA AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Hugging Face",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Mistral AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Artificial Analysis",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "arXiv AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "arXiv Machine Learning",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Google Research Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Microsoft Research",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Meta Engineering",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "NVIDIA Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "NVIDIA Developer Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "TechCrunch AI",
+        "status": "ok",
+        "items_seen": 6
+      },
+      {
+        "source": "The Verge AI",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "Ars Technica AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "MIT Technology Review AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "IEEE Spectrum AI",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "Wired AI",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "VentureBeat AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "The Guardian AI",
+        "status": "ok",
+        "items_seen": 12
+      },
+      {
+        "source": "Financial Times AI",
+        "status": "ok",
+        "items_seen": 5
+      },
+      {
+        "source": "404 Media",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "Platformer",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "CNBC Technology",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "BBC Technology",
+        "status": "ok",
+        "items_seen": 3
+      },
+      {
+        "source": "NYT Technology",
+        "status": "ok",
+        "items_seen": 3
+      },
+      {
+        "source": "Simon Willison",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "Interconnects",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "SemiAnalysis",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "Latent Space",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "Import AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "One Useful Thing",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Understanding AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "AI Snake Oil",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Don't Worry About the Vase",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "Marcus on AI",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "ChinaTalk",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "Ahead of AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Lil'Log",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Andrej Karpathy",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "LessWrong",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "The Rundown AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Product Hunt",
+        "status": "ok",
+        "items_seen": 9
+      },
+      {
+        "source": "GitHub Trending",
+        "status": "ok",
+        "items_seen": 13
+      },
+      {
+        "source": "TLDR AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "arXiv Computational Linguistics",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "HF Daily Papers",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "MIT News AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Synced Review",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "r/LocalLLaMA",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "Hacker News AI 100+ points",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "AWS Machine Learning Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Azure Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Codex Releases",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "Claude Code Releases",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Gemini CLI Releases",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Ollama Releases",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Open WebUI Releases",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "llama.cpp Releases",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "Docker AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "GitHub Blog AI and ML",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "PyTorch Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Ollama Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Microsoft Security",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "GitHub Security",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "AWS Security Bulletins",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "UK NCSC",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "OWASP GenAI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Wiz Research",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Trail of Bits",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "BleepingComputer",
+        "status": "ok",
+        "items_seen": 5
+      },
+      {
+        "source": "SecurityWeek",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "The Hacker News",
+        "status": "ok",
+        "items_seen": 7
+      },
+      {
+        "source": "AI Incident Database",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "THE DECODER DE",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "THE DECODER EN",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "heise online",
+        "status": "ok",
+        "items_seen": 30
       },
       {
         "source": "t3n",

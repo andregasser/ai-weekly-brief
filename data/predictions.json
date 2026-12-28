@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-28",
   "predictions": [
     {
       "id": "pred-kya-interoperability-2026-10",
@@ -1419,7 +1419,15 @@
           "url": "https://www.perplexity.ai/en-GB/hub/blog/escaping-space-part-i",
           "note": "Perplexity reports a mix of shipped fixes, optional strict modes, planned mitigations and documented limitations across affected vendors."
         }
-      ]
+      ],
+      "reviews": [
+        {
+          "date": "2026-12-28",
+          "note": "No retrieved vendor documentation establishes default HTTPS authority enforcement on a named SPACE platform by October 31.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-28"
     },
     {
       "id": "pred-un-ai-standards-process-2026-10",
@@ -1442,7 +1450,15 @@
           "url": "https://www.reuters.com/business/ai-leaders-brief-un-amid-warnings-technology-could-slip-beyond-human-control-2026-09-23/",
           "note": "UN discussion exposed both cooperation proposals and governance disagreement."
         }
-      ]
+      ],
+      "reviews": [
+        {
+          "date": "2026-12-28",
+          "note": "No retrieved evidence establishes an operational diplomatic standards process or incident channel by October 31.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-28"
     },
     {
       "prediction": "By 2026-10-10, OpenAI will either announce broader Decisions API availability with documented access conditions or the API will remain documented only as a limited preview.",
@@ -1638,7 +1654,15 @@
       "id": "pred-2026-10-03-610de9fcc249",
       "created": "2026-10-03",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-28",
+          "note": "No dated Apple documentation establishes the additional macOS Full Disk Access approval steps and affected versions by November 3.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-28"
     },
     {
       "prediction": "On or before 2026-10-23, at least one of Acer, ASUS, Dell, Gigabyte, HP or MSI will make a 64GB DGX Spark regularly orderable with a stated delivery or stock status.",
@@ -1678,7 +1702,15 @@
       "id": "pred-2026-10-03-6cc432d7af39",
       "created": "2026-10-03",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-28",
+          "note": "The supplied Meta excerpts establish neither initial Muse Home Link dispatch by October 31 nor a postponement.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-28"
     },
     {
       "prediction": "By 2027-03-31, Anthropic will award the first final Claude Frontier Deployed Engineer credentials following the workplace residency.",
@@ -1710,7 +1742,15 @@
       "id": "pred-2026-10-05-4aff121acb05",
       "created": "2026-10-05",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-28",
+          "note": "No dated evidence establishes whether the US ChatGPT image-generation advertising test began by October 31.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-28"
     },
     {
       "prediction": "By 2026-11-05, at least one independent team will publish a ThinkingBox reproduction with executable backend-state checks and repeated runs, rather than only restating the publisher's leaderboard.",
@@ -1781,7 +1821,15 @@
       "id": "pred-2026-10-06-cca86cdb811f",
       "created": "2026-10-06",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-28",
+          "note": "The available material does not establish public Beam weights, an Apache-2.0 license and a model card together by October 31.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-28"
     },
     {
       "prediction": "By 2026-11-06, OpenAI will publish explicit confirmation that EU text watermarking is active on at least one eligible ChatGPT or Codex output surface.",
@@ -1889,7 +1937,15 @@
       "id": "pred-2026-10-08-1735516b9cde",
       "created": "2026-10-08",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-28",
+          "note": "No qualifying d1 image or audio evaluation with a task set, procedure and aggregate results was retrieved for the November 5 deadline.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-28"
     },
     {
       "prediction": "By 2026-11-05, Cantwell's October 7 framework will remain without published legislative text requiring an independent compliance audit before covered frontier-model releases.",
@@ -2355,6 +2411,6 @@
     "open": 67,
     "progress": 1
   },
-  "last_daily_review": "2026-12-25",
-  "last_daily_review_note": "Reviewed 8 forecasts. Missing evidence leaves status unchanged."
+  "last_daily_review": "2026-12-28",
+  "last_daily_review_note": "Reviewed 7 forecasts. Missing evidence leaves status unchanged."
 }

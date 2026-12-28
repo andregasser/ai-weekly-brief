@@ -1210,6 +1210,38 @@
         "de": "briefings/2026-12-25-de.html",
         "en": "briefings/2026-12-25-en.html"
       }
+    },
+    {
+      "id": "tool-calling",
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "title": {
+        "de": "Funktionsaufrufe – Wer schaut für den KI-Assistenten im Kalender nach?",
+        "en": "Function calling – Who actually checks the calendar for an AI assistant?"
+      },
+      "summary": {
+        "de": "Bei einem Funktionsaufruf fordert das Modell die Anwendung auf, eine bestimmte Aufgabe auszuführen und das Ergebnis zurückzugeben.",
+        "en": "Function calling lets a model ask an application to perform a specific task and return the result."
+      },
+      "tags": [
+        "function-calling",
+        "agents",
+        "application-integration"
+      ],
+      "storylines": [],
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/function-calling/"
+      ],
+      "related_concepts": [],
+      "area": "agents",
+      "area_label": {
+        "de": "KI-Agenten",
+        "en": "AI agents"
+      },
+      "briefing": {
+        "de": "briefings/2026-12-28-de.html",
+        "en": "briefings/2026-12-28-en.html"
+      }
     }
   ]
 }

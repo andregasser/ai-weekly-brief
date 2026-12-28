@@ -14,7 +14,7 @@
         "NVLink Fusion sees little production adoption outside NVIDIA-centric systems",
         "NVIDIA retreats from third-party XPU integration"
       ],
-      "last_reviewed": "2026-12-25",
+      "last_reviewed": "2026-12-28",
       "evidence_updates": [
         {
           "date": "2026-09-09",
@@ -118,6 +118,11 @@
           "date": "2026-12-25",
           "note": "The benchmark’s use of NVIDIA GPUs provides no evidence about third-party accelerator integration through NVLink.",
           "sources": []
+        },
+        {
+          "date": "2026-12-28",
+          "note": "No new evidence addresses third-party accelerator integration into NVIDIA rack architecture.",
+          "sources": []
         }
       ]
     },
@@ -134,7 +139,7 @@
         "Customer-controlled agent telemetry remains a niche or pilot-only feature without meaningful enterprise production adoption",
         "Major providers retreat toward model-only refusals without exposing operational policy controls"
       ],
-      "last_reviewed": "2026-12-25",
+      "last_reviewed": "2026-12-28",
       "evidence_updates": [
         {
           "date": "2026-09-09",
@@ -289,6 +294,16 @@
             {
               "label": "AWS AgentCore policy and observability",
               "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "note": "The Vibe incident illustrates demand for customer-visible audit records, but the reporting establishes no new platform combining configurable runtime controls with customer-controlled telemetry.",
+          "sources": [
+            {
+              "label": "The Hacker News — sandbox audit limitations",
+              "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
             }
           ]
         }

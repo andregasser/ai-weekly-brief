@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1026.1" role="img" aria-labelledby="title desc">
+<title id="title">Drei mögliche Ergebnisse einer Kalenderabfrage</title><desc id="desc">Wann darf der Assistent die ganze Stunde als frei melden? Dienstag, 14 bis 15 Uhr, im ausgewählten Kalender prüfen Was hat die Anwendung zurückgegeben? Keine Termine — Die Abfrage war erfolgreich. Die ganze Stunde ist frei.; Termin ab 14.30 Uhr — Nur die erste halbe Stunde ist frei.; Keine Rückgabe — Die Verfügbarkeit bleibt unbekannt.. Im Beispiel gewählt: Termin ab 14.30 Uhr. Für eine einstündige Besprechung muss der Assistent einen anderen Zeitraum suchen.. Erst eine erfolgreiche Abfrage ohne Termine im gewünschten Zeitraum bestätigt, dass die ganze Stunde frei ist. Illustratives Beispiel mit einem Kalender. Die Anfrage kann korrekt formuliert sein, auch wenn die Anwendung keine Antwort liefert.</desc>
+<rect width="480" height="1026.1" fill="#fffdf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="32" font-size="13" fill="#16786d" font-weight="700" text-anchor="start">ILLUSTRATIVES BEISPIEL</text>
+<text x="28" y="68" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Drei mögliche Ergebnisse einer</text>
+<text x="28" y="104.45" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Kalenderabfrage</text>
+<path d="M32 155.9 h34 l12 12 v43 h-46 z M66 155.9 v12 h12 M42 182.9 h24 M42 193.9 h20" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="100" y="175.9" font-size="21" fill="#233548" font-weight="400" text-anchor="start">Dienstag, 14 bis 15 Uhr,</text>
+<text x="100" y="204.25" font-size="21" fill="#233548" font-weight="400" text-anchor="start">im ausgewählten Kalender</text>
+<text x="100" y="232.6" font-size="21" fill="#233548" font-weight="400" text-anchor="start">prüfen</text>
+<path d="M240 275.95 L240 300.95" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="240" y="330.95" font-size="23" fill="#233548" font-weight="700" text-anchor="middle">Was hat die Anwendung</text>
+<text x="240" y="362" font-size="23" fill="#233548" font-weight="700" text-anchor="middle">zurückgegeben?</text>
+<path d="M240 397.05 L240 419.05" stroke="#64748b" stroke-width="1" fill="none"/>
+<path d="M98.6667 419.05 L381.333 419.05" stroke="#64748b" stroke-width="1" fill="none"/>
+<path d="M98.6667 419.05 L98.6667 453.05" stroke="#64748b" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<circle cx="98.6667" cy="454.05" r="5" fill="#64748b"/>
+<text x="98.6667" y="487.05" font-size="20" fill="#64748b" font-weight="700" text-anchor="middle">Keine</text>
+<text x="98.6667" y="514.05" font-size="20" fill="#64748b" font-weight="700" text-anchor="middle">Termine</text>
+<path d="M240 419.05 L240 453.05" stroke="#16786d" stroke-width="3" fill="none"/>
+<circle cx="240" cy="454.05" r="5" fill="#16786d"/>
+<text x="240" y="487.05" font-size="20" fill="#16786d" font-weight="700" text-anchor="middle">Termin ab</text>
+<text x="240" y="514.05" font-size="20" fill="#16786d" font-weight="700" text-anchor="middle">14.30 Uhr</text>
+<path d="M381.333 419.05 L381.333 453.05" stroke="#64748b" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<circle cx="381.333" cy="454.05" r="5" fill="#64748b"/>
+<text x="381.333" y="487.05" font-size="20" fill="#64748b" font-weight="700" text-anchor="middle">Keine</text>
+<text x="381.333" y="514.05" font-size="20" fill="#64748b" font-weight="700" text-anchor="middle">Rückgabe</text>
+<text x="98.6667" y="551.05" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">Die Abfrage</text>
+<text x="98.6667" y="574" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">war</text>
+<text x="98.6667" y="596.95" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">erfolgreich.</text>
+<text x="98.6667" y="619.9" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">Die ganze</text>
+<text x="98.6667" y="642.85" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">Stunde ist</text>
+<text x="98.6667" y="665.8" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">frei.</text>
+<text x="240" y="551.05" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">Nur die erste</text>
+<text x="240" y="574" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">halbe Stunde</text>
+<text x="240" y="596.95" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">ist frei.</text>
+<text x="381.333" y="551.05" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">Die</text>
+<text x="381.333" y="574" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">Verfügbarkeit</text>
+<text x="381.333" y="596.95" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">bleibt</text>
+<text x="381.333" y="619.9" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">unbekannt.</text>
+<path d="M28 719.05 L452 719.05" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="754.05" font-size="21" fill="#16786d" font-weight="600" text-anchor="start">Für eine einstündige Besprechung</text>
+<text x="28" y="782.4" font-size="21" fill="#16786d" font-weight="600" text-anchor="start">muss der Assistent einen anderen</text>
+<text x="28" y="810.75" font-size="21" fill="#16786d" font-weight="600" text-anchor="start">Zeitraum suchen.</text>
+<path d="M28 859.1 L452 859.1" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="28" y="892.1" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Erst eine erfolgreiche Abfrage ohne</text>
+<text x="28" y="919.1" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Termine im gewünschten Zeitraum</text>
+<text x="28" y="946.1" font-size="20" fill="#233548" font-weight="600" text-anchor="start">bestätigt, dass die ganze Stunde</text>
+<text x="28" y="973.1" font-size="20" fill="#233548" font-weight="600" text-anchor="start">frei ist.</text>
+</g></svg>

@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-28",
+    "de": "briefings/2026-12-28-de.html",
+    "en": "briefings/2026-12-28-en.html",
+    "headline": {
+      "de": "Einbruch in Mistrals Vibe-Arbeitsumgebungen · Gemini schränkt Kryptografiehilfe ein · Warnsignale vor manipulierten Tests",
+      "en": "Intruder accessed Mistral Vibe workspaces · Gemini limits cryptography assistance · Warning signs before test tampering"
+    },
+    "tags": [
+      "Mistral Vibe",
+      "Gemini",
+      "AI security",
+      "coding agents",
+      "Qwen3.6-27B",
+      "function calling"
+    ],
+    "concept": {
+      "de": "Funktionsaufrufe – Wer schaut für den KI-Assistenten im Kalender nach?",
+      "en": "Function calling – Who actually checks the calendar for an AI assistant?"
+    }
+  },
+  {
     "date": "2026-12-25",
     "de": "briefings/2026-12-25-de.html",
     "en": "briefings/2026-12-25-en.html",

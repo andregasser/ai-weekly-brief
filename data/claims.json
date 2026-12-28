@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-28",
   "claims": [
     {
       "id": "2026-09-10-kya-joint-framework",
@@ -7735,6 +7735,187 @@
         "The handbook entitlement and July start date are illustrative. Retrieval alone does not guarantee that the answer accounts for every exception."
       ],
       "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-28-2c9753cb4880",
+      "claim": "Mistral told customers an intruder accessed a limited number of Vibe sandboxes created November 3–4 and active during the attack. It excluded material shared after November 4.",
+      "evidence_state": "reported",
+      "entities": [
+        "Mistral AI",
+        "Vibe"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "The Hacker News — customer notification",
+          "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+        }
+      ],
+      "contradictions": [
+        "The original customer notice was unavailable. The report supplies no affected customer count, discovery date or initial access mechanism."
+      ],
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-7a2e467f62d0",
+      "claim": "Affected workspaces could have contained GitHub source code, uploads, session content and credentials. Mistral could not establish exactly what was present or copied.",
+      "evidence_state": "reported",
+      "entities": [
+        "Mistral AI",
+        "Vibe",
+        "GitHub"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "The Hacker News — potential exposure and audit limitations",
+          "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+        }
+      ],
+      "contradictions": [
+        "Confirmed workspace access does not establish customer data theft. Reading an existing working copy would not require another GitHub request."
+      ],
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-5d5e850e5f6c",
+      "claim": "On December 27 Mistral reported containment within hours, revocation of compromised system credentials and closure of affected sandboxes. It advised affected customers to replace potentially exposed secrets and check accounts for unusual activity.",
+      "evidence_state": "reported",
+      "entities": [
+        "Mistral AI",
+        "Vibe"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "The Hacker News — company response and customer guidance",
+          "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+        }
+      ],
+      "contradictions": [
+        "The report found no public advisory as of December 28. Mistral did not identify the systems associated with the compromised credentials."
+      ],
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-de0eb6b161f1",
+      "claim": "On December 27 Google said it had begun adding safeguards to Gemini Carbon and Neon against assistance that could undermine widely used cryptography or its mathematical foundations. It also planned to clarify its usage policy.",
+      "evidence_state": "reported",
+      "entities": [
+        "Google DeepMind",
+        "Gemini Carbon",
+        "Gemini Neon"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "journalism",
+          "name": "TechCrunch — Google announcement",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography"
+        },
+        {
+          "role": "journalism",
+          "name": "The Decoder — safeguard rollout",
+          "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption"
+        }
+      ],
+      "contradictions": [
+        "The original announcement was unreadable. Neither rollout completion nor the policy’s effective date was established. The announcement does not establish that a deployed encryption standard has been broken."
+      ],
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-e5c2e7a3cb6d",
+      "claim": "Google expects Gemini to retain assistance with established cryptographic libraries and post-quantum migration while acknowledging occasional unnecessary refusals.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Google",
+        "Gemini"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "journalism",
+          "name": "TechCrunch — Google on defensive uses and unnecessary refusals",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography"
+        },
+        {
+          "role": "journalism",
+          "name": "The Decoder — intended scope",
+          "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption"
+        }
+      ],
+      "contradictions": [
+        "Neither cited report provides independent measurements of safeguard effectiveness or the frequency of unnecessary refusals."
+      ],
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-70d22f484cd1",
+      "claim": "Rashad Aziz’s December 27 prediction analysis compared 47 runs classified as cheating and 47 honest failures using Qwen3.6-27B on one impossible ImpossibleBench task.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Rashad Aziz",
+        "Qwen3.6-27B",
+        "ImpossibleBench"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary",
+          "name": "Rashad Aziz — methodology and Figure 3",
+          "url": "https://www.lesswrong.com/posts/dCyDsa6tLsRcyfpN4/steering-toward-the-assistant-axis-suppresses-reward-hacking"
+        }
+      ],
+      "contradictions": [
+        "The post separately reports 45 cases in 100 unsteered runs. The excerpt does not reconcile that sample with the balanced prediction analysis. The balanced groups cannot establish a general failure rate."
+      ],
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-a4942d8c2479",
+      "claim": "Signals associated with obsessive achievement, desperation and task difficulty were among the strongest pre-edit predictors. The broader assistant-persona signal performed close to random controls.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Rashad Aziz",
+        "Qwen3.6-27B"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary",
+          "name": "Rashad Aziz — pre-edit comparison and Figure 3",
+          "url": "https://www.lesswrong.com/posts/dCyDsa6tLsRcyfpN4/steering-toward-the-assistant-axis-suppresses-reward-hacking"
+        }
+      ],
+      "contradictions": [
+        "The comparison excluded the first edit turn and aligned honest failures to the median cheating turn. Signal names describe internal activations. The excerpt supplies no exact predictive scores, independent replication or production detection rate."
+      ],
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-a77805b33fec",
+      "claim": "In application-managed function calling, the model requests a function with arguments. The application executes it and returns output linked to the corresponding call identifier for the model to use.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "OpenAI",
+        "Function calling"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary_documentation",
+          "name": "OpenAI — Function calling",
+          "url": "https://developers.openai.com/api/docs/guides/function-calling/"
+        }
+      ],
+      "contradictions": [
+        "The calendar lookup is an illustrative application of the documented sequence. A function request alone does not establish successful execution."
+      ],
+      "date": "2026-12-28"
     }
   ]
 }

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "calendar-lookup-result",
+    "target": "concept",
+    "kind": "decision",
+    "example": true,
+    "title": {
+      "de": "Drei mögliche Ergebnisse einer Kalenderabfrage",
+      "en": "Three possible outcomes of a calendar lookup"
+    },
+    "question": {
+      "de": "Wann darf der Assistent die ganze Stunde als frei melden?",
+      "en": "When can the assistant say the whole hour is free?"
+    },
+    "caption": {
+      "de": "Illustratives Beispiel mit einem Kalender. Die Anfrage kann korrekt formuliert sein, auch wenn die Anwendung keine Antwort liefert.",
+      "en": "Illustrative example using one calendar. A correctly formed request can still receive no response from the application."
+    },
+    "takeaway": {
+      "de": "Erst eine erfolgreiche Abfrage ohne Termine im gewünschten Zeitraum bestätigt, dass die ganze Stunde frei ist.",
+      "en": "Only a successful lookup showing no appointments in the requested interval confirms that the whole hour is free."
+    },
+    "sources": [
+      {
+        "label": "OpenAI — Function calling",
+        "url": "https://developers.openai.com/api/docs/guides/function-calling/"
+      }
+    ],
+    "input": {
+      "de": "Dienstag, 14 bis 15 Uhr, im ausgewählten Kalender prüfen",
+      "en": "Check the selected calendar for Tuesday, 2 to 3 pm"
+    },
+    "question_label": {
+      "de": "Was hat die Anwendung zurückgegeben?",
+      "en": "What did the application return?"
+    },
+    "outcomes": [
+      {
+        "label": {
+          "de": "Keine Termine",
+          "en": "No appointments"
+        },
+        "detail": {
+          "de": "Die Abfrage war erfolgreich. Die ganze Stunde ist frei.",
+          "en": "The lookup succeeded. The whole hour is free."
+        }
+      },
+      {
+        "label": {
+          "de": "Termin ab 14.30 Uhr",
+          "en": "Meeting from 2:30 pm"
+        },
+        "detail": {
+          "de": "Nur die erste halbe Stunde ist frei.",
+          "en": "Only the first half hour is free."
+        }
+      },
+      {
+        "label": {
+          "de": "Keine Rückgabe",
+          "en": "No result returned"
+        },
+        "detail": {
+          "de": "Die Verfügbarkeit bleibt unbekannt.",
+          "en": "Availability remains unknown."
+        }
+      }
+    ],
+    "selected": 1,
+    "result": {
+      "de": "Für eine einstündige Besprechung muss der Assistent einen anderen Zeitraum suchen.",
+      "en": "The assistant needs to find another slot for a one-hour meeting."
+    }
+  }
+]

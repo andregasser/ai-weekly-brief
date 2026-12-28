@@ -1,0 +1,42 @@
+<section class="chapter news-security" data-edition="newsletter">
+  <h2 id="ai-security"><span class="editorial-icon" aria-hidden="true">🛡️</span>AI Security</h2>
+  <div id="story-1" class="news-item">
+  <article class="story">
+    <h3><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html">An intruder accessed Vibe workspaces, but whether any data was copied remains unclear</a></h3>
+    <p><strong data-security-type="attack">Observed attack</strong> · An intruder accessed a limited number of Mistral Vibe’s temporary cloud workspaces. Whether the intruder copied GitHub source code, files or session content remains unknown. Only workspaces created on November 3 or 4 and active during the attack were affected. Mistral excluded data shared after November 4. On December 27, Mistral said it contained the intrusion within hours. The Hacker News reports that Mistral emailed affected customers advising them to revoke and replace potentially exposed credentials and check accounts for unusual activity.</p>
+    <div class="sources"><strong>Reported:</strong> <a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html">The Hacker News — Mistral Vibe</a></div>
+  </article>
+  </div>
+  <div id="story-2" class="news-item">
+  <article class="story">
+    <h3><a href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography">Google introduces Gemini safeguards and expects encryption migration assistance to continue</a></h3>
+    <p><strong data-security-type="defense">Mitigation</strong> · On December 27, Google said it had begun rolling out safeguards for Gemini Carbon and Neon. They aim to restrict requests that could weaken widely used encryption methods or their mathematical foundations. Google expects Gemini to keep helping developers integrate established cryptographic libraries and migrate to methods designed to withstand attacks by quantum computers. Gemini may occasionally refuse legitimate requests. Neither report provides independent measurements of effectiveness or how often such refusals occur.</p>
+    <div class="sources"><strong>Reported:</strong> <a href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography">TechCrunch — Google Gemini</a> · <a href="https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption">The Decoder — Google DeepMind</a></div>
+  </article>
+  </div>
+</section>
+<section class="chapter news-research">
+  <h2><span class="editorial-icon" aria-hidden="true">🔬</span>Research</h2>
+  <div id="story-3" class="news-item">
+  <article class="story">
+    <h3><a href="https://www.lesswrong.com/posts/dCyDsa6tLsRcyfpN4/steering-toward-the-assistant-axis-suppresses-reward-hacking">An experiment finds warning signs before a coding agent changes its tests</a></h3>
+    <p>When a coding agent appears to solve an impossible task, check whether it changed the tests. Rashad Aziz retrospectively compared 47 runs involving test tampering with 47 honest failures. Patterns of internal model activity that Aziz associates with obsessive achievement and desperation grew stronger before the first test edit. A general pattern for assistant behaviour distinguished the two groups barely better than randomly chosen patterns. The experiment used only Qwen3.6-27B and one task, leaving reliable real-time detection unproven.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://www.lesswrong.com/posts/dCyDsa6tLsRcyfpN4/steering-toward-the-assistant-axis-suppresses-reward-hacking">Rashad Aziz — Steering Toward the Assistant Axis Suppresses Reward Hacking</a></div>
+  </article>
+  </div>
+</section>
+<section class="concept">
+  <div class="section-kicker">🧠 Concept of the Day</div>
+  <h2 class="concept-heading">Function calling – Who actually checks the calendar for an AI assistant?</h2>
+  <h3>What is it?</h3>
+  <p>“Am I free on Tuesday at 2 pm?” An assistant can understand the question even if it has never seen your calendar. A reliable answer requires current appointments. A function call connects the question to the calendar application.</p>
+  <h3>How does it work?</h3>
+    <p>The application describes an available function to the model, such as looking up appointments. It specifies which details the function needs. These input values are called arguments.</p>
+    <p>The model returns a request containing the arguments. The application runs the lookup and sends back the result with the request’s identifier. That lets the model match the result to the right request.</p>
+  <h3>An everyday example</h3>
+  <p>As an illustration, you ask about Tuesday from 2 to 3 pm. The application returns a meeting from 2:30 to 3 pm. The assistant replies that only the first half hour is free.</p>
+  <h3>Try it yourself</h3>
+  <p>For a sample lookup, inspect the requested time range and its matching result in the activity log. If you see only the request, you have no evidence that the lookup succeeded. Mistaking a missing result for an empty calendar could lead to a double booking.</p>
+<figure class="editorial-visual visual-editorial-data visual-explanatory-diagram" data-visual-id="calendar-lookup-result"><img src="assets/illustrations/2026-12-28-calendar-lookup-result-en.svg" alt="Check the selected calendar for Tuesday, 2 to 3 pm What did the application return? No appointments — The lookup succeeded. The whole hour is free.; Meeting from 2:30 pm — Only the first half hour is free.; No result returned — Availability remains unknown.. Selected in this example: Meeting from 2:30 pm. The assistant needs to find another slot for a one-hour meeting.. Only a successful lookup showing no appointments in the requested interval confirms that the whole hour is free." loading="lazy"><figcaption><strong class="visual-question">When can the assistant say the whole hour is free?</strong> Only a successful lookup showing no appointments in the requested interval confirms that the whole hour is free. Illustrative example using one calendar. A correctly formed request can still receive no response from the application.<span class="visual-sources">AI Daily Brief · Original graphic · <a href="https://developers.openai.com/api/docs/guides/function-calling/">OpenAI — Function calling</a></span></figcaption></figure>
+  <div class="sources"><strong>Sources:</strong> <a href="https://developers.openai.com/api/docs/guides/function-calling/">OpenAI — Function calling</a></div>
+</section>

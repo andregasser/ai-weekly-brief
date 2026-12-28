@@ -389,9 +389,14 @@
           "date": "2026-12-22",
           "note": "No new disaggregated serving measurements were retrieved.",
           "sources": []
+        },
+        {
+          "date": "2026-12-28",
+          "note": "No new Dynamo disaggregation measurement was available.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-12-22"
+      "last_reviewed": "2026-12-28"
     },
     {
       "id": "builder-deepseek-v41-flash",
@@ -916,9 +921,19 @@
               "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "note": "Ling 3.3 Flash has an independent quality score but lacks the task cost and duration needed for this comparison.",
+          "sources": [
+            {
+              "label": "Artificial Analysis — Ling 3.3 Flash",
+              "url": "https://artificialanalysis.ai/models/ling-3-3-flash"
+            }
+          ]
         }
       ],
-      "last_reviewed": "2026-12-22"
+      "last_reviewed": "2026-12-28"
     },
     {
       "id": "builder-agent-dual-monitoring",
@@ -980,9 +995,19 @@
               "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss"
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "note": "The coding-agent experiment supports tracking actual test edits alongside model signals, although it establishes no production detection rate.",
+          "sources": [
+            {
+              "label": "Rashad Aziz — coding-agent experiment",
+              "url": "https://www.lesswrong.com/posts/dCyDsa6tLsRcyfpN4/steering-toward-the-assistant-axis-suppresses-reward-hacking"
+            }
+          ]
         }
       ],
-      "last_reviewed": "2026-12-22"
+      "last_reviewed": "2026-12-28"
     },
     {
       "id": "builder-biomolecular-kernel-repro",
@@ -1056,9 +1081,14 @@
           "date": "2026-12-25",
           "note": "No relevant independent performance reproduction was supplied.",
           "sources": []
+        },
+        {
+          "date": "2026-12-28",
+          "note": "No relevant independent reproduction or performance measurement was supplied.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-12-25"
+      "last_reviewed": "2026-12-28"
     },
     {
       "id": "builder-agentcore-v2-runtime",
@@ -1121,9 +1151,14 @@
           "date": "2026-12-22",
           "note": "AWS's evaluation tutorial supplies no matched Runtime V2 results.",
           "sources": []
+        },
+        {
+          "date": "2026-12-28",
+          "note": "No comparable AgentCore Runtime V2 workload measurements were available.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-12-22"
+      "last_reviewed": "2026-12-28"
     },
     {
       "id": "builder-qwen38-omni-budget-harness",
@@ -1187,9 +1222,14 @@
           "date": "2026-12-22",
           "note": "No new Qwen multimodal budget measurements were retrieved.",
           "sources": []
+        },
+        {
+          "date": "2026-12-28",
+          "note": "No new Qwen3.8 Omni multimodal budget measurements were retrieved.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-12-22"
+      "last_reviewed": "2026-12-28"
     },
     {
       "id": "builder-agent-egress-canary",
@@ -1258,9 +1298,19 @@
               "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss"
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "note": "The Vibe report provides no evidence about outbound network controls or the effectiveness of a default-deny test.",
+          "sources": [
+            {
+              "label": "The Hacker News — Vibe incident",
+              "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+            }
+          ]
         }
       ],
-      "last_reviewed": "2026-12-22"
+      "last_reviewed": "2026-12-28"
     },
     {
       "id": "builder-agent-egress-authority-canary",
@@ -1307,9 +1357,14 @@
           "date": "2026-12-22",
           "note": "The preliminary incident account does not identify which network authorization checks failed.",
           "sources": []
+        },
+        {
+          "date": "2026-12-28",
+          "note": "No new evidence establishes a change in hostname-authority validation or a relevant test result.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-12-22"
+      "last_reviewed": "2026-12-28"
     }
   ]
 }

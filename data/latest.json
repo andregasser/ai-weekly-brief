@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-25",
-  "de": "briefings/2026-12-25-de.html",
-  "en": "briefings/2026-12-25-en.html",
-  "updated_at": "2026-12-25T21:41:09.216905+00:00",
+  "date": "2026-12-28",
+  "de": "briefings/2026-12-28-de.html",
+  "en": "briefings/2026-12-28-en.html",
+  "updated_at": "2026-12-28T06:02:01.093255+00:00",
   "layout": "newsletter",
   "headline": {
-    "de": "Opus führt im 48-Stunden-Test · Deep Java Library schliesst Lücke beim Modellimport · GitHub nutzt frühere Datenbankabfragen",
-    "en": "Opus leads a 48-hour test · Deep Java Library fixes model import flaw · GitHub reuses database queries"
+    "de": "Einbruch in Mistrals Vibe-Arbeitsumgebungen · Gemini schränkt Kryptografiehilfe ein · Warnsignale vor manipulierten Tests",
+    "en": "Intruder accessed Mistral Vibe workspaces · Gemini limits cryptography assistance · Warning signs before test tampering"
   }
 }
