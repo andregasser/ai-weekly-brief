@@ -46,7 +46,7 @@ const hasIllustration = !!covers[date]?.illustration;
           }
           const stories = page.locator('.news-item .story');
           const total = await stories.count();
-          assert.ok(total >= 3 && total <= 16);
+          assert.ok(total >= 2 && total <= 16);
           assert.ok(await stories.evaluateAll(items => items.every(item =>
             item.querySelector('h3 a')?.href === item.querySelector('.sources a').href)));
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

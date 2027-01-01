@@ -57,7 +57,7 @@ Every run can combine several explicit passes:
 
 Daily editions open with the first relevant section below the date and reading time.
 Each development appears once, with its title linked to the best verified source.
-Choose the section by the main consequence for the reader. All eight are optional.
+Choose the section by the main consequence for the reader. All nine are optional.
 
 | German | English | What belongs here |
 | --- | --- | --- |
@@ -68,10 +68,11 @@ Choose the section by the main consequence for the reader. All eight are optiona
 | Forschung | Research | Study results explained through practical examples |
 | Business & Politik | Business & Policy | Deals, investments, company strategy and regulation |
 | Lesenswert | Worth Reading | Perspectives from interviews, essays and reports |
+| Neu entdeckt | New Discoveries | Up to two overlooked tools, demos or automations with dated evidence from the last 14 days |
 | Quick Links | Quick Links | Standalone resources that need only a short explanation |
 
-Select 3–16 verified events by reader value. Three strong stories are enough on
-a quiet day. Fewer than three keep the previous edition online. Lead with a consequence that
+Select 2–16 verified events by reader value. A short edition needs two distinct
+headline topics and a supporting claim for each story. Fewer than two keep the previous edition online. Lead with a consequence that
 changes a familiar task or a result worth sharing. Use a title of at most
 16 words and one paragraph, usually 35–65 words, at most 90. Quick links
 have up to 30 words. Keep concrete examples, attribution and limitations together.
@@ -170,7 +171,7 @@ automation/local_daily.sh
 
 The last command uses live feeds and Codex quota. It creates an isolated copy of the local project files, prints its path and leaves the result there for inspection. No push occurs. Keep the run referenced by `.ai-daily/latest` when cleaning up old diagnostics. An existing valid edition for the Zurich date is skipped.
 
-Each phase runs in a fresh, read-only [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) session. The CLI selects its default OpenAI model. Only research and independent review enable live search. Research shortlists events from supplied material and skips search when excerpts suffice. It may batch material evidence gaps into one web call. Independent review checks the entire draft against supplied excerpts first. It skips search when those suffice and may batch unresolved material gaps or conflicts into one separate web call. Unsupported material claims still block approval. Both rechecks run with search disabled. These limits are prompt guidance. Check the actual counts in each stage’s `web_searches` metric. Python retrieves newly cited pages and rejects unavailable evidence. A schema repair or an editorial repair uses the first repair slot. The editorial budget is 30 minutes. Missing ChatGPT authentication, CLI errors, malformed output and failed checks stop publication.
+Each phase runs in a fresh, read-only [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) session. The CLI selects its default OpenAI model. Only research and independent review enable live search. Research shortlists events from supplied material and skips search when excerpts suffice. Preparation sets the research search budget from the retrieved evidence. The editor batches unresolved questions and may use up to three web calls on thin days. Independent review checks the entire draft against supplied excerpts first. It skips search when those suffice and may batch unresolved material gaps or conflicts into one separate web call. Unsupported material claims still block approval. Both rechecks run with search disabled. These limits are prompt guidance. Check the actual counts in each stage’s `web_searches` metric. Python retrieves newly cited pages and rejects unavailable evidence. A schema repair or an editorial repair uses the first repair slot. The editorial budget is 30 minutes. Missing ChatGPT authentication, CLI errors, malformed output and failed checks stop publication.
 
 The daily runner shares a SQLite cache across preparation, research and review. Article downloads are limited to 3,000,000 bytes and excerpts to 5,000 characters. Successful excerpts are reused by URL until local midnight. RSS feeds are fetched afresh. After a 403 the URL pauses for 30 minutes. A 429 pauses new requests to the host for 30 minutes. Two failures or one rate limit within six hours flag a host for lower retrieval priority and alert the research and review prompts. Successful retrieval clears earlier failures for that URL. Mandatory checks keep priority. Up to a quarter of remaining feed slots (maximum three) prioritize independent journalism and counterevidence from distinct accessible hosts. Up to six of the 100 local candidates and four distinct hosts within the 36 initial page requests are prioritised for AI security, counting security reporting already selected. Unused capacity returns to other topics. Up to six further slots prioritise tools, coding agents, local models, experiments, workflows and transferable field reports. Remaining slots follow score and availability with a small preference for source variety. Long pages retain their opening and up to two passages about methods, limitations, results or security fixes and exposure. Artificial Analysis excerpts can retain up to three passages on methodology, cost and speed. A […] marks gaps within the same 5,000-character limit.
 
@@ -204,6 +205,30 @@ places go to the strongest leads for possible verification. Each research pick
 must explain a concrete reason to share, try, reconsider a technical limit,
 save time or money, revisit an expectation or respond to a security risk.
 The independent review checks the final story against the evidence.
+
+**Coverage and quiet days.** The first window starts at the earlier of the last
+edition timestamp and 24 hours ago. A missing timestamp gives 48 hours. Fewer
+than 50 shortlisted leads or eight direct, normal-priority leads extends a
+short window to 48 hours. Longer gaps remain covered. Up to eight additional
+unpublished leads from the last 72 hours can compete with at least 50 points.
+Selected project feeds and the latest local feed snapshot from each of the
+previous 14 days can supply overlooked projects. Delete old run directories
+only if their snapshots are no longer needed. The archive contributes leads
+only. Every selected source still needs a successful retrieval and review.
+
+The research prompt permits one batched search when at least eight candidates
+have article text and six of those score at least 50 without a previous match.
+It permits two with three to five such leads and three when either fewer than
+eight have text or fewer than three qualify. These are ceilings, never quotas.
+Independent review retains its own single-call budget.
+
+Google News links are resolved when the feed exposes an article on the
+publisher domain or the same headline appears in a direct feed. Unresolved
+links remain discovery leads. For up to six public repositories the collector
+checks [GitHub releases](https://docs.github.com/en/rest/releases/releases) and,
+when necessary for a repository, the [latest commit](https://docs.github.com/en/rest/commits/commits).
+These additional read-only requests need no key. A commit dates a change
+only. Failed lookups confer no date. The writer still needs a verified source.
 
 **Feed counts.** Python counts one result per configured feed, including
 successful feeds with no new items. A failed article download or a failure
@@ -262,7 +287,9 @@ because the edition already exists do not produce another report.
   coverage gaps, source counts and final editorial approval. During a full
   revision the preceding decisions remain in `selection-before-revision.json`.
 - `selection.md` summarises the funnel, lists all shortlisted items in actual
-  rank order and explains their scores. It separates editorial misses at 70+
+  rank order and explains their scores. It shows the Zurich time window,
+  extensions, carry-over, retrieval problems, GitHub checks, search budget,
+  rejection counts and five further misses below 70 points. It separates editorial misses at 70+
   raw points from strong leads excluded by budget. Source statistics credit
   the feed that suggested a lead. The history counts days with approved
   leads from that feed across the preceding 14 calendar days, using the
@@ -333,7 +360,7 @@ surfaces and ice-blue links. A compact masthead shows the date and estimated
 reading time (200 words per minute). The first section carries
 `data-edition="newsletter"`. Story numbering spans all visible sections.
 Each `#story-N` heading links to the first cited source. The archive and
-browser tab use the translated three-topic `headline` as metadata.
+browser tab use the translated `headline` with two topics for short editions and three otherwise.
 
 `assets/editorial.js` places any cover graphic with the first item.
 Historical editions retain their opening covers, links, decks and

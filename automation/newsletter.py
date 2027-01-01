@@ -27,12 +27,19 @@ SECTIONS = {
                         "acquisitions, investments, strategy, regulation and policy decisions affecting AI"),
     "reads": Section(2, "💡 Lesenswert", "💡 Worth Reading",
                      "a distinctive perspective from an interview, essay or report"),
+    "discoveries": Section(2, "🔭 Neu entdeckt", "🔭 New Discoveries",
+                           "overlooked runnable tools, demos or automations from the past 14 days"),
     "quick": Section(5, "⚡ Quick Links", "⚡ Quick Links",
                      "a useful standalone link whose value fits in 30 words without losing context"),
 }
 
 SECTION_GUIDE = """Choose one category per event by its main consequence. Use these keys in order.
 Omit quiet sections. Limits are ceilings. Never repeat a story as a quick link.
+Consider discoveries even on busy days. A new release belongs in tools. Use discoveries
+for an overlooked project with documented activity in the last 14 days and a concrete
+task, input and observable benefit. Prefer free, open-source or self-hosted projects.
+Avoid ads, routine tutorials, repeated projects, and implying an older project just launched.
+Keep discoveries in that section even after editing. Omit it if nothing stands out.
 """ + "\n".join(f"- {kind} (up to {section.limit}) {section.scope}"
                for kind, section in SECTIONS.items()) + """
 A model release belongs in models, a runner for that model in tools, a team's rollout in
@@ -43,7 +50,7 @@ from completed ones. Use original filings, decisions or announcements where avai
 """
 
 
-MIN_STORIES, MAX_STORIES = 3, 16
+MIN_STORIES, MAX_STORIES = 2, 16
 READER_VALUES = {
     "share": "What specific news would you send to a colleague, and why?",
     "try": "What can someone try today?",
@@ -59,8 +66,8 @@ Research needs a practical example. Skip niche vertical products and internal ro
 unless the result transfers to a familiar task. No quotas. Require a specific answer to
 at least one question per story, including quick links.
 """ + "\n".join(f"- {key}: {question}" for key, question in READER_VALUES.items()) + """
-Require an actual new development, decision, credible finding or concrete risk in the
-coverage window. A fresh tutorial, a newly published example of an existing feature,
+Require a new development, decision, credible finding or concrete risk in the
+coverage window. Allow only the stated exceptions for unpublished carry-over and dated discoveries. A fresh tutorial, a newly published example of an existing feature,
 a routine API call or a product-specific setup tip alone is insufficient, even as a quick link.
 For a niche product, identify a concrete result or change that matters to people outside
 its customer base. Ask what remains useful if the product name disappears. Preserve new
@@ -75,6 +82,15 @@ NEWS_VALUES = {"change": "Neuerung", "finding": "Neues Ergebnis", "decision": "E
 ACTIVITY_ACCESS = ("public", "local", "free_account")
 RESEARCH_GUIDE = """
 For every story add news_value, exactly one of change, finding, decision, risk.
+For discoveries use category "discoveries", news_value "finding" and discovery_date
+(YYYY-MM-DD, UTC date of the documented release, demonstration or relevant update).
+Cite the dated original and the project. A listing, generic activity or a README alone
+does not prove a launch. A commit dates only that change. Verify what it changed.
+Use GitHub github_activity links only for the specific release or commit they document.
+Use original article URLs instead of Google News. Search by title and publisher if unresolved.
+Candidates in pool "carry" may precede window_start but must be unpublished, material
+and within carry_start. State the original date and why it still matters. Those in pool
+"discovery" are eligible only as discoveries. Skip unchanged previous coverage.
 Use changed to state what actually changed or was discovered and when. In why
 state a concrete consequence for AI/IT readers beyond a product's existing users,
 or the affected audience for a security alert. Use the rejection codes tip_only and product_niche for mere tips and narrow product examples.
@@ -154,7 +170,7 @@ def check_order(counts):
         if not 1 <= count <= SECTIONS[kind].limit:
             raise ValueError(f"Expected 1–{SECTIONS[kind].limit} stories in {kind}")
     if not MIN_STORIES <= sum(count for _, count in counts) <= MAX_STORIES:
-        raise ValueError("Expected 3–16 verified stories")
+        raise ValueError("Expected 2–16 verified stories")
 
 
 def validate_activity(brief):
@@ -181,10 +197,11 @@ def validate(brief):
     if "try_today" in brief:
         validate_activity(brief)
     issues = []
+    highlights = min(3, sum(len(s["stories"]) for s in brief["sections"]))
     for lang in ("de", "en"):
         topics = [part.strip().casefold() for part in brief["headline"][lang].split("·")]
-        if len(topics) != 3 or not all(topics) or len(set(topics)) != 3:
-            issues.append(f"headline.{lang} needs three distinct topics separated by ·")
+        if len(topics) != highlights or not all(topics) or len(set(topics)) != highlights:
+            issues.append(f"headline.{lang} needs {highlights} distinct topics separated by ·")
         concept = brief["concept"]
         parts = [concept["intuition"][lang], *concept["technical_depth"][lang],
                  concept["example"][lang], concept["practical"][lang], concept.get("code", "")]

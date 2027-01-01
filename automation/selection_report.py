@@ -1,7 +1,8 @@
 """Local editorial audit. Never publish the input snapshot or the candidate ledger."""
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import html
 import json
 import re
@@ -83,7 +84,7 @@ def validate(rows, candidates, stories):
 
 
 def candidate_index(candidates):
-    return {"candidates": [{k: c.get(k) for k in ("candidate_id", "title", "url", "score")}
+    return {"candidates": [{k: c.get(k) for k in ("candidate_id", "title", "url", "score", "pool", "github_activity")}
                            for c in candidates]}
 
 
@@ -206,6 +207,14 @@ def source_table(output, run_date, stats, reviewed, complete):
     return lines
 
 
+def retrieval_label(item):
+    result = item.get("retrieval", "offen")
+    return clean({"ok": "Text vorhanden", "outside retrieval budget": "ausserhalb des Abrufbudgets",
+                  "Google News redirect unresolved": "Google-News-Weiterleitung ohne Originalartikel",
+                  "No useful source text": "kein verwertbarer Artikeltext",
+                  "Source exceeds byte limit": "Artikel zu gross"}.get(result, result))
+
+
 def details(item):
     fetch = item.get("fetch", {})
     rules = item["rules"]
@@ -217,15 +226,23 @@ def details(item):
              f"{item['score']} − {item['penalty']} = {item['ranking_score']} Punkte"]
     if item.get("priority_slot"):
         order.append("reservierter Platz für " + item["priority_slot"])
+    if item.get("google_url"):
+        order.append("Originalquelle statt Google News")
+    if item.get("pool") in {"carry", "extended", "discovery"}:
+        order.append({"carry": "Nachlese", "extended": "Erweiterung", "discovery": "Entdeckung"}[item["pool"]])
+    if item.get("archived_on"):
+        order.append("Feed-Archiv vom " + clean(item["archived_on"]))
+    activity = item.get("github_activity")
+    if activity:
+        order.append("GitHub " + clean(activity["kind"]) + " " + clean(activity.get("date", ""))
+                     + " " + clean(activity.get("url", "")))
     if item.get("limited_scope"):
         order.append("Begrenzter Nutzen · " + clean(item["limited_scope"]))
     if item.get("low_priority"):
         order.append("nachrangig")
     if item.get("previous"):
         order.append("früherer Beitrag " + clean(item["previous"].get("date", "")))
-    retrieval = item.get("retrieval", "offen")
-    status = {"ok": "Text vorhanden", "outside retrieval budget": "ausserhalb des Abrufbudgets"}
-    page = [clean(status.get(retrieval, retrieval))]
+    page = [retrieval_label(item)]
     if fetch:
         page.append(f"Priorität {fetch['priority']}")
         if "position" in fetch:
@@ -265,6 +282,11 @@ def render(output, run_date, entries, report=None):
     if feeds:
         ok = sum(feed["status"] == "ok" for feed in feeds)
         lines.insert(-2, f"- {ok} von {len(feeds)} Feeds erfolgreich gelesen")
+    if metadata.get("windows"):
+        windows = metadata["windows"]
+        lines[-2] = (f"- {windows['live_count']} Einträge aus aktuellen Feed-Abrufen, "
+                     f"{windows['archive_count']} aus dem lokalen Archiv übernommen. "
+                     f"Nach Zeit- und Themenfilter {len(entries)} bewertet")
     lines.extend(f"  - {FILTERS[k]} · {n}" for k, n in counts.most_common() if k in FILTERS)
     lines.append(f"- {len(ranked)} in der Vorauswahl")
     if any("in_research" in e for e in ranked):
@@ -297,6 +319,58 @@ def render(output, run_date, entries, report=None):
             return "Im Entwurf entfallen"
         return ("Freigegeben" if complete else "Ausgewählt") + " · " + clean(picks[key]["why"])
 
+    windows = metadata.get("windows")
+    if windows:
+        def local(key):
+            return datetime.fromisoformat(windows[key]).astimezone(ZoneInfo("Europe/Zurich")).strftime("%d.%m.%Y %H:%M")
+
+        lines.extend(["", "## Zeitfenster · Europe/Zurich", "",
+                      f"- Meldungen von {local('window_start')} bis {local('as_of')}",
+                      f"- Erste Vorauswahl ab {local('base')} · {windows['initial']} Themen, "
+                      f"{windows['direct']} direkte Kandidaten",
+                      "- " + ("Auf 48 Stunden erweitert" if windows["extended"] else "Keine Erweiterung nötig"),
+                      f"- Nachlese ab {local('carry_start')} · Entdeckungen ab {local('discovery_start')}"])
+        filters = {
+            "future": "Datum in der Zukunft", "age": "Ausserhalb des Zeitfensters",
+            "covered": "Frühere Berichterstattung", "routine": "Routine oder reiner Tipp",
+            "no_project": "Zu alt für Nachrichten und kein passendes Projekt",
+            "carry_quality": "Nachlese unter 50 Punkten oder ohne Direktlink",
+            "carry_limit": "Nachlese bereits voll", "project_limit": "Projektlimit erreicht",
+        }
+        if windows.get("excluded"):
+            lines.append("- Vor der Rangliste entfallen (Feeds und lokales Archiv)")
+            for key, total in windows["excluded"].items():
+                lines.append(f"  - {filters[key]} · {total}")
+        resolved = sum(bool(e.get("google_url")) for e in entries)
+        lines.append(f"- Google News · {resolved} Einträge einer direkten Artikeladresse zugeordnet")
+        for pool, label in (("extended", "Erweitertes Zeitfenster"), ("carry", "Nachlese"),
+                            ("discovery", "Ältere Projekte")):
+            group = [e for e in entries if e.get("pool") == pool]
+            lines.append(f"- {label} · {len(group)} berücksichtigt, "
+                         f"{sum(bool(e.get('in_research')) for e in group)} an Codex")
+        budget = metadata.get("web_budget")
+        if budget:
+            lines.append(f"- Websuche · Vorgabe für die Recherche maximal {budget['max_calls']} "
+                         f"{'Aufruf' if budget['max_calls'] == 1 else 'Aufrufe'}")
+            lines.append(f"- {budget['with_text']} Recherchethemen mit Text, {budget['strong']} davon "
+                         "mit mindestens 50 Punkten ohne frühere Meldung")
+        if reviewed:
+            lines.extend(["", "### Ablehnungsgründe", ""])
+            if not picks:
+                lines.append("Keine belegte Auswahl aus der Recherche.")
+            elif len(picks) == 1:
+                lines.append("Eine Meldung reicht für eine Kurzausgabe nicht aus.")
+            for code, total in Counter(d["code"] for d in decisions.values() if d["code"] != "selected").most_common():
+                lines.append(f"- {REASONS[code]} · {total}")
+        lines.extend(["", "### Lücken bei Artikeltexten und Datumsbelegen", ""])
+        for e in ranked:
+            d = decisions.get(e["candidate_id"], {})
+            if e.get("in_research") and (d.get("code") in ("insufficient_evidence", "unverified_date")
+                    or (e.get("retrieval") != "ok" and not e.get("alternate_retrieved"))):
+                lines.append(f"- {e['candidate_id']} · {clean(e['title'])} · {retrieval_label(e)} — {outcome(e)}")
+        for gap in report.get("coverage_gaps", []):
+            lines.append("- " + clean(gap))
+
     lines.extend(["", "## Verpasste Chancen", "",
                   f"Ab {HIGH_SCORE} Rohpunkten vor Quellenabzug. Mehrfachmeldungen zählen hier nur einmal."])
     high = sorted((e for e in entries if e["score"] >= HIGH_SCORE), key=lambda e: -e["score"])
@@ -312,6 +386,16 @@ def render(output, run_date, entries, report=None):
         for e in group:
             lines.append(f"- {e['candidate_id']} · {e['score']} · {clean(e['source'])} · {clean(e['title'])} — {outcome(e)}")
 
+    if windows:
+        others = sorted((e for e in entries if e["score"] < HIGH_SCORE and
+                         (e["decision"] in ("source limit", "shortlist limit") or
+                          e.get("in_research") is False or
+                          (e["candidate_id"] in decisions and
+                           decisions[e["candidate_id"]].get("story_id") not in (approved if complete else picks)))),
+                        key=lambda e: -e["score"])[:5]
+        lines.extend(["", "### Weitere verpasste Themen unter 70 Punkten", ""])
+        for e in others:
+            lines.append(f"- {e['candidate_id']} · {e['score']} · {clean(e['title'])} — {outcome(e)}")
     examples = metadata.get("reader_examples", {})
     narrow = [e for e in entries if e.get("limited_scope")]
     lines.extend(["", "## Nachrichtenwert und Leserfeedback", "",

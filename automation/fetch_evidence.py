@@ -153,6 +153,8 @@ def fetch_page(item: dict) -> dict:
         with build_opener(PublicRedirect()).open(request, timeout=10) as response:
             if response.headers.get_content_type() not in {"text/html", "text/plain", "application/xhtml+xml"}:
                 raise ValueError("Non-text source; use targeted web verification")
+            if host(response.url) in {"news.google.com", "consent.google.com"}:
+                raise ValueError("Google News redirect unresolved")
             content = response.read(MAX_PAGE_BYTES + 1)
             if len(content) > MAX_PAGE_BYTES:
                 raise ValueError("Source exceeds byte limit")
@@ -172,7 +174,7 @@ def fetch_page(item: dict) -> dict:
     except ValueError as exc:
         reason = str(exc)
         result["error"] = reason if reason in {
-            "Source exceeds byte limit", "No useful source text",
+            "Source exceeds byte limit", "No useful source text", "Google News redirect unresolved",
             "Non-text source; use targeted web verification"
         } else "ValueError"
     except Exception as exc:
@@ -269,6 +271,14 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
                 reserved.append(pages[item["url"]])
                 slots_by_url[item["url"]] = "benchmark"
                 slots -= 1
+        # Two project checks share the existing page budget, including on busy days.
+        for item in [i for (paused, unreliable, proxy, low, *_), i in ranked
+                     if (i.get("pool") == "discovery" or
+                         (i.get("source") == "GitHub Trending" and i.get("discovery") == "tool"))
+                     and i not in reserved and not (paused or unreliable or proxy or low)][:2]:
+            if available > len(references) + len(reserved):
+                reserved.append(item)
+                slots_by_url[item["url"]] = "discovery"
         selected, urls = [], set()
         for item in manual + reserved + references + [item for _, item in ranked]:
             if item["url"] not in urls:

@@ -136,6 +136,19 @@ Im einzelnen Lauf liegt eine Kopie unter `.ai-daily/diagnostics/token-usage.json
 
 Unter `stages` stehen je Aufruf die Anzahl der übergebenen Quellenauszüge (`evidence_pages`) und die Zeichenanzahl ihrer Texte (`evidence_chars`). Die Konsole zeigt für Entwurf und Review zusätzlich die Werte vor der Auswahl. Die Zeichenanzahl umfasst nur die Auszüge, keine weiteren Anweisungen oder Websuchergebnisse.
 
+## Auswahl an ruhigen Tagen
+
+Unter `runs/JJJJ-MM-TT/run.*/.ai-daily/selection.md` stehen das Zeitfenster
+in Schweizer Zeit, die Gründe für abgelehnte Themen, fehlende Belege und
+die Anzahl der vorgesehenen Webaufrufe. Die tatsächlich gemeldeten Aufrufe
+stehen unter `web_searches`. Codex darf bei dünner Quellenlage in der Recherche
+bis zu dreimal suchen. Das unabhängige Review darf einmal suchen.
+
+Die letzten 14 Tage der Laufverzeichnisse liefern zusätzliche Themen aus
+`feed-items.json`. Ohne diese Dateien funktionieren die aktuellen Feeds weiterhin.
+Für öffentliche GitHub-Metadaten ist kein zusätzlicher Schlüssel nötig.
+Der Timer und die Docker-Konfiguration bleiben unverändert.
+
 ## Tagescache für Quellenauszüge
 
 Der Starter speichert erfolgreich geladene Artikelauszüge in `/srv/data/ai-daily-brief/runs/evidence.sqlite3`. Vorschau und reguläre Läufe teilen sich den Cache. Beim ersten Zugriff nach Mitternacht in der konfigurierten Zeitzone werden ältere Auszüge entfernt. Änderungen am selben Artikel können deshalb bis zum nächsten Tag fehlen. Die RSS-Feeds werden weiterhin bei jeder neuen Vorbereitung abgefragt.

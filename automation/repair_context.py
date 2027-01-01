@@ -19,7 +19,7 @@ Pointer prefixes for the original draft. Replace individual strings, never paren
 For forecast criteria, use the same observation, cutoff and tie rule for both outcomes. Multiple
 updates must not allow both outcomes. Missing evidence stays inconclusive. Preserve the forecast
 unless its prediction text is explicitly editable. Keep each what_next item at most 30 words.
-Keep scoring rules inside predictions. Preserve the three headline topics separated by ·.
+Keep scoring rules inside predictions. Preserve the two or three headline topics separated by ·.
 Use titles of at most 16 words and lead with the effect on a familiar task. Keep try_today within 80 words.
 For AI Security preserve the distinction between lab findings, risks and observed incidents.
 Use only documented defensive advice and matching identifiers in both languages.

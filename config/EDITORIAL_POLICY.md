@@ -22,10 +22,11 @@ run broad searches without a limit, update the repository or run tests itself.
   can retain up to three passages on methodology, cost and speed. The same
   5,000-character limit applies. The marker
   `[…]` separates passages. Record failures, truncation and missing context.
-  The discovery window starts at the previous edition, with a two-day fallback.
+  Follow the windows in section 1.
 - Codex reviews up to 50 candidates, the compact continuity packet and
-  evidence excerpts. Research and independent review may each request one
-  batched web search for unresolved material gaps. Research selects 3–16
+  evidence excerpts. Research may make up to one, two or three batched web
+  calls as specified by the evidence budget. Independent review may make
+  one separate call. Stop when the evidence suffices. Research selects 2–16
   supported stories including quick links. Disclose coverage gaps.
   Incomplete feed or excerpt coverage must never be reported as a complete sweep.
   The internal dossier targets 1,600 words within 26,000 characters including
@@ -51,7 +52,18 @@ run broad searches without a limit, update the repository or run tests itself.
 
 
 ## 1. Coverage window and continuity
-Cover meaningful developments since the previous published brief. If the previous timestamp cannot be established, use the fallback lookback configured in `sources.yaml`. Older developments may be included only when there is a meaningful new development today.
+Cover at least 24 hours and any longer gap since the last edition. Use 48 hours
+when the previous timestamp is missing or the shorter window yields fewer than
+50 candidates or eight direct leads at normal priority. Consider overlooked,
+unpublished stories up to 72 hours old when the result still matters. Give
+the original date and check for prior coverage. Never present these as today's launches.
+
+Consider New Discoveries every day, including busy days. Include zero to two
+overlooked tools, experiments, demos or automations with a documented release,
+demonstration or relevant update in the past 14 days. Explain a task and an
+observable benefit. Prefer free, self-hosted or open-source projects. Exclude
+promotions, generic tutorials and projects already featured. A trending listing,
+an undated project description or a routine commit cannot establish novelty.
 
 Every run must explicitly compare candidate developments with the previous edition and ask **What changed since yesterday?** Avoid repeating unchanged stories. When a continuing story has genuinely moved, explain the delta rather than retelling the whole background.
 
@@ -205,11 +217,11 @@ Every edition is built from one canonical research set and then rendered in Germ
 
 ### Reading order
 
-- Name three distinct developments in the archive and browser tab headline,
+- Name three distinct developments (two in a two-item edition) in the archive and browser tab headline,
   separated by middle dots. Open the newsletter directly with linked news. Give each event one item.
-- Use 3–16 verified stories including quick links with no target count.
-  Three strong items make a complete quiet edition. Stop when reader value
-  runs out. Below three, retain the last edition. Keep this order and use
+- Use 2–16 verified stories including quick links with no target count.
+  Two strong items with separate supporting claims make a complete quiet edition. Stop when reader value
+  runs out. Below two, retain the last edition. Keep this order and use
   only worthwhile sections. Omit empty sections without a placeholder.
   Use the order and limits in [the shared section guide](../automation/newsletter.py).
   Research, writing and independent review use the same criteria.

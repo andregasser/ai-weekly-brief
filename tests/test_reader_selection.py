@@ -102,7 +102,7 @@ class ReaderSelectionTests(unittest.TestCase):
             for call in client.call.call_args_list:
                 self.assertIn(newsletter.READER_GUIDE, call.args[1])
             client.call.reset_mock()
-            client.call.side_effect = [dict(dossier, stories=stories[:2] + weak)]
+            client.call.side_effect = [dict(dossier, stories=stories[:1] + weak)]
             with self.assertRaisesRegex(ValueError, "threshold"):
                 generate_daily.generate(doc["date"], root, client)
             client.call.assert_called_once()

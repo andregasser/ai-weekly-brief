@@ -148,11 +148,11 @@ class CurationTests(unittest.TestCase):
 
 
 class NewsletterTests(unittest.TestCase):
-    def test_twelve_items_in_eight_sections_and_global_visual_numbering(self):
+    def test_twelve_items_in_nine_sections_and_global_visual_numbering(self):
         doc = brief()
         template = doc["sections"][0]["stories"][0]
         doc["sections"] = []
-        for kind, count in zip(newsletter.SECTIONS, (2, 2, 2, 1, 1, 1, 1, 2)):
+        for kind, count in zip(newsletter.SECTIONS, (2, 2, 2, 1, 1, 1, 1, 1, 1)):
             stories = []
             for i in range(count):
                 story = copy.deepcopy(template)
@@ -173,10 +173,10 @@ class NewsletterTests(unittest.TestCase):
             self.assertNotIn("news-lead", output)
             self.assertNotIn("News &amp; Releases", output)
             labels = (["Modelle &amp; Plattformen", "AI Security", "Tools &amp; Open Source",
-                       "Engineering &amp; Praxis", "Forschung", "Business &amp; Politik", "Lesenswert", "Quick Links"]
+                       "Engineering &amp; Praxis", "Forschung", "Business &amp; Politik", "Lesenswert", "Neu entdeckt", "Quick Links"]
                       if lang == "de" else
                       ["Models &amp; Platforms", "AI Security", "Tools &amp; Open Source",
-                       "Engineering in Practice", "Research", "Business &amp; Policy", "Worth Reading", "Quick Links"])
+                       "Engineering in Practice", "Research", "Business &amp; Policy", "Worth Reading", "New Discoveries", "Quick Links"])
             positions = [output.index("</span>" + label + "</h2>") for label in labels]
             self.assertEqual(positions, sorted(positions))
         doc["visuals"][1]["target"] = "story-13"
@@ -257,7 +257,7 @@ class NewsletterTests(unittest.TestCase):
             self.assertEqual(validate_daily.validate_newsletter(html, lang),
                              [("models", 2), ("quick", 1), ("try_today", 1)])
         doc["sections"][0]["stories"].pop()
-        with self.assertRaisesRegex(ValueError, "3–16"):
+        with self.assertRaisesRegex(ValueError, "2 distinct topics"):
             generate_daily.validate_draft(doc, doc["date"], {URL})
 
     def test_activity_and_sunday_forecasts_do_not_count_as_extra_stories(self):

@@ -24,13 +24,15 @@ what happened, why it matters and what they can do after one reading.
 Write a scannable newsletter of up to about five minutes in Swiss Standard German and English.
 Use the same events, order, numbers, sources, qualifications and uncertainty.
 Use only verified dossier material. Never invent tests, availability or quotes.
-Write headline last for the archive and browser tab. Name three distinct highlights from this edition separated
-by exactly two middle dots (·), e.g. “Codex checks pull requests · Local voice
+Write headline last for the archive and browser tab. Name three distinct highlights (two when only two stories remain) separated
+by middle dots (·), e.g. “Codex checks pull requests · Local voice
 models · Why backups fail”. Use short concrete phrases. No unifying thesis.
 Start directly with linked news. No lead story, overview, intro or ranking.
 Each event appears ONCE. Merge corroboration across outlets and languages.
 
-Select 3–16 verified items including quick links. Three excellent items suffice.
+Select 2–16 verified items including quick links. Two excellent items suffice.
+In a two-item edition write two matching headline topics and support each item with a
+distinct claim. Never pad a short edition. Identify older discoveries and carry-over by date.
 Cut weak stories even when they cleared research. Use reader_value and why to
 explain the specific benefit in the story itself, without adding labels.
 

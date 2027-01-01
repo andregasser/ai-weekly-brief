@@ -22,20 +22,20 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
 try:
     from . import artificial_analysis
-    from . import concept_plan, curation, editorial_feedback, feed_coverage, selection_report
+    from . import concept_plan, curation, discovery, editorial_feedback, github_activity, feed_coverage, selection_report
     from .curation import canonical_url
     from .evidence_cache import retrieval_warnings
     from .fetch_evidence import prefetch, PublicRedirect, public_url
 except ImportError:
     import artificial_analysis
-    import concept_plan, curation, editorial_feedback, feed_coverage, selection_report
+    import concept_plan, curation, discovery, editorial_feedback, github_activity, feed_coverage, selection_report
     from curation import canonical_url
     from evidence_cache import retrieval_warnings
     from fetch_evidence import prefetch, PublicRedirect, public_url
@@ -286,6 +286,11 @@ def fetch_feed(source: dict[str, Any], cutoff: datetime) -> dict[str, Any]:
             if published and published.astimezone(timezone.utc) < cutoff:
                 continue
             summary = child_text(node, ("summary", "description", "content", "encoded"))
+            original = link
+            google = urllib.parse.urlsplit(link).hostname == "news.google.com"
+            publisher = next((c.get("url") for c in node if c.tag.rsplit("}", 1)[-1] == "source"), "")
+            if google:
+                link = discovery.google_link(link, summary, publisher or "")
             if not title or not link:
                 continue
             if source["feed"].endswith("/releases.atom"):
@@ -297,11 +302,13 @@ def fetch_feed(source: dict[str, Any], cutoff: datetime) -> dict[str, Any]:
             result["items"].append({
                 "source": source["name"],
                 "source_url": source["url"],
-                "role": source.get("role", "discovery"),
-                "roles": source.get("roles", []),
+                "role": "discovery" if google else source.get("role", "discovery"),
+                "roles": ["discovery"] if google else source.get("roles", []),
                 "tier": source.get("tier", 3),
                 "title": strip_html(title, 260),
                 "url": canonical_url(link),
+                **({"google_url": original} if link != original and google else {}),
+                **({"publisher_url": publisher} if publisher and google else {}),
                 "published_at": published.isoformat() if published else None,
                 "summary": strip_html(summary),
             })
@@ -510,22 +517,30 @@ def build(run_date: str, output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     sources = source_catalog()
     latest = load_json("data/latest.json", {})
-    cutoff = parse_datetime(latest.get("updated_at")) or datetime.combine(date.fromisoformat(run_date) - timedelta(days=2), time.min, tzinfo=timezone.utc)
-    cutoff = cutoff.astimezone(timezone.utc)
+    now = discovery.as_of(run_date)
+    previous = latest.get("updated_at")
+    _, cutoff = discovery.bounds(now, previous)
     feed_sources = [source for source in sources if source.get("feed")]
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-        feed_results = list(pool.map(lambda source: fetch_feed(source, cutoff), feed_sources))
+        def collect_feed(source):
+            since = min(cutoff, now - timedelta(days=14)) if source["name"] in discovery.PROJECT_SOURCES else cutoff
+            return fetch_feed(source, since)
+
+        feed_results = list(pool.map(collect_feed, feed_sources))
 
     history = list(recent_stories(run_date))
     limits = {"max_candidates": MAX_CANDIDATES, "max_research_candidates": MAX_RESEARCH_CANDIDATES,
               "max_per_source": MAX_PER_SOURCE, "summary_chars": MAX_SUMMARY_CHARS}
-    items = [item for feed in feed_results for item in feed["items"]]
+    items, windows = discovery.collect(feed_results, history, now, previous, limits,
+                                       discovery.archived(output_dir, run_date))
+    print(f"News since {windows['window_start']} ({windows['initial']} initial candidates, "
+          f"{windows['direct']} direct, extended={windows['extended']})", flush=True)
     feedback = editorial_feedback.load(output_dir)
     snapshot = {
         "reader_examples": feedback,
-        "schema_version": 1, "run_date": run_date, "window_start": cutoff.isoformat(),
+        "schema_version": 1, "run_date": run_date, "window_start": windows["window_start"], "windows": windows,
         "limits": limits, "publisher_penalty": curation.PUBLISHER_PENALTY,
-        "items": [dict(item, candidate_id=f"F{i:03d}") for i, item in enumerate(items, 1)],
+        "items": items,
         "history": history, "sources": sources,
         "feeds": [{**{k: v for k, v in feed.items() if k != "items"}, "items_seen": len(feed["items"])}
                   for feed in feed_results],
@@ -543,7 +558,7 @@ def build(run_date: str, output_dir: Path) -> None:
         "schema_version": 4,
         "reader_examples": feedback,
         "run_date": run_date,
-        "window_start": cutoff.isoformat(),
+        "window_start": windows["window_start"], "windows": windows,
         "limits": limits,
         "coverage": coverage,
         "candidates": candidates[:MAX_RESEARCH_CANDIDATES],
@@ -573,6 +588,11 @@ def build(run_date: str, output_dir: Path) -> None:
     evidence = prefetch(candidates, research["manual_checks"], checkpoint=checkpoint,
                         references=references, backfill=True, benchmark_references=benchmarks, trace=trace)
     research["candidates"] = research_candidates(candidates, evidence)
+    github_activity.enrich(research["candidates"], now)
+    research["web_budget"] = discovery.search_plan(research["candidates"], evidence)
+    snapshot["web_budget"] = research["web_budget"]
+    selection_report.save_json(output_dir / "feed-items.json", snapshot)
+    github = {i["candidate_id"]: i["github_activity"] for i in research["candidates"] if "github_activity" in i}
     sent = {item["candidate_id"] for item in research["candidates"]}
     outcomes = {page["url"]: page for page in evidence}
     alternatives = {c["candidate_id"]: [a["url"] for a in c.get("also_reported", [])
@@ -580,6 +600,8 @@ def build(run_date: str, output_dir: Path) -> None:
     for entry in selection:
         if entry["decision"] == "shortlisted":
             entry["in_research"] = entry["candidate_id"] in sent
+            if entry["candidate_id"] in github:
+                entry["github_activity"] = github[entry["candidate_id"]]
             entry["fetch"] = trace.get(entry["url"], {})
             entry["alternate_retrieved"] = alternatives[entry["candidate_id"]]
         if entry["decision"] == "shortlisted" or entry["url"] in outcomes:

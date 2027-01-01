@@ -86,7 +86,7 @@ class SelectionTests(unittest.TestCase):
             self.assertEqual(before, {k: after[k] for k in before})
         text = (self.root / "selection.md").read_text()
         self.assertEqual(text.count("### F"), 100)
-        self.assertEqual(text.count("Nicht vorgelegt"), 50)
+        self.assertEqual(text.split("## Rangliste der Vorauswahl")[1].count("Nicht vorgelegt"), 50)
         self.assertIn("Broken (Fehler)", text)
 
     def test_budget_and_rejection_are_distinct_and_feed_text_is_escaped(self):

@@ -56,7 +56,7 @@ RESTRICTED = re.compile(
     r"requires? (?:an? )?(?:paid|enterprise|api key)|bestandskunden|bestehende\w* (?:zugang|konto|abo)|"
     r"firmenzugang|unternehmenskonto|zugriffsschlüssel)\b")
 DEVELOPMENT = re.compile(
-    r"\b(?:new (?:open.source |ai )?(?:tool|agent|app|benchmark)|released?|announc\w*|"
+    r"\b(?:new (?:open.source )?(?:ai )?(?:tool|agent|app|benchmark)|released?|announc\w*|"
     r"first (?:free|open.source)|erstmals (?:kostenlos|frei)|"
     r"discontinu\w*|shuts? down|deprecat\w*|acquires?|adopted|bans?|court|übernimmt|verbietet|"
     r"beschliesst|verabschiedet|neu\w* (?:ki.)?(?:tool|funktion|version)|jetzt verfügbar|"
@@ -353,6 +353,9 @@ def shortlist(items, headlines, limit, per_source):
         signal = signals(item)
         entry = dict(candidate_id=item["candidate_id"], url=item["url"], title=item["title"],
                      source=item["source"], signal=signal)
+        for key in ("pool", "archived_on", "google_url"):
+            if key in item:
+                entry[key] = item[key]
         points = score(item, covered=bool(prior), signal=signal, trace=entry)
         entry.update(points=points, score=sum(points.values()))
         if item.get("published_at"):
@@ -379,8 +382,10 @@ def shortlist(items, headlines, limit, per_source):
         ranked.append((entry, item))
     # Apply this before the per-publisher cap, then restore ordinary scoring
     # for leads outside the protected allocation.
-    ranked.sort(key=lambda pair: (security_event(pair[1]), not pair[1].get("low_priority"), pair[0]["score"],
-                                  pair[1].get("published_at") or ""), reverse=True)
+    direct_urls = {item["url"] for _, item in ranked if "google_url" not in item}
+    ranked.sort(key=lambda pair: (pair[1]["url"] not in direct_urls or "google_url" not in pair[1],
+                                  security_event(pair[1]), not pair[1].get("low_priority"),
+                                  pair[0]["score"], pair[1].get("published_at") or ""), reverse=True)
     counts, groups, seen = Counter(), [], {}
     for entry, item in ranked:
         url, source = item["url"], item["source"]
@@ -430,11 +435,21 @@ def shortlist(items, headlines, limit, per_source):
     leads = [item for _, item in groups if item.get("discovery") == "security"]
     leads.sort(key=security_event, reverse=True)
     protected_items = leads[:6] + artificial_analysis.picks(item for _, item in groups if item.get("discovery") != "security")
+    # Leave room for overlooked tools on busy days without displacing security or benchmarks.
+    options = [item for _, item in groups if item.get("pool") == "discovery" or
+               (item.get("source") == "GitHub Trending" and item.get("discovery") == "tool")]
+    carry = [item for _, item in groups if item.get("pool") == "carry"]
+    for picks in (carry, options):
+        for item in picks[:2]:
+            if item not in protected_items:
+                protected_items.append(item)
     protected = {item["url"]: index for index, item in enumerate(protected_items)}
     groups.sort(key=lambda pair: protected.get(pair[1]["url"], len(protected)))
     for index, (_, item) in enumerate(groups):
         if item["url"] in protected:
-            entries[item["url"]]["priority_slot"] = "security" if item.get("discovery") == "security" else "benchmark"
+            entries[item["url"]]["priority_slot"] = (
+                "security" if item.get("discovery") == "security" else
+                "benchmark" if item.get("benchmark_kind") else item.get("pool", "discovery"))
         entries[item["url"]].update(rank=index + 1,
                                     decision="shortlisted" if index < limit else "shortlist limit")
     return [item for _, item in groups[:limit]], log

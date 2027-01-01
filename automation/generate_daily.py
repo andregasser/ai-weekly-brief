@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import copy
 import hashlib
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import json
 import os
 import re
@@ -255,6 +255,15 @@ def validate_draft(brief, run_date, evidence_urls, lesson=None, *, pages=None, r
         if len(set(ids)) != len(ids):
             raise ValueError("Use a distinct research_id from the dossier for each story")
     newsletter.validate(brief)
+    claims = brief["research_audit"]["claims"]
+    if len(stories) > 2 and len(claims) < 3:
+        raise ValueError("At least three audit claims required outside a short edition")
+    if len(stories) == 2:
+        support = [{canonical_url(s["url"]) for s in c["support"]} for c in claims]
+        cited = [{canonical_url(s["url"]) for s in story["sources"]} for story in stories]
+        matches = [{i for i, links in enumerate(support) if links & urls} for urls in cited]
+        if not all(matches) or len(matches[0] | matches[1]) < 2:
+            raise ValueError("Two stories require distinct supporting audit claims")
     retrieved = {canonical_url(x) for x in evidence_urls}
     unknown = {url for url in all_source_urls(brief) if canonical_url(url) not in retrieved}
     if unknown:
@@ -262,6 +271,8 @@ def validate_draft(brief, run_date, evidence_urls, lesson=None, *, pages=None, r
     for story in stories:
         artificial_analysis.validate_story(story)
         links = [urlsplit(s["url"]) for s in story["sources"]]
+        if links[0].hostname == "news.google.com":
+            raise ValueError("Use the direct article instead of a Google News redirect")
         if all(link.hostname in {"news.google.com", "tldr.tech", "therundown.ai", "www.therundown.ai"}
                or (link.hostname in {"producthunt.com", "www.producthunt.com"} and link.path.startswith("/r/"))
                for link in links):
@@ -314,9 +325,9 @@ If lesson.id is supplied, Python provides that separate lesson. Leave concept em
 The reference is teaching material, never a new event. Otherwise choose an evergreen skill
 in the requested area, grounded in a retrieved source. Give it a short lowercase slug id,
 title and an everyday question. Avoid paper-specific methods and repeats of past lessons.
-Pick only distinct, verified developments since window_start. Stop when the next item
-adds little. Three to sixteen including quick links is a guardrail, never a target.
-Three strong stories make a complete quiet day. No section needs filling.
+Pick distinct, verified developments since window_start, plus the explicit carry and discovery exceptions. Stop when the next item
+adds little. Two to sixteen including quick links is a guardrail, never a target.
+Two strong stories make a complete quiet day. No section needs filling.
 """ + newsletter.READER_GUIDE + """
 For each verified story put the exact key share, try, capability, savings, surprise or
 security in reader_value. Answer that question concretely in why. Skip narrow fixes and
@@ -333,7 +344,7 @@ original announcements or documentation. Confirm dates for undated entries.
 Check for a discovery worth sharing each day. Consider new GitHub projects, unfamiliar
 tools, local models, self-hosted services, demos, unusual automations and unexpected
 agent capabilities or failures. Check which missing primary documents would change
-the selection before spending the single search. Record material misses in rejected.
+the selection before spending the search budget. Record material misses in rejected.
 Check availability and distinguish working tools from plans. For a worthwhile hands-on check use builder_action to specify a prerequisite,
 one reversible action and an observable result grounded in cited primary documentation.
 Skip routine version bumps, hype, repeats, unrelated IT news and niche papers.
@@ -364,7 +375,7 @@ evidence. Access problems do not establish source quality. Never replace an unav
 A feed excerpt or a landing page is discovery, not confirmation.
 Never claim a page was fully checked when only a truncated excerpt is available. Record gaps honestly.
 Distinguish primary confirmation, independent reporting, vendor claims and early signals. Do not invent
-facts, dates, URLs, benchmarks, tests or quotes. If evidence cannot support 3 stories, return publish=false.
+facts, dates, URLs, benchmarks, tests or quotes. If evidence cannot support 2 stories, return publish=false.
 Review every supplied prediction, builder item and thesis against relevant evidence.
 Include exactly one continuity_reviews entry with kind="prediction", the original ID and a short
 assessment for every predictions_due_or_near_due item, even if no relevant evidence was found.
@@ -397,6 +408,19 @@ Continuity kind must be prediction, builder, thesis, storyline or trend;
 use only exact supplied IDs. For each story, retain numerical limitations, availability dates and attribution.
 Do not attempt to edit files, run tests, or design HTML. Those are separate deterministic stages."""
 
+def research_prompt(research):
+    limit = research.get("web_budget", {}).get("max_calls", 1)
+    if limit not in (2, 3):
+        return RESEARCH
+    number = {2: "TWO", 3: "THREE"}[limit]
+    return RESEARCH_BASE + f"""
+Shortlist from supplied material. Skip search when evidence suffices. Use at most {number} web tool calls
+total across all events and continuity checks. Batch the most consequential unresolved questions first.
+Only spend another call if missing original evidence or timing could change a selection.
+Prioritise original pages for unresolved redirects, dated project updates and independent checks.
+Stop when gaps are resolved. Never search to fill a quota or repeat a query. Record remaining gaps."""
+
+
 RESEARCH = RESEARCH_BASE + """
 Shortlist events from the supplied material before searching. Skip web search when retrieved
 excerpts suffice. Use at most ONE web tool call total across all events and continuity checks.
@@ -423,7 +447,9 @@ units and alternatives plainly and gives a conclusion understandable without col
 In readability record short, concrete observations for de, en, concept and visuals (say
 if none). Set clear=false for material comprehension problems and include them in issues
 with exact affected paths and a practical correction. Approval requires clear=true.
-Check that the headline names three different events actually covered, with no hype.
+Check that the headline names three different events (two for two stories) actually covered, with no hype.
+Check older discoveries against their dated primary evidence and the 14-day window.
+For carry-over verify the original date, continued relevance and absence of repeated coverage.
 Read each item alone. Does the linked source support its title and key result? Can readers
 retell what changed, what a tool does or what makes a link worth opening? Check for repeated
 events across sections, mixed subjects, vague teasers, filler, and unverified claims that
@@ -666,7 +692,7 @@ OVERRIDE: No web search or additional retrieval. Return a complete revised resea
 Only the supplied evidence texts may support facts. Use their url or final_url verbatim.
 The earlier dossier is unverified. Remove claims lacking support, even if they appeared in
 the earlier dossier. Replace a story only with a material event supported by these texts.
-Do not simply relabel a source. Record gaps. Return publish=false if fewer than three
+Do not simply relabel a source. Record gaps. Return publish=false if fewer than two
 stories can be substantiated. Keep due continuity checks and mark missing evidence."""
 
 STORY_REVISION = """Correct only the supplied research stories. No web search or further retrieval.
@@ -690,7 +716,7 @@ def revise_stories(client, dossier, inputs):
         return None
 
     if not newsletter.MIN_STORIES <= len(stories) <= newsletter.MAX_STORIES:
-        return fallback(f"{len(stories)} stories outside 3–16 range")
+        return fallback(f"{len(stories)} stories outside 2–16 range")
     if missing & all_source_urls(
             {key: value for key, value in dossier.items() if key != "stories"}):
         return fallback("missing citation outside stories")
@@ -774,12 +800,27 @@ def research_excerpts(evidence, research):
     return result
 
 
-def screen_stories(dossier, decisions=None, *, require_news=False):
+def screen_stories(dossier, decisions=None, *, require_news=False, research=None):
     """Drop unsupported selections. The independent review judges the actual rationale."""
     keep, rejected = [], list(dossier.get("rejected", []))
+    research = research or {}
+    pools = {}
+    for item in research.get("candidates", []):
+        link = (decisions or {}).get(item.get("candidate_id"), {})
+        if link.get("story_id") and item.get("pool") in {"carry", "discovery"}:
+            pools[link["story_id"]] = item["pool"]
+    day = research.get("run_date")
+    history = curation.coverage_index(recent_stories(day)) if day and pools else None
+    seen = set()
+    if day and any(story.get("category") == "discoveries" for story in dossier.get("stories", [])):
+        seen = published_projects(day)
     for story in dossier.get("stories", []):
+        pool = pools.get(story.get("id"))
+        if pool:
+            story = dict(story, pool=pool)
         why = story.get("why")
         value = story.get("reader_value")
+        reason = None
         if (not isinstance(value, str) or value not in newsletter.READER_VALUES
                 or not isinstance(why, str) or not why.strip()):
             reason = "Missing reader benefit or rationale"
@@ -789,7 +830,15 @@ def screen_stories(dossier, decisions=None, *, require_news=False):
                                or story["news_value"] not in newsletter.NEWS_VALUES
                                or not isinstance(story.get("changed"), str) or not story["changed"].strip()):
             reason = "Missing news value or concrete development"
-        else:
+        elif pool == "discovery" and story.get("category") != "discoveries":
+            reason = "Older project outside the discovery section"
+        elif pool and history and curation.prior_coverage(story, history, urls=sorted(all_source_urls(story))):
+            reason = "Already covered in a previous edition"
+        elif day and story.get("category") == "discoveries":
+            reason = discovery_problem(story, day, seen)
+        if not reason:
+            if story.get("category") == "discoveries":
+                seen.update(project_keys(all_source_urls(story)))
             if require_news and not newsletter.accessible_action(story):
                 story = {**story, "builder_action": ""}
             keep.append(story)
@@ -801,6 +850,72 @@ def screen_stories(dossier, decisions=None, *, require_news=False):
         rejected.append({"title": story.get("title", ""), "reason": reason})
     return {**dossier, "stories": keep, "rejected": rejected,
             "publish": dossier.get("publish") is True and newsletter.MIN_STORIES <= len(keep) <= newsletter.MAX_STORIES}
+
+
+def project_keys(urls):
+    keys = set()
+    for url in urls:
+        parsed = urlsplit(canonical_url(url))
+        if parsed.hostname == "github.com":
+            keys.add("/".join(parsed.path.lower().split("/")[:3]))
+        else:
+            keys.add(parsed.geturl())
+    return keys
+
+
+def published_projects(run_date):
+    seen = set()
+    for path in (ROOT / "data/research").glob("????-??-??.json"):
+        if path.stem >= run_date:
+            continue
+        selection = json.loads(path.read_text()).get("selection", {})
+        if isinstance(selection, dict):
+            for old in selection.get("items", []):
+                if isinstance(old, dict):
+                    urls = old.get("urls") or [old.get("url")]
+                    seen.update(project_keys(u for u in urls if isinstance(u, str)))
+    return seen
+
+
+def discovery_problem(story, run_date, seen):
+    try:
+        day = date.fromisoformat(story.get("discovery_date", ""))
+    except (ValueError, TypeError):
+        return "Every discovery requires a verified discovery_date"
+    today = date.fromisoformat(run_date)
+    if not today - timedelta(days=14) <= day <= today:
+        return "Discovery outside the past 14 days"
+    if seen.intersection(project_keys(all_source_urls(story))):
+        return "Project already featured"
+    return None
+
+
+def check_discoveries(brief, dossier, run_date):
+    """An edit cannot turn an old, repeated or unverified project into fresh news."""
+    by_id = {story["id"]: story for story in dossier["stories"]}
+    if not any(story.get("category") == "discoveries" for story in by_id.values()) and not any(
+            section["kind"] == "discoveries" for section in brief["sections"]):
+        return
+    seen = published_projects(run_date)
+    for section in brief["sections"]:
+        for item in section["stories"]:
+            story = by_id[item["research_id"]]
+            discovery = section["kind"] == "discoveries"
+            if (story.get("category") == "discoveries") != discovery:
+                raise ValueError("Preserve the research classification of discoveries")
+            if not discovery:
+                continue
+            problem = discovery_problem(story, run_date, seen)
+            if problem:
+                raise ValueError(problem)
+            if item["research_id"] in dossier.get("previous_coverage", {}):
+                raise ValueError("Do not repeat a previously covered project as a discovery")
+            keys = project_keys(all_source_urls(item))
+            if not keys.intersection(project_keys(all_source_urls(story))):
+                raise ValueError("Discovery needs the verified project source")
+            if seen.intersection(keys):
+                raise ValueError("Repeated discovery")
+            seen.update(keys)
 
 
 def omit_restricted_activity(brief, stories):
@@ -825,7 +940,7 @@ def selection_report(output, dossier, final=None, *, run_date=None, decisions=No
     """Keep selection reasons local, including near misses and unmatched sources."""
     leads = []
     for story in dossier.get("stories", []):
-        lead = {key: story.get(key) for key in ("id", "title", "reader_value", "why", "news_value", "changed")}
+        lead = {key: story.get(key) for key in ("id", "title", "reader_value", "why", "news_value", "changed", "category", "discovery_date")}
         lead["urls"] = sorted(all_source_urls(story))
         leads.append(lead)
     report = {"research_picks": leads, "rejected": dossier.get("rejected", []),
@@ -898,11 +1013,11 @@ def generate(run_date, output, client):
     else:
         # Reference pages are for the lesson. Avoid spending news research tokens on them.
         news = research_excerpts(evidence, research)
-        dossier = client.call("research", RESEARCH + guide, {"research": research, "context": context, "evidence": news}, seconds=600, search=True)
+        dossier = client.call("research", research_prompt(research) + guide, {"research": research, "context": context, "evidence": news}, seconds=600, search=True)
     decisions = read_ledger(dossier, "selection_repair") if tracked else None
     # Older checkpoints predate the explicit reader_value field.
     if research.get("schema_version", 1) >= 2:
-        dossier = screen_stories(dossier, decisions, require_news=require_news)
+        dossier = screen_stories(dossier, decisions, require_news=require_news, research=research)
     selection_report(output, dossier, run_date=run_date, decisions=decisions)
     if dossier.get("publish") is not True:
         raise ValueError("Research did not clear the evidence threshold; previous edition retained")
@@ -929,7 +1044,7 @@ def generate(run_date, output, client):
         for url in unknown:
             print(f"  {urlsplit(url).hostname}: {failures.get(url, 'not fetched')}", flush=True)
         revision_inputs = {
-            "run_date": run_date, "window_start": research.get("window_start"),
+            "run_date": run_date, "window_start": research.get("window_start"), "windows": research.get("windows"),
             "lesson": lesson, "previous_dossier": dossier, "unavailable_urls": unknown, "context": context,
             "evidence": [item for item in evidence if item["status"] == "ok"]
         }
@@ -944,7 +1059,7 @@ def generate(run_date, output, client):
             revised = client.call("research_revision", FULL_REVISION + guide, revision_inputs, seconds=360, search=False)
             if tracked:
                 decisions = read_ledger(revised, "selection_revision_repair")
-        dossier = screen_stories(revised, decisions, require_news=require_news) if research.get("schema_version", 1) >= 2 else revised
+        dossier = screen_stories(revised, decisions, require_news=require_news, research=research) if research.get("schema_version", 1) >= 2 else revised
         selection_report(output, dossier, run_date=run_date, decisions=decisions)
         if dossier.get("publish") is not True:
             raise ValueError("Insufficient retrieved evidence for a revised edition")
@@ -954,7 +1069,7 @@ def generate(run_date, output, client):
             raise ValueError("Research cited evidence it did not retrieve: " + ", ".join(remaining)[:600])
         stories = dossier.get("stories", [])
         if not newsletter.MIN_STORIES <= len(stories) <= newsletter.MAX_STORIES or not all(all_source_urls(story) for story in stories):
-            raise ValueError("Revised research requires 3–16 sourced stories")
+            raise ValueError("Revised research requires 2–16 sourced stories")
         # An earlier draft was written against a different set of sources.
         phases = []
     if lesson and lesson.get("id"):
@@ -974,6 +1089,8 @@ def generate(run_date, output, client):
     if matches:
         dossier["previous_coverage"] = matches
     update_intelligence.prediction_review_pairs(dossier, context.get("predictions_due_or_near_due", []))
+    if research.get("windows"):
+        dossier["windows"] = research["windows"]
     research_ids = [story["id"] for story in dossier["stories"]] if tracked else None
     schema = draft_schema(research_ids)
     instructions = (ROOT / ".github/codex/prompts/publish-daily-brief.md").read_text()
@@ -1013,6 +1130,8 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         if require_news:
             omit_restricted_activity(candidate, dossier["stories"])
         validate_draft(candidate, run_date, known_urls, lesson, pages=evidence, research_ids=research_ids)
+        if tracked:
+            check_discoveries(candidate, dossier, run_date)
 
     # A schema repair consumes the normal repair slot. Only an editorial recheck
     # can authorize a second, strictly targeted repair.

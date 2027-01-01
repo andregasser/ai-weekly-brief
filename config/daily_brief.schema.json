@@ -128,12 +128,12 @@
     },
     "headline": {
       "$ref": "#/$defs/localized",
-      "description": "Three distinct topics from this edition separated by ·"
+      "description": "Three distinct topics separated by ·, or two for a two-item edition"
     },
     "sections": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 8,
+      "maxItems": 9,
       "items": {
         "type": "object",
         "required": [
@@ -151,6 +151,7 @@
               "research",
               "business",
               "reads",
+              "discoveries",
               "quick"
             ]
           },
@@ -163,6 +164,12 @@
             }
           }
         },
+        "allOf": [
+          {
+            "if": {"properties": {"kind": {"const": "discoveries"}}},
+            "then": {"properties": {"stories": {"maxItems": 2}}}
+          }
+        ],
         "if": {
           "properties": {
             "kind": {
@@ -319,7 +326,7 @@
       "properties": {
         "claims": {
           "type": "array",
-          "minItems": 3,
+          "minItems": 2,
           "items": {
             "type": "object",
             "required": [
