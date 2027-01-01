@@ -1,0 +1,60 @@
+<section class="chapter news-models" data-edition="newsletter">
+  <h2><span class="editorial-icon" aria-hidden="true">🚀</span>Modelle &amp; Plattformen</h2>
+  <div id="story-1" class="news-item">
+  <article class="story">
+    <h3><a href="https://artificialanalysis.ai/articles/grok-5">Grok 5 «high» kostet pro Testaufgabe im Schnitt 57 Prozent weniger als «max»</a></h3>
+    <p>Wer mit Grok 5 Terminalaufgaben automatisiert, kann zuerst die Einstellung «high» ausprobieren. Artificial Analysis ermittelte am 31. Dezember für «high» und «max» je 60 Punkte im Intelligence Index v5.1.1. Der Gleichstand über neun Tests lässt offen, ob beide Einstellungen auch die eigenen Aufgaben gleich gut lösen. Laut Artificial Analysis gewährte SpaceX Zugang nur auf Anfrage.</p>
+<figure class="editorial-visual visual-editorial-data visual-data-visualization" data-visual-id="grok-effort-cost"><img src="assets/illustrations/2027-01-01-grok-effort-cost-de.svg" alt="US-Dollar pro Aufgabe: Grok 5 high 2,98; Grok 5 max 6,97. Mit «high» kostete eine Aufgabe im Durchschnitt 3,99 US-Dollar weniger als mit «max»." loading="lazy"><figcaption><strong class="visual-question">Was kostete eine Testaufgabe je nach gewähltem Rechenaufwand?</strong> Mit «high» kostete eine Aufgabe im Durchschnitt 3,99 US-Dollar weniger als mit «max». Artificial Analysis berechnet die gewichteten Durchschnittskosten aus dem tatsächlichen Verbrauch und den geltenden Preisen. Wiederholungen bleiben unberücksichtigt. Die Kosten eigener Aufgaben können abweichen.<span class="visual-sources">AI Daily Brief · Eigene Grafik · <a href="https://artificialanalysis.ai/articles/grok-5">Artificial Analysis — Grok 5</a> · <a href="https://artificialanalysis.ai/models/grok-5">Artificial Analysis — Methodology</a></span></figcaption></figure>
+    <div class="sources"><strong>Originalquelle:</strong> <a href="https://artificialanalysis.ai/articles/grok-5">Artificial Analysis — Grok 5</a> · <a href="https://artificialanalysis.ai/models/grok-5">Artificial Analysis — Grok 5 measurements</a></div>
+  </article>
+  </div>
+</section>
+<section class="chapter news-security">
+  <h2 id="ai-security"><span class="editorial-icon" aria-hidden="true">🛡️</span>AI Security</h2>
+  <div id="story-2" class="news-item">
+  <article class="story">
+    <h3><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent">UI-TARS-Befehlsserver aus npm erlaubt im HTTP-Modus Befehle ohne Anmeldung</a></h3>
+    <p><strong data-security-type="vulnerability">Schwachstelle</strong> · ByteDances KI-Agent UI-TARS kann Computer bedienen. Wer seinen Befehlsserver im HTTP-Modus erreicht, kann ohne Anmeldung Befehle mit den Rechten des Serverbenutzers ausführen. Der Dateiserver erlaubt Lese- und Schreibzugriffe in konfigurierten Ordnern. Laut Pluto Security lieferte npm am 28. Dezember noch die verwundbare Bibliothek mcp-http-server 1.2.4 aus. Die korrigierte GitHub-Fassung trägt dieselbe Versionsnummer. VulnCheck beobachtete laut BleepingComputer Angriffsversuche auf Ködersysteme. Wie viele Systeme tatsächlich kompromittiert wurden, ist unbekannt.</p>
+<figure class="editorial-visual visual-editorial-data visual-explanatory-diagram" data-visual-id="uitars-package-check"><img src="assets/illustrations/2027-01-01-uitars-package-check-de.svg" alt="Paketname: HTTP-Bibliothek — mcp-http-server, Befehlsserver — @agent-infra/mcp-server-commands, Dateiserver — @agent-infra/mcp-server-filesystem; Gemeldete Version: HTTP-Bibliothek — 1.2.4, Befehlsserver — 1.2.29, Dateiserver — 1.2.29; Risiko im HTTP-Modus: HTTP-Bibliothek — Lauscht standardmässig an allen Netzwerkschnittstellen, Befehlsserver — Befehle mit den Rechten des Serverbenutzers, Dateiserver — Dateien in freigegebenen Ordnern lesen und ändern. Prüfen Sie neben der Paketversion auch die Herkunft des Codes und die Erreichbarkeit des Servers." loading="lazy"><figcaption><strong class="visual-question">Welche npm-Pakete sollte ich in meiner Installation suchen?</strong> Prüfen Sie neben der Paketversion auch die Herkunft des Codes und die Erreichbarkeit des Servers. Stand der dokumentierten npm-Prüfung vom 28. Dezember. Auch für einen nur lokal erreichbaren Server demonstrierte Pluto eine separate Schwachstelle im Labor.<span class="visual-sources">AI Daily Brief · Eigene Grafik · <a href="https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks">SecurityWeek</a> · <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent">BleepingComputer</a> · <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html">The Hacker News</a></span></figcaption></figure>
+    <div class="sources"><strong>Medienbericht:</strong> <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent">BleepingComputer</a> · <a href="https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks">SecurityWeek</a> · <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html">The Hacker News</a></div>
+  </article>
+  </div>
+  <div id="story-3" class="news-item">
+  <article class="story">
+    <h3><a href="https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/">Gefälschtes Chrome-Update für Macs zielt auf Zugangsdaten für Codex und Claude Code</a></h3>
+    <p><strong data-security-type="lab">Laborbefund</strong> · Bei einem Infektionsverdacht auf einem Entwickler-Mac gehören auch die Zugangsdaten der Programmierassistenten auf die Prüfliste. Jamf Threat Labs untersuchte RPG Stealer in einem kontrollierten Test. Die Schadsoftware wurde über ein signiertes Programm verbreitet, das sich als Chrome-Update ausgibt, und ermöglicht Fernzugriff. Laut The Hacker News zählen Codex, Claude Code und GitHub Copilot zu den Zielen. Apple widerrief die Entwicklerkennung. Die Berichte bestätigen weder konkrete Opfer noch den Diebstahl dieser Zugangsdaten.</p>
+    <div class="sources"><strong>Originalquelle:</strong> <a href="https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/">Jamf Threat Labs</a> · <a href="https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html">The Hacker News</a></div>
+  </article>
+  </div>
+  <div id="story-4" class="news-item">
+  <article class="story">
+    <h3><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk">Angreifer kopiert Gemini-Code aus Googles separater Testumgebung</a></h3>
+    <p><strong data-security-type="attack">Beobachteter Angriff</strong> · Am 24. und 25. Dezember kopierte ein Angreifer Code von Gemini 4 Hydrogen und Carbon aus einer Cloud-Testumgebung. Laut Googles Mitteilung vom 29. Dezember nutzte er eine Schwachstelle im Zusammenhang mit den Zugangsdaten eines Mitarbeiters. Google sperrte den Zugriff und fand keine Hinweise auf Modellmanipulation oder unbefugten Zugriff auf Kunden-, Nutzer- oder Trainingsdaten. Ob der Angreifer auch die erlernten Modellparameter kopierte, bleibt offen.</p>
+    <div class="sources"><strong>Originalquelle:</strong> <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk">Google</a> · <a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html">The Hacker News</a></div>
+  </article>
+  </div>
+</section>
+<section class="chapter news-tools">
+  <h2><span class="editorial-icon" aria-hidden="true">🛠️</span>Tools &amp; Open Source</h2>
+  <div id="story-5" class="news-item">
+  <article class="story">
+    <h3><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0">llama.cpp kann lange, wiederkehrende Anweisungen dauerhaft auf der Festplatte zwischenspeichern</a></h3>
+    <p>Wer einem lokalen KI-Server wiederholt dasselbe Handbuch mitgibt, kann mit llama.cpp 1.3.0 verarbeitete Eingaben auch nach einem Neustart wiederverwenden. Der experimentelle Festplattencache ist standardmässig ausgeschaltet und setzt einen aktiven Zwischenspeicher im Arbeitsspeicher voraus. Aktivieren Sie beide und prüfen Sie die Wiederverwendung nach einem Serverneustart. Eine direkte Wiederholung allein kann schon vom Arbeitsspeicher profitieren. Die Version vom 31. Dezember kann zudem spezialisierte Teile eines Modells auf der Festplatte zwischenspeichern.</p>
+    <div class="sources"><strong>Originalquelle:</strong> <a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0">llama.cpp v1.3.0 — GitHub</a> · <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md?ref=cognativ.com">llama.cpp — Server documentation</a></div>
+  </article>
+  </div>
+</section>
+<section class="concept">
+  <div class="section-kicker">🧠 Konzept des Tages</div>
+  <h2 class="concept-heading">Lokale Inferenz mit Ollama – Wie lasse ich ein Chatmodell auf meinem Rechner laufen?</h2>
+  <h3>Worum geht es?</h3>
+  <p>Sie möchten eine Abwesenheitsmeldung formulieren, ohne den Entwurf an einen Cloud-Dienst zu schicken. Mit Ollama können Sie ein Chatmodell auf Ihrem Rechner ausführen. Prüfen Sie dafür, wohin Ihre Anfrage geht und welches Modell sie verarbeitet.</p>
+  <h3>Wie funktioniert das?</h3>
+    <p>Installieren und öffnen Sie Ollama. Laden Sie Gemma 4 E2B im Terminal mit «ollama pull gemma4:e2b» herunter. Der Download umfasst rund 7,2 GB. Ollama empfiehlt 8 GB freien Grafikspeicher oder entsprechend viel gemeinsamen Speicher auf einem Mac.</p>
+    <p>Beim Chatten verarbeitet das Modell Ihre Eingabe und erzeugt die Antwort Schritt für Schritt. Reicht der Grafikspeicher nicht aus, kann Ollama auf den Arbeitsspeicher ausweichen. Dann dauert die Antwort unter Umständen länger.</p>
+  <h3>Ein Beispiel aus dem Alltag</h3>
+  <p>Ein erfundenes Beispiel wäre die Eingabe «Formuliere in einem Satz, dass ich am Montag zurück bin.» Eine passende Antwort wäre «Ab Montag bin ich wieder für Sie erreichbar.»</p>
+  <h3>Selbst ausprobieren</h3>
+  <p>Wählen Sie in der lokalen Ollama-App gemma4:e2b und probieren Sie die Eingabe aus. Beim lokalen Ollama-Server steht «:cloud» für Verarbeitung in der Cloud. Bei direkten Anfragen an Ollamas Cloud kann diese Endung fehlen. Weder ihr Fehlen noch der Wortlaut der Antwort beweist eine lokale Verarbeitung.</p>
+  <div class="sources"><strong>Quellen:</strong> <a href="https://docs.ollama.com/quickstart">Ollama Quickstart</a></div>
+</section>

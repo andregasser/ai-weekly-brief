@@ -1,5 +1,30 @@
 [
   {
+    "date": "2027-01-01",
+    "de": "briefings/2027-01-01-de.html",
+    "en": "briefings/2027-01-01-en.html",
+    "headline": {
+      "de": "Grok 5 «high» kostet pro Testaufgabe im Schnitt 57 Prozent weniger als «max» · Sicherheitslücke in UI-TARS-Paketen · Optionaler Festplattencache für llama.cpp",
+      "en": "Grok 5 high costs 57% less per benchmark task on average than max · Vulnerable UI-TARS packages · Optional disk caching in llama.cpp"
+    },
+    "tags": [
+      "Grok 5",
+      "Artificial Analysis",
+      "AI security",
+      "UI-TARS",
+      "Claude Code",
+      "Codex",
+      "Gemini",
+      "llama.cpp",
+      "Ollama",
+      "local inference"
+    ],
+    "concept": {
+      "de": "Lokale Inferenz mit Ollama – Wie lasse ich ein Chatmodell auf meinem Rechner laufen?",
+      "en": "Local inference with Ollama – How do I run a chat model on my computer?"
+    }
+  },
+  {
     "date": "2026-12-28",
     "de": "briefings/2026-12-28-de.html",
     "en": "briefings/2026-12-28-en.html",

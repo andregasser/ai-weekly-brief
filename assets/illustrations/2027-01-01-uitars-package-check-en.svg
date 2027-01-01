@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 856.6" role="img" aria-labelledby="title desc">
+<title id="title">Three affected UI-TARS packages</title><desc id="desc">Which npm packages should I look for in my installation? Package name: HTTP library — mcp-http-server, Command server — @agent-infra/mcp-server-commands, File server — @agent-infra/mcp-server-filesystem; Reported version: HTTP library — 1.2.4, Command server — 1.2.29, File server — 1.2.29; Risk in HTTP mode: HTTP library — Listens on all network interfaces by default, Command server — Commands run with the server user&#x27;s privileges, File server — Read and change files in configured folders. Check where the installed code came from and who can reach the server alongside the package version. The documented npm check dates to December 28. Pluto also demonstrated a separate weakness affecting a localhost-only server in a lab.</desc>
+<rect width="480" height="856.6" fill="#fffdf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="32" font-size="13" fill="#16786d" font-weight="700" text-anchor="start">SIDE BY SIDE</text>
+<text x="28" y="68" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Three affected UI-TARS</text>
+<text x="28" y="104.45" font-size="27" fill="#233548" font-weight="700" text-anchor="start">packages</text>
+<text x="28" y="155.9" font-size="20" fill="#233548" font-weight="700" text-anchor="start">HTTP library</text>
+<text x="169.333" y="155.9" font-size="20" fill="#233548" font-weight="700" text-anchor="start">Command</text>
+<text x="169.333" y="182.9" font-size="20" fill="#233548" font-weight="700" text-anchor="start">server</text>
+<text x="310.667" y="155.9" font-size="20" fill="#233548" font-weight="700" text-anchor="start">File server</text>
+<path d="M28 227.9 L452 227.9" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="255.9" font-size="17" fill="#16786d" font-weight="700" text-anchor="start">Package name</text>
+<text x="28" y="288.85" font-size="19" fill="#233548" font-weight="400" text-anchor="start">mcp-http-</text>
+<text x="28" y="314.5" font-size="19" fill="#233548" font-weight="400" text-anchor="start">server</text>
+<text x="169.333" y="288.85" font-size="19" fill="#233548" font-weight="400" text-anchor="start">@agent-</text>
+<text x="169.333" y="314.5" font-size="19" fill="#233548" font-weight="400" text-anchor="start">infra/mcp-</text>
+<text x="169.333" y="340.15" font-size="19" fill="#233548" font-weight="400" text-anchor="start">server-</text>
+<text x="169.333" y="365.8" font-size="19" fill="#233548" font-weight="400" text-anchor="start">commands</text>
+<text x="310.667" y="288.85" font-size="19" fill="#233548" font-weight="400" text-anchor="start">@agent-</text>
+<text x="310.667" y="314.5" font-size="19" fill="#233548" font-weight="400" text-anchor="start">infra/mcp-</text>
+<text x="310.667" y="340.15" font-size="19" fill="#233548" font-weight="400" text-anchor="start">server-</text>
+<text x="310.667" y="365.8" font-size="19" fill="#233548" font-weight="400" text-anchor="start">filesystem</text>
+<path d="M28 416.45 L452 416.45" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="444.45" font-size="17" fill="#16786d" font-weight="700" text-anchor="start">Reported version</text>
+<text x="28" y="477.4" font-size="19" fill="#233548" font-weight="400" text-anchor="start">1.2.4</text>
+<text x="169.333" y="477.4" font-size="19" fill="#233548" font-weight="400" text-anchor="start">1.2.29</text>
+<text x="310.667" y="477.4" font-size="19" fill="#233548" font-weight="400" text-anchor="start">1.2.29</text>
+<path d="M28 528.05 L452 528.05" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="556.05" font-size="17" fill="#16786d" font-weight="700" text-anchor="start">Risk in HTTP mode</text>
+<text x="28" y="589" font-size="19" fill="#233548" font-weight="400" text-anchor="start">Listens on all</text>
+<text x="28" y="614.65" font-size="19" fill="#233548" font-weight="400" text-anchor="start">network</text>
+<text x="28" y="640.3" font-size="19" fill="#233548" font-weight="400" text-anchor="start">interfaces by</text>
+<text x="28" y="665.95" font-size="19" fill="#233548" font-weight="400" text-anchor="start">default</text>
+<text x="169.333" y="589" font-size="19" fill="#233548" font-weight="400" text-anchor="start">Commands run</text>
+<text x="169.333" y="614.65" font-size="19" fill="#233548" font-weight="400" text-anchor="start">with the</text>
+<text x="169.333" y="640.3" font-size="19" fill="#233548" font-weight="400" text-anchor="start">server user&#x27;s</text>
+<text x="169.333" y="665.95" font-size="19" fill="#233548" font-weight="400" text-anchor="start">privileges</text>
+<text x="310.667" y="589" font-size="19" fill="#233548" font-weight="400" text-anchor="start">Read and</text>
+<text x="310.667" y="614.65" font-size="19" fill="#233548" font-weight="400" text-anchor="start">change files</text>
+<text x="310.667" y="640.3" font-size="19" fill="#233548" font-weight="400" text-anchor="start">in configured</text>
+<text x="310.667" y="665.95" font-size="19" fill="#233548" font-weight="400" text-anchor="start">folders</text>
+<path d="M28 716.6 L452 716.6" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="28" y="749.6" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Check where the installed code came</text>
+<text x="28" y="776.6" font-size="20" fill="#233548" font-weight="600" text-anchor="start">from and who can reach the server</text>
+<text x="28" y="803.6" font-size="20" fill="#233548" font-weight="600" text-anchor="start">alongside the package version.</text>
+</g></svg>

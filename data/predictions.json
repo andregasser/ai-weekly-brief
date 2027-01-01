@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28",
+  "updated_at": "2027-01-01",
   "predictions": [
     {
       "id": "pred-kya-interoperability-2026-10",
@@ -1766,7 +1766,15 @@
       "id": "pred-2026-10-05-0f4500ae2312",
       "created": "2026-10-05",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2027-01-01",
+          "note": "No independent ThinkingBox reproduction with executable state checks, repeated measurements and harness details was verified by November 5.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2027-01-01"
     },
     {
       "prediction": "By 2026-10-19, a public official US task-force instrument or mandate will explicitly corroborate the reported 120-day assignment on AI risks, opportunities and federal responsibilities.",
@@ -1844,7 +1852,15 @@
       "id": "pred-2026-10-06-37603e781364",
       "created": "2026-10-06",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2027-01-01",
+          "note": "No OpenAI document establishes active EU text watermarking on an eligible surface by November 6 or an explicit rollout delay.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2027-01-01"
     },
     {
       "prediction": "By 2026-11-06, DeepSeek's current financing round will be explicitly reported as closed at no less than 80 billion yuan, rather than merely supported by term sheets.",
@@ -1859,7 +1875,15 @@
       "id": "pred-2026-10-06-bc9aa49e2f3e",
       "created": "2026-10-06",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2027-01-01",
+          "note": "No qualifying evidence establishes whether DeepSeek closed the financing round at or above 80 billion yuan by November 6.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2027-01-01"
     },
     {
       "prediction": "By 2026-11-20, a team independent of GitHub will publish a ReviewBench evaluation with a named review system, a described judging setup and precision–recall results.",
@@ -1960,7 +1984,15 @@
       "id": "pred-2026-10-08-8c848a4241d5",
       "created": "2026-10-08",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2027-01-01",
+          "note": "No dated legislative account establishes the status of Cantwell's framework or mandatory independent pre-release audits by November 5.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2027-01-01"
     },
     {
       "prediction": "By 2026-11-10, Anthropic will publish a dated operational disclosure that adds specified validation thresholds, prospective detection-performance results or incident-notification procedures for unintended external actions beyond its October 9 report.",
@@ -1977,7 +2009,15 @@
       "id": "pred-2026-10-10-056a6220e719",
       "created": "2026-10-10",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2027-01-01",
+          "note": "No qualifying Anthropic disclosure by November 10 establishes new validation thresholds, prospective detection results or notification procedures for unintended external actions.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2027-01-01"
     },
     {
       "prediction": "By 2026-11-10, Cloudflare will make an explicit Clef-omni weight license and at least one numerical audio or video input limit publicly documented in primary developer or model documentation.",
@@ -1993,7 +2033,15 @@
       "id": "pred-2026-10-10-0d545613b91d",
       "created": "2026-10-10",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2027-01-01",
+          "note": "No dated primary documentation establishes both a Clef-omni weight license and numerical media-input limits by November 10.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2027-01-01"
     },
     {
       "prediction": "By 2026-12-10, an official Dynamo release will document an implemented, versioned session-aware cache-hint interface, whether named KvHint or a documented successor, rather than only the proposed interface.",
@@ -2411,6 +2459,6 @@
     "open": 67,
     "progress": 1
   },
-  "last_daily_review": "2026-12-28",
-  "last_daily_review_note": "Reviewed 7 forecasts. Missing evidence leaves status unchanged."
+  "last_daily_review": "2027-01-01",
+  "last_daily_review_note": "Reviewed 6 forecasts. Missing evidence leaves status unchanged."
 }

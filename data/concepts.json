@@ -1242,6 +1242,38 @@
         "de": "briefings/2026-12-28-de.html",
         "en": "briefings/2026-12-28-en.html"
       }
+    },
+    {
+      "id": "local-inference",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "title": {
+        "de": "Lokale Inferenz mit Ollama – Wie lasse ich ein Chatmodell auf meinem Rechner laufen?",
+        "en": "Local inference with Ollama – How do I run a chat model on my computer?"
+      },
+      "summary": {
+        "de": "Bei lokaler Inferenz berechnet ein bereits trainiertes KI-Modell seine Antwort auf Ihrem eigenen Rechner.",
+        "en": "Local inference means a trained AI model generates its answer on your own computer."
+      },
+      "tags": [
+        "Ollama",
+        "local inference",
+        "Gemma"
+      ],
+      "storylines": [],
+      "sources": [
+        "https://docs.ollama.com/quickstart"
+      ],
+      "related_concepts": [],
+      "area": "operations",
+      "area_label": {
+        "de": "Lokaler Betrieb",
+        "en": "Local deployment"
+      },
+      "briefing": {
+        "de": "briefings/2027-01-01-de.html",
+        "en": "briefings/2027-01-01-en.html"
+      }
     }
   ]
 }

@@ -1,0 +1,1746 @@
+{
+  "claims": [
+    {
+      "id": "2027-01-01-e38965925ded",
+      "claim": "Artificial Analysis reported on December 31 that Grok 5 high and max each scored 60 on Intelligence Index v5.1.1, at $2.98 and $6.97 per task respectively. High cost 57% less.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Artificial Analysis",
+        "Grok 5",
+        "SpaceX"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_benchmark",
+          "name": "Artificial Analysis Grok 5 evaluation",
+          "url": "https://artificialanalysis.ai/articles/grok-5"
+        },
+        {
+          "role": "primary_benchmark",
+          "name": "Artificial Analysis Grok 5 measurements and methodology",
+          "url": "https://artificialanalysis.ai/models/grok-5"
+        }
+      ],
+      "contradictions": [
+        "The nine-evaluation aggregate does not establish equal performance on individual tasks. Cost calculations exclude repeats and depend on measured usage and applicable prices."
+      ]
+    },
+    {
+      "id": "2027-01-01-fbd7eb5963b0",
+      "claim": "Artificial Analysis described Grok 5 access through SpaceX as request-only on December 31.",
+      "evidence_state": "reported",
+      "entities": [
+        "Grok 5",
+        "SpaceX",
+        "Artificial Analysis"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_benchmark",
+          "name": "Artificial Analysis availability notes",
+          "url": "https://artificialanalysis.ai/articles/grok-5"
+        }
+      ],
+      "contradictions": [
+        "No direct provider announcement or general API availability was verified."
+      ]
+    },
+    {
+      "id": "2027-01-01-69518ca04412",
+      "claim": "Pluto reported that npm still served vulnerable mcp-http-server 1.2.4 on December 28 despite a July 1 source fix under the same version. The commands and filesystem packages at 1.2.29 were also affected.",
+      "evidence_state": "reported",
+      "entities": [
+        "ByteDance",
+        "UI-TARS",
+        "Pluto Security",
+        "npm"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+        },
+        {
+          "role": "journalism",
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks"
+        },
+        {
+          "role": "journalism",
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+        }
+      ],
+      "contradictions": [
+        "The latest explicit installation check was December 28. No subsequent npm release or direct maintainer advisory was verified."
+      ]
+    },
+    {
+      "id": "2027-01-01-683caaa43699",
+      "claim": "UI-TARS is ByteDance's computer-operating AI agent. Affected HTTP servers listened on all interfaces by default without authentication, exposing command execution with server-user privileges or file access within configured folders. VulnCheck reportedly observed attempts against decoys.",
+      "evidence_state": "reported",
+      "entities": [
+        "UI-TARS",
+        "VulnCheck",
+        "Pluto Security"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+        },
+        {
+          "role": "journalism",
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks"
+        }
+      ],
+      "contradictions": [
+        "Exposure depends on reachability and configuration. Attempts against decoys do not establish a victim count. A separate browser-related issue demonstrated in a lab limits protection from localhost binding alone."
+      ]
+    },
+    {
+      "id": "2027-01-01-4b45794f2762",
+      "claim": "Jamf conducted a controlled execution of RPG Stealer, distributed through a signed macOS loader disguised as a Chrome updater. The malware enables remote access and data collection. Jamf reported revocation of the developer identity.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Jamf Threat Labs",
+        "RPG Stealer",
+        "Apple",
+        "macOS"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "primary",
+          "name": "Jamf Threat Labs",
+          "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+        }
+      ],
+      "contradictions": [
+        "The controlled execution and documented malware distribution do not establish a confirmed field victim. Revocation does not establish that previously infected systems are clean. The retrieved excerpt ends before the detailed collection sequence."
+      ]
+    },
+    {
+      "id": "2027-01-01-ab4532cb1875",
+      "claim": "The Hacker News reported that RPG Stealer targets credentials for Codex, Claude Code and GitHub Copilot among other developer tools.",
+      "evidence_state": "reported",
+      "entities": [
+        "RPG Stealer",
+        "Codex",
+        "Claude Code",
+        "GitHub Copilot"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+        }
+      ],
+      "contradictions": [
+        "The available Jamf excerpt does not enumerate the coding tools. Successful theft from individual tools, victim numbers and the full affected macOS version range remain unverified."
+      ]
+    },
+    {
+      "id": "2027-01-01-5d302878030a",
+      "claim": "Google disclosed on December 29 that an attacker exploited a weakness involving an employee credential on December 24–25 and obtained Gemini 4 Hydrogen and Carbon code from a standalone cloud testing environment.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Google",
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary",
+          "name": "Google incident statement",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk"
+        },
+        {
+          "role": "journalism",
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+        }
+      ],
+      "contradictions": [
+        "The exact credential weakness and copied material remain undisclosed. Theft of model weights is unconfirmed."
+      ]
+    },
+    {
+      "id": "2027-01-01-c0b2be578ee1",
+      "claim": "Google said it blocked the attacker's access and found no signs of model tampering or unauthorized access to customer, user or training data.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Google",
+        "Gemini"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary",
+          "name": "Google incident statement",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk"
+        }
+      ],
+      "contradictions": [
+        "These are Google's findings during an ongoing investigation."
+      ]
+    },
+    {
+      "id": "2027-01-01-1ef390ca476c",
+      "claim": "The December 31 llama.cpp 1.3.0 release adds persistent server prompt caching and disk-backed caching for mixture-of-experts models. Maintainer documentation describes optional disk caching that requires the RAM cache and permits reuse after a restart.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "llama.cpp"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary",
+          "name": "llama.cpp v1.3.0 release",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"
+        },
+        {
+          "role": "primary_documentation",
+          "name": "llama.cpp server documentation",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md?ref=cognativ.com"
+        }
+      ],
+      "contradictions": [
+        "The experimental disk cache is disabled by default. Repeating a request without restarting can exercise the RAM cache alone. The documentation is on a moving branch. The retrieved release excerpt supplies no comparative latency, storage traffic or memory measurements."
+      ]
+    },
+    {
+      "id": "2027-01-01-1b445163823a",
+      "claim": "Ollama's quickstart documents opening the app, downloading Gemma 4 E2B with ollama pull gemma4:e2b and using gemma4:e2b locally. The download is about 7.2 GB. Ollama recommends 8 GB of available graphics or Mac unified memory. System memory fallback may slow replies.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Ollama",
+        "Gemma 4 E2B"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary_documentation",
+          "name": "Ollama Quickstart",
+          "url": "https://docs.ollama.com/quickstart"
+        }
+      ],
+      "contradictions": [
+        "The memory recommendation applies to this example. Larger context windows require additional memory. The local server can route :cloud models to Ollama's cloud. Direct hosted requests can use unsuffixed model names, so the destination and model selection both matter."
+      ]
+    }
+  ],
+  "date": "2027-01-01",
+  "source_coverage": {
+    "catalog_sources": 95,
+    "feed_sources": 83,
+    "successful_feeds": 79,
+    "failed_feeds": [
+      {
+        "source": "Google DeepMind",
+        "feed": "https://deepmind.google/blog/rss.xml",
+        "error": "ParseError: not well-formed (invalid token): line 1, column 0"
+      },
+      {
+        "source": "SemiAnalysis",
+        "feed": "https://newsletter.semianalysis.com/feed",
+        "error": "ParseError: unclosed CDATA section: line 89, column 187088"
+      },
+      {
+        "source": "r/LocalLLaMA",
+        "feed": "https://www.reddit.com/r/LocalLLaMA/.rss",
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      },
+      {
+        "source": "Hacker News AI 100+ points",
+        "feed": "https://hnrss.org/newest?q=AI+OR+LLM+OR+GPT&points=100",
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      }
+    ],
+    "observations": [
+      {
+        "source": "OpenAI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Anthropic",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "Google DeepMind",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "Google AI",
+        "status": "ok",
+        "items_seen": 3
+      },
+      {
+        "source": "AWS Machine Learning",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "NVIDIA AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Hugging Face",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "Mistral AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Artificial Analysis",
+        "status": "ok",
+        "items_seen": 5
+      },
+      {
+        "source": "arXiv AI",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "arXiv Machine Learning",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "Google Research Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Microsoft Research",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Meta Engineering",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "NVIDIA Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "NVIDIA Developer Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "TechCrunch AI",
+        "status": "ok",
+        "items_seen": 11
+      },
+      {
+        "source": "The Verge AI",
+        "status": "ok",
+        "items_seen": 9
+      },
+      {
+        "source": "Ars Technica AI",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "MIT Technology Review AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "IEEE Spectrum AI",
+        "status": "ok",
+        "items_seen": 5
+      },
+      {
+        "source": "Wired AI",
+        "status": "ok",
+        "items_seen": 7
+      },
+      {
+        "source": "VentureBeat AI",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "The Guardian AI",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "Financial Times AI",
+        "status": "ok",
+        "items_seen": 18
+      },
+      {
+        "source": "404 Media",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "Platformer",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "CNBC Technology",
+        "status": "ok",
+        "items_seen": 22
+      },
+      {
+        "source": "BBC Technology",
+        "status": "ok",
+        "items_seen": 7
+      },
+      {
+        "source": "NYT Technology",
+        "status": "ok",
+        "items_seen": 14
+      },
+      {
+        "source": "Simon Willison",
+        "status": "ok",
+        "items_seen": 7
+      },
+      {
+        "source": "Interconnects",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "SemiAnalysis",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "Latent Space",
+        "status": "ok",
+        "items_seen": 8
+      },
+      {
+        "source": "Import AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "One Useful Thing",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Understanding AI",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "AI Snake Oil",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Don't Worry About the Vase",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "Marcus on AI",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "ChinaTalk",
+        "status": "ok",
+        "items_seen": 3
+      },
+      {
+        "source": "Ahead of AI",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "Lil'Log",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Andrej Karpathy",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "LessWrong",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "The Rundown AI",
+        "status": "ok",
+        "items_seen": 24
+      },
+      {
+        "source": "Product Hunt",
+        "status": "ok",
+        "items_seen": 28
+      },
+      {
+        "source": "GitHub Trending",
+        "status": "ok",
+        "items_seen": 11
+      },
+      {
+        "source": "TLDR AI",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "arXiv Computational Linguistics",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "HF Daily Papers",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "MIT News AI",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "Synced Review",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "r/LocalLLaMA",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "Hacker News AI 100+ points",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "AWS Machine Learning Blog",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "Azure Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Codex Releases",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "Claude Code Releases",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Gemini CLI Releases",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "Ollama Releases",
+        "status": "ok",
+        "items_seen": 3
+      },
+      {
+        "source": "Open WebUI Releases",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "llama.cpp Releases",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "Docker AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "GitHub Blog AI and ML",
+        "status": "ok",
+        "items_seen": 3
+      },
+      {
+        "source": "PyTorch Blog",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "Ollama Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Microsoft Security",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "GitHub Security",
+        "status": "ok",
+        "items_seen": 3
+      },
+      {
+        "source": "AWS Security Bulletins",
+        "status": "ok",
+        "items_seen": 3
+      },
+      {
+        "source": "UK NCSC",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "OWASP GenAI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Wiz Research",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Trail of Bits",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "BleepingComputer",
+        "status": "ok",
+        "items_seen": 15
+      },
+      {
+        "source": "SecurityWeek",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "The Hacker News",
+        "status": "ok",
+        "items_seen": 35
+      },
+      {
+        "source": "AI Incident Database",
+        "status": "ok",
+        "items_seen": 12
+      },
+      {
+        "source": "THE DECODER DE",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "THE DECODER EN",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "heise online",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "t3n",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "Google News DE/CH AI",
+        "status": "ok",
+        "items_seen": 40
+      }
+    ]
+  },
+  "coverage_gaps": [
+    "Initial research only (before independent review): The single search prioritized Google, UI-TARS, AdalFlow, RPG Stealer and Oh My Pi. Google's and Jamf's primary excerpts were available, but the retrieved UI-TARS evidence remains reporting attributed to Pluto and VulnCheck.",
+    "Initial research only (before independent review): No direct Pluto, VulnCheck or current npm advisory was verified. Subsequent package fixes and exploitation scope remain unresolved.",
+    "Initial research only (before independent review): AdalFlow persistence and recovery guidance, Oh My Pi remediation, Group-IB's Exchange campaign and a reported Codex analytics exposure require primary verification.",
+    "Initial research only (before independent review): Artificial Analysis directly verifies Grok 5 high and max. The supplied Low listing points to a Max page, and no direct FrontierRSI comparison or vendor access announcement was verified.",
+    "Initial research only (before independent review): The llama.cpp excerpt lacks detailed cache configuration and reproducible performance measurements, so no hands-on procedure is specified.",
+    "Initial research only (before independent review): AWS excerpts lack visible publication dates. VentureBeat returned 429 and Financial Times returned 403. Reuters and DeepSeek landing pages were unavailable.",
+    "Initial research only (before independent review): DeepMind, SemiAnalysis, LocalLLaMA and Hacker News feed failures limit discovery. Several manual source excerpts were truncated.",
+    "Initial research only (before independent review): The supplied context omits 52 prediction records and seven builder records. Reviews cover every supplied ID only."
+  ],
+  "continuity_reviews": [
+    {
+      "kind": "prediction",
+      "id": "pred-2026-10-08-8c848a4241d5",
+      "assessment": "No dated legislative account establishes the status of Cantwell's framework or mandatory independent pre-release audits by November 5.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-2026-10-05-0f4500ae2312",
+      "assessment": "No independent ThinkingBox reproduction with executable state checks, repeated measurements and harness details was verified by November 5.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-2026-10-06-37603e781364",
+      "assessment": "No OpenAI document establishes active EU text watermarking on an eligible surface by November 6 or an explicit rollout delay.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-2026-10-06-bc9aa49e2f3e",
+      "assessment": "No qualifying evidence establishes whether DeepSeek closed the financing round at or above 80 billion yuan by November 6.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-2026-10-10-056a6220e719",
+      "assessment": "No qualifying Anthropic disclosure by November 10 establishes new validation thresholds, prospective detection results or notification procedures for unintended external actions.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-2026-10-10-0d545613b91d",
+      "assessment": "No dated primary documentation establishes both a Clef-omni weight license and numerical media-input limits by November 10.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-deepseek-v41-flash",
+      "assessment": "No verified DeepSeek alias migration or regression-test result changes the watch status.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-agent-memory-write-gate",
+      "assessment": "No new evaluation isolates the effects of authorizing persistent memory writes.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-agent-registry-poc",
+      "assessment": "AWS describes IAM-authorized agent requests and CloudTrail logging, but the excerpt does not establish a delegated-authority registry.",
+      "sources": [
+        {
+          "label": "AWS managed agents",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview"
+        }
+      ]
+    },
+    {
+      "kind": "builder",
+      "id": "builder-hermetic-coding-agent-canary",
+      "assessment": "The UI-TARS package discrepancy supports checking actual installed artifacts and network exposure in isolation tests.",
+      "sources": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+        }
+      ]
+    },
+    {
+      "kind": "builder",
+      "id": "builder-inference-admin-hardening",
+      "assessment": "The MCP exposure reinforces auditing reachable privileged interfaces, although the affected components are tool servers rather than inference administration endpoints.",
+      "sources": [
+        {
+          "label": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks"
+        }
+      ]
+    },
+    {
+      "kind": "builder",
+      "id": "builder-authority-boundary-suite",
+      "assessment": "The reported inconsistent agent refusals lack retrieved first-hand evidence sufficient to revise the trial.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-sagemaker-instance-preferences",
+      "assessment": "No retrieved evidence changes the capacity-aware training trial.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-biomolecular-kernel-repro",
+      "assessment": "No relevant independent reproduction or measurement was retrieved.",
+      "sources": []
+    },
+    {
+      "kind": "thesis",
+      "id": "nvidia-rack-platform",
+      "assessment": "No verified development establishes additional third-party accelerator adoption of NVIDIA rack infrastructure.",
+      "sources": []
+    },
+    {
+      "kind": "thesis",
+      "id": "enterprise-agent-control-plane",
+      "assessment": "AWS documents customer-controlled execution, IAM and request logging, but the evidence does not establish two qualifying platforms with configurable runtime policies and customer-controlled telemetry.",
+      "sources": [
+        {
+          "label": "AWS managed agents preview",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview"
+        }
+      ]
+    },
+    {
+      "kind": "storyline",
+      "id": "agent-security",
+      "assessment": "UI-TARS adds a concrete case where the distributed package retained unsafe network defaults after the source repository changed.",
+      "sources": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+        }
+      ]
+    },
+    {
+      "kind": "storyline",
+      "id": "agent-economics",
+      "assessment": "Grok 5's equal aggregate scores at two effort settings make workload-specific cost comparisons particularly useful.",
+      "sources": [
+        {
+          "label": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/articles/grok-5"
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "selected_stories": 5,
+    "items": [
+      {
+        "kind": "models",
+        "title": {
+          "de": "Grok 5 «high» kostet pro Testaufgabe im Schnitt 57 Prozent weniger als «max»",
+          "en": "Grok 5 high costs 57% less per benchmark task on average than max"
+        },
+        "url": "https://artificialanalysis.ai/articles/grok-5",
+        "urls": [
+          "https://artificialanalysis.ai/articles/grok-5",
+          "https://artificialanalysis.ai/models/grok-5"
+        ],
+        "original_titles": [
+          "Grok 5 scores 60 on the Artificial Analysis Intelligence Index, behind only Anthropic and OpenAI models",
+          "Grok 5 (Low)"
+        ],
+        "entities": [
+          "Artificial Analysis",
+          "Grok 5",
+          "SpaceX"
+        ],
+        "versions": [
+          "v5.1.1"
+        ],
+        "summary": "Teams automating terminal tasks with Grok 5 can try the high reasoning setting first. On December 31, Artificial Analysis reported that high and max both scored 60 on its Intelligence Index v5.1.1. A tie across nine evaluations leaves open "
+      },
+      {
+        "security_type": "vulnerability",
+        "kind": "security",
+        "title": {
+          "de": "UI-TARS-Befehlsserver aus npm erlaubt im HTTP-Modus Befehle ohne Anmeldung",
+          "en": "UI-TARS command server from npm allows commands without authentication in HTTP mode"
+        },
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
+        "urls": [
+          "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
+          "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks",
+          "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+        ],
+        "original_titles": [
+          "Hackers exploit critical RCE flaw in ByteDance AI agent",
+          "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+          "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages"
+        ],
+        "entities": [
+          "ByteDance",
+          "Pluto Security",
+          "UI-TARS",
+          "VulnCheck",
+          "npm"
+        ],
+        "versions": [
+          "1.2.4",
+          "10.0"
+        ],
+        "summary": "ByteDance's UI-TARS is an AI agent that can operate a computer. Anyone who can reach its command server in HTTP mode can run commands with the server user's privileges without signing in. The file server allows reading and writing in config"
+      },
+      {
+        "security_type": "lab",
+        "kind": "security",
+        "title": {
+          "de": "Gefälschtes Chrome-Update für Macs zielt auf Zugangsdaten für Codex und Claude Code",
+          "en": "Fake Chrome update targets Codex and Claude Code credentials on Macs"
+        },
+        "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+        "urls": [
+          "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+          "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+        ],
+        "original_titles": [
+          "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions"
+        ],
+        "entities": [
+          "Apple",
+          "Claude Code",
+          "Codex",
+          "GitHub Copilot",
+          "Jamf Threat Labs",
+          "RPG Stealer",
+          "macOS"
+        ],
+        "versions": [],
+        "summary": "If you suspect an infection on a developer Mac, include coding assistant credentials in the exposure review. Jamf Threat Labs ran RPG Stealer in a controlled test. The malware enables remote access and was distributed through a signed loade"
+      },
+      {
+        "security_type": "attack",
+        "kind": "security",
+        "title": {
+          "de": "Angreifer kopiert Gemini-Code aus Googles separater Testumgebung",
+          "en": "Attacker copies Gemini code from Google's separate testing environment"
+        },
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk",
+        "urls": [
+          "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk",
+          "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+        ],
+        "original_titles": [
+          "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack"
+        ],
+        "entities": [
+          "Gemini",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
+          "Google"
+        ],
+        "versions": [],
+        "summary": "On December 24 and 25, an attacker copied Gemini 4 Hydrogen and Carbon code from a cloud testing environment. Google disclosed on December 29 that the attacker exploited a weakness involving an employee credential. Google blocked access and"
+      },
+      {
+        "kind": "tools",
+        "title": {
+          "de": "llama.cpp kann lange, wiederkehrende Anweisungen dauerhaft auf der Festplatte zwischenspeichern",
+          "en": "llama.cpp can now cache repeated instructions on disk"
+        },
+        "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+        "urls": [
+          "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+          "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md?ref=cognativ.com"
+        ],
+        "original_titles": [
+          "llama.cpp v1.3.0"
+        ],
+        "entities": [
+          "llama.cpp"
+        ],
+        "versions": [
+          "1.3.0",
+          "v1.3.0"
+        ],
+        "summary": "If you repeatedly send the same manual to a local AI server, llama.cpp 1.3.0 can reuse processed input after a restart. Its experimental disk cache is disabled by default and requires an active memory cache. Enable both and check for reuse "
+      }
+    ],
+    "rejections": [
+      {
+        "title": "Amazon Bedrock Managed Agents for OpenAI",
+        "reason": "The AWS excerpt documents managed Codex sessions with customer-controlled execution, but lacks a publication date or evidence establishing when the preview first became available."
+      },
+      {
+        "title": "AdalFlow package compromise",
+        "reason": "Potentially urgent credential exposure, but the December 24 incident predates the window and the original disclosure date, affected releases and recovery instructions could not be verified."
+      },
+      {
+        "title": "Oh My Pi review escalation failure",
+        "reason": "The reporting was inaccessible and the underlying security advisory, maintainer account and remediation were unavailable."
+      },
+      {
+        "title": "Production agents acting without approval",
+        "reason": "The survey report was inaccessible. Sample size, eligible respondents, question wording and exclusions remain unverified."
+      },
+      {
+        "title": "Dropbox release-document automation",
+        "reason": "AWS describes generating review drafts in minutes from over 20 systems, but the excerpt establishes neither the claimed 40-hour baseline nor a dated deployment change."
+      },
+      {
+        "title": "SafetyFusion multilingual refusals",
+        "reason": "The abstract suggests a substantial trade-off between blocking harmful requests and refusing benign ones, but the original evaluation, denominators and publication date were unavailable."
+      },
+      {
+        "title": "AI-assisted compromises of download sites",
+        "reason": "The underlying reporting dates to December 23, before the coverage window."
+      },
+      {
+        "title": "MAI Cyber 2 Flash",
+        "reason": "Microsoft confirms a preview upgrade in three regions, but the comparison is truncated and model costs exclude total scan costs and customer pricing."
+      },
+      {
+        "title": "Fabricated research tables and failed jailbreaks",
+        "reason": "Both leads raise useful evaluation questions, but the supplied discovery summaries omit the methods and results needed to support practical conclusions."
+      }
+    ]
+  },
+  "counterevidence": [
+    {
+      "story_id": "grok-5-effort-cost",
+      "assessment": "Max took longer per task than the comparison median, and the aggregate tie leaves workload-specific differences unresolved."
+    },
+    {
+      "story_id": "ui-tars-npm-exposure",
+      "assessment": "The source fix changed the network default, while the separate browser-related weakness limits the protection offered by localhost alone."
+    },
+    {
+      "story_id": "gemini-testing-environment-theft",
+      "assessment": "Google found no indication of customer-data access, and Anthropic reported a different outcome despite being targeted around the same time."
+    },
+    {
+      "story_id": "rpg-stealer-developer-credentials",
+      "assessment": "Certificate revocation addresses the reported signing identity but does not establish that previously infected machines are clean."
+    },
+    {
+      "story_id": "llama-cpp-persistent-cache",
+      "assessment": "Disk-backed caching introduces storage traffic, and the available evidence establishes no universal speed improvement."
+    }
+  ],
+  "watch_hits": [
+    "Artificial Analysis model comparisons and cost per task",
+    "Open-weight model runners and local inference",
+    "Agent security and network exposure",
+    "AI model theft and developer credential exposure",
+    "Inference caching and serving economics"
+  ],
+  "builder_actions": [
+    {
+      "story_id": "grok-5-effort-cost",
+      "action": ""
+    },
+    {
+      "story_id": "ui-tars-npm-exposure",
+      "action": ""
+    },
+    {
+      "story_id": "gemini-testing-environment-theft",
+      "action": ""
+    },
+    {
+      "story_id": "rpg-stealer-developer-credentials",
+      "action": ""
+    },
+    {
+      "story_id": "llama-cpp-persistent-cache",
+      "action": ""
+    }
+  ],
+  "visual_provenance": [
+    {
+      "id": "grok-effort-cost",
+      "class": "data-visualization",
+      "basis": {
+        "de": "Artificial Analysis berechnet die gewichteten Durchschnittskosten aus dem tatsächlichen Verbrauch und den geltenden Preisen. Wiederholungen bleiben unberücksichtigt. Die Kosten eigener Aufgaben können abweichen.",
+        "en": "Artificial Analysis calculates weighted average costs from actual usage and applicable prices, excluding repeat runs. Your own tasks may cost different amounts."
+      },
+      "sources": [
+        {
+          "label": "Artificial Analysis — Grok 5",
+          "url": "https://artificialanalysis.ai/articles/grok-5"
+        },
+        {
+          "label": "Artificial Analysis — Methodology",
+          "url": "https://artificialanalysis.ai/models/grok-5"
+        }
+      ]
+    },
+    {
+      "id": "uitars-package-check",
+      "class": "explanatory-diagram",
+      "basis": {
+        "de": "Stand der dokumentierten npm-Prüfung vom 28. Dezember. Auch für einen nur lokal erreichbaren Server demonstrierte Pluto eine separate Schwachstelle im Labor.",
+        "en": "The documented npm check dates to December 28. Pluto also demonstrated a separate weakness affecting a localhost-only server in a lab."
+      },
+      "sources": [
+        {
+          "label": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks"
+        },
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+        },
+        {
+          "label": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+        }
+      ]
+    }
+  ],
+  "retrieval": [
+    {
+      "url": "https://news.bensbites.com/",
+      "source": "Ben's Bites News",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.796316+00:00",
+      "final_url": "https://www.bensbites.com/",
+      "truncated": false,
+      "elapsed_seconds": 0.394
+    },
+    {
+      "url": "https://bensbites.com/",
+      "source": "Ben's Bites",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.743026+00:00",
+      "final_url": "https://www.bensbites.com/",
+      "truncated": false,
+      "elapsed_seconds": 0.34
+    },
+    {
+      "url": "https://aiweekly.co/",
+      "source": "AI Weekly",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.620173+00:00",
+      "final_url": "https://aiweekly.co/",
+      "truncated": true,
+      "elapsed_seconds": 0.219
+    },
+    {
+      "url": "https://ai.meta.com/blog/",
+      "source": "Meta AI",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:18.109585+00:00",
+      "final_url": "https://ai.meta.com/blog/",
+      "truncated": false,
+      "elapsed_seconds": 2.706
+    },
+    {
+      "url": "https://research.meta.ai/",
+      "source": "Meta AI Research",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.986178+00:00",
+      "final_url": "https://research.meta.ai/",
+      "truncated": false,
+      "elapsed_seconds": 0.582
+    },
+    {
+      "url": "https://blogs.microsoft.com/ai/",
+      "source": "Microsoft AI",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.958828+00:00",
+      "final_url": "https://news.microsoft.com/source/topics/ai/",
+      "truncated": false,
+      "elapsed_seconds": 0.554
+    },
+    {
+      "url": "https://api-docs.deepseek.com/news/",
+      "source": "DeepSeek",
+      "status": "error",
+      "error": "HTTP 404",
+      "elapsed_seconds": 0.179
+    },
+    {
+      "url": "https://www.worldlabs.ai/blog",
+      "source": "World Labs",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.651271+00:00",
+      "final_url": "https://worldlabs.ai/blog",
+      "truncated": false,
+      "elapsed_seconds": 0.244
+    },
+    {
+      "url": "https://www.reuters.com/technology/artificial-intelligence/",
+      "source": "Reuters AI",
+      "status": "error",
+      "error": "HTTP 401",
+      "elapsed_seconds": 0.121
+    },
+    {
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence",
+      "source": "European Commission Digital Strategy",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.564600+00:00",
+      "final_url": "https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence",
+      "truncated": true,
+      "elapsed_seconds": 0.159
+    },
+    {
+      "url": "https://www.aisi.gov.uk/",
+      "source": "UK AI Security Institute",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.556917+00:00",
+      "final_url": "https://www.aisi.gov.uk/",
+      "truncated": false,
+      "elapsed_seconds": 0.149
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+      "source": "The Hacker News",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.531267+00:00",
+      "final_url": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+      "truncated": true,
+      "elapsed_seconds": 0.133
+    },
+    {
+      "url": "https://www.lesswrong.com/posts/9tjCe6KaNbzgeKYY8/ai-201-deepmind-hacked",
+      "source": "LessWrong",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.733183+00:00",
+      "final_url": "https://www.lesswrong.com/posts/9tjCe6KaNbzgeKYY8/ai-201-deepmind-hacked",
+      "truncated": true,
+      "elapsed_seconds": 0.25
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
+      "source": "BleepingComputer",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.868962+00:00",
+      "final_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "truncated": false,
+      "elapsed_seconds": 1.327
+    },
+    {
+      "url": "https://venturebeat.com/security/oh-my-pi-maintainers-missed-their-ai-bots-request-to-review-a-security-fix-a-researcher-exploited-the-flaw-26-days-later",
+      "source": "VentureBeat AI",
+      "status": "error",
+      "error": "HTTP 429",
+      "elapsed_seconds": 0.07
+    },
+    {
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270101.g4b0312ccb",
+      "source": "Gemini CLI Releases",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.088315+00:00",
+      "final_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270101.g4b0312ccb",
+      "truncated": false,
+      "elapsed_seconds": 0.522
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick",
+      "source": "AWS Machine Learning",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.561034+00:00",
+      "final_url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+      "truncated": true,
+      "elapsed_seconds": 0.985
+    },
+    {
+      "url": "https://venturebeat.com/security/78-of-respondents-with-ai-agents-in-production-say-at-least-one-can-take-a-sensitive-action-without-human-approval",
+      "source": "VentureBeat AI",
+      "status": "error",
+      "error": "HTTP 429",
+      "elapsed_seconds": 0.067
+    },
+    {
+      "url": "https://artificialanalysis.ai/models/grok-5",
+      "source": "Artificial Analysis",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.888235+00:00",
+      "final_url": "https://artificialanalysis.ai/models/grok-5",
+      "truncated": true,
+      "elapsed_seconds": 0.269
+    },
+    {
+      "url": "https://artificialanalysis.ai/articles/grok-5",
+      "source": "Artificial Analysis",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.962391+00:00",
+      "final_url": "https://artificialanalysis.ai/articles/grok-5",
+      "truncated": false,
+      "elapsed_seconds": 0.311
+    },
+    {
+      "url": "https://docs.ollama.com/quickstart",
+      "source": "Local inference with Ollama",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:15.937520+00:00",
+      "final_url": "https://docs.ollama.com/quickstart",
+      "truncated": true,
+      "elapsed_seconds": 0.25
+    },
+    {
+      "url": "https://developers.openai.com/codex/guides/agents-md/",
+      "source": "Project instructions",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.220187+00:00",
+      "final_url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+      "truncated": true,
+      "elapsed_seconds": 0.48
+    },
+    {
+      "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.025162+00:00",
+      "final_url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+      "truncated": false,
+      "elapsed_seconds": 0.247
+    },
+    {
+      "url": "https://tldr.takara.ai/p/2612.48416",
+      "source": "HF Daily Papers",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.095786+00:00",
+      "final_url": "https://tldr.takara.ai/p/2612.48416",
+      "truncated": false,
+      "elapsed_seconds": 0.299
+    },
+    {
+      "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks",
+      "source": "SecurityWeek",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.131186+00:00",
+      "final_url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+      "truncated": true,
+      "elapsed_seconds": 0.24
+    },
+    {
+      "url": "https://latent.space/p/ainews-grok-5",
+      "source": "Latent Space",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.756535+00:00",
+      "final_url": "https://latent.space/p/ainews-grok-5/",
+      "truncated": true,
+      "elapsed_seconds": 0.853
+    },
+    {
+      "url": "https://www.ft.com/content/9501090c-d801-4741-a4af-e69341dad080?syn-25a6b1a6=1",
+      "source": "Financial Times AI",
+      "status": "error",
+      "error": "HTTP 403",
+      "elapsed_seconds": 0.068
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach",
+      "source": "BleepingComputer",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:17.009451+00:00",
+      "final_url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+      "truncated": false,
+      "elapsed_seconds": 1.047
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+      "source": "The Hacker News",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.142606+00:00",
+      "final_url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+      "truncated": true,
+      "elapsed_seconds": 0.159
+    },
+    {
+      "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "source": "The Verge AI",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.266391+00:00",
+      "final_url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "truncated": true,
+      "elapsed_seconds": 0.243
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "source": "The Hacker News",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.591792+00:00",
+      "final_url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "truncated": true,
+      "elapsed_seconds": 0.572
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview",
+      "source": "AWS Machine Learning",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.952982+00:00",
+      "final_url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "truncated": true,
+      "elapsed_seconds": 0.882
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+      "source": "llama.cpp Releases",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:17.147194+00:00",
+      "final_url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+      "truncated": true,
+      "elapsed_seconds": 1.069
+    },
+    {
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong",
+      "source": "GitHub Blog AI and ML",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.440921+00:00",
+      "final_url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "truncated": true,
+      "elapsed_seconds": 0.327
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+      "source": "AI Incident Database",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.648518+00:00",
+      "final_url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+      "truncated": true,
+      "elapsed_seconds": 0.537
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "source": "The Hacker News",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:16.326647+00:00",
+      "final_url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "truncated": true,
+      "elapsed_seconds": 0.111
+    },
+    {
+      "url": "https://www.producthunt.com/r/p/1392298?app_id=339",
+      "source": "Product Hunt",
+      "status": "error",
+      "error": "HTTP 403",
+      "elapsed_seconds": 0.06
+    },
+    {
+      "url": "https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54?syn-25a6b1a6=1",
+      "source": "Financial Times AI",
+      "status": "error",
+      "error": "HTTP 403",
+      "elapsed_seconds": 0.073
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash",
+      "source": "Microsoft Security",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:00:18.435787+00:00",
+      "final_url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+      "truncated": true,
+      "elapsed_seconds": 0.316
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk",
+      "source": "",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:02:13.393551+00:00",
+      "final_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk",
+      "truncated": false,
+      "elapsed_seconds": 0.621
+    },
+    {
+      "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+      "source": "",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:02:12.879028+00:00",
+      "final_url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+      "truncated": true,
+      "elapsed_seconds": 0.118
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-p68p-fq8j-3639",
+      "source": "",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:06:05.218495+00:00",
+      "final_url": "https://github.com/advisories/GHSA-p68p-fq8j-3639",
+      "truncated": true,
+      "elapsed_seconds": 0.49
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/releases?expanded=true",
+      "source": "",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:06:05.692253+00:00",
+      "final_url": "https://github.com/ggml-org/llama.cpp/releases?expanded=true",
+      "truncated": true,
+      "elapsed_seconds": 0.965
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md?ref=cognativ.com",
+      "source": "",
+      "status": "ok",
+      "fetched_at": "2027-01-01T06:06:05.437238+00:00",
+      "final_url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md?ref=cognativ.com",
+      "truncated": true,
+      "elapsed_seconds": 0.737
+    }
+  ],
+  "omitted_context": {
+    "active_storylines": 8,
+    "recent_or_contested_claims": 285,
+    "predictions_due_or_near_due": 52,
+    "builder_radar_due_or_recent": 7,
+    "active_theses": 0,
+    "trend_summary": 9,
+    "recent_concepts": 30
+  },
+  "model": "Codex (ChatGPT, CLI default)",
+  "initial_review_source_checks": [
+    {
+      "url": "https://artificialanalysis.ai/articles/grok-5",
+      "excerpt": "Grok 5 (high) and (max) both score 60, with high costing 57% less per task ($2.98 vs $6.97)",
+      "assessment": "Supplied primary benchmark excerpt. Establishes both settings, scores, dollar amounts and comparison direction. The article is dated December 31, 2026."
+    },
+    {
+      "url": "https://artificialanalysis.ai/articles/grok-5",
+      "excerpt": "Availability: Grok 5 is currently available upon request on the SpaceX platform",
+      "assessment": "Supplied benchmark publisher's availability statement. Supports attributed request-only access on the publication date. No direct provider announcement establishes broader availability."
+    },
+    {
+      "url": "https://artificialanalysis.ai/models/grok-5",
+      "excerpt": "Artificial Analysis Intelligence Index v5.1.1 incorporates 9 evaluations",
+      "assessment": "Supplied primary measurement excerpt. Supports the index version and aggregate scope. Its model-specific measurements are for max."
+    },
+    {
+      "url": "https://artificialanalysis.ai/models/grok-5",
+      "excerpt": "calculated using the model's input, cache hit, cache write, reasoning, and answer token prices and the number of tokens used across evaluations (excluding repeats).",
+      "assessment": "Supplied primary methodology excerpt. Supports the cost basis and exclusions in the chart. The page separately labels cost per task as a weighted average."
+    },
+    {
+      "url": "https://artificialanalysis.ai/models/grok-5",
+      "excerpt": "At 10.3 minutes per Intelligence Index task, Grok 5 (Max) is slower than average compared with the median of 8.4 minutes for comparable models",
+      "assessment": "Supplied measurement excerpt. Supports the audit's counterevidence for max only. No high-versus-max latency conclusion follows."
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
+      "excerpt": "\"On December 28, 2026, installing @latest still gave us the vulnerable code,\" Pluto Security says.",
+      "assessment": "Supplied secondary reporting quoting Pluto. Establishes the dated npm check. The same article identifies the matching patched GitHub version as 1.2.4."
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
+      "excerpt": "after detecting exploitation attempts targeting its canary network.",
+      "assessment": "Supplied secondary reporting. Supports reported attempts against decoys, without establishing successful compromise or victim numbers."
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
+      "excerpt": "developers are advised to switch the affected MCP servers to stdio mode, or remove or isolate them.",
+      "assessment": "Supplied secondary reporting. Confirms the draft accurately attributes the recommendation to journalism. It does not meet the direct maintainer documentation requirement."
+    },
+    {
+      "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks",
+      "excerpt": "The affected NPM packages include mcp-http-server 1.2.4, @agent-infra/mcp-server-commands 1.2.29, and @agent-infra/mcp-server-filesystem 1.2.29.",
+      "assessment": "Supplied secondary reporting. Supports all three package and version pairs in the matrix, as well as the audit's package list."
+    },
+    {
+      "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks",
+      "excerpt": "On July 1, ByteDance reverted the default, setting the listening address back to localhost.",
+      "assessment": "Supplied secondary reporting. Supports the source-code change and its limited scope. The article separately describes the laboratory demonstration against a patched laptop."
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "excerpt": "The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function",
+      "assessment": "Supplied secondary reporting. Corroborates the identifier, authentication failure and distinction from the separate GHSA-h392-jwjc-v348 browser-related finding."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-p68p-fq8j-3639",
+      "excerpt": "any unauthenticated client able to reach the port could run arbitrary commands as the user running the server",
+      "assessment": "Independently retrieved GitHub Advisory Database search excerpt. Corroborates the affected command server and reachability condition. It supplies no direct maintainer remediation instructions for the draft's response list."
+    },
+    {
+      "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+      "excerpt": "Throughout this post, we examine RPG Stealer stage by stage, walk through a live detonation against its active C2.",
+      "assessment": "Supplied primary research excerpt. Establishes controlled malware execution against active infrastructure. The supplied passage does not identify a confirmed field victim."
+    },
+    {
+      "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+      "excerpt": "After confirming that the Developer Team ID was used to distribute malicious payloads, Jamf Threat Labs reported it to Apple and the Developer ID has since been revoked.",
+      "assessment": "Supplied primary excerpt, also matched by the independent search. Supports malicious distribution and revocation. Revocation alone does not establish cleanup of infected devices."
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "excerpt": "credentials for artificial intelligence (AI) coding tools, including Claude Code, Codex, and GitHub Copilot.",
+      "assessment": "Supplied secondary excerpt, corroborated by the independent search. Supports the named targets and explicit attribution. Does not establish successful theft of those credentials."
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk",
+      "excerpt": "On December 24 and 25, 2026, Google experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models.",
+      "assessment": "Supplied primary incident statement dated December 29. Establishes the incident dates and environment. The statement identifies an employee credential and copied code from Gemini 4 Hydrogen and Carbon."
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk",
+      "excerpt": "There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.",
+      "assessment": "Supplied vendor statement. Supports the appropriately qualified findings. The statement does not resolve whether model weights were copied."
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+      "excerpt": "It did not disclose the precise nature of the flaw, what exactly was exfiltrated, or attribute the incident to a specific threat actor or group.",
+      "assessment": "Supplied secondary reporting. Supports preserving uncertainty about the exact copied material and attacker identity."
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach",
+      "excerpt": "However, it remains unclear whether the same threat actor was behind the attacks targeting Google and Anthropic.",
+      "assessment": "Supplied December 31 secondary reporting. Supports the separate Anthropic disclosure and unresolved attribution. Amodei refers to attacks that week."
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+      "excerpt": "expands MoE caching with a disk-backed host tier, warmup and automatic fitting, and adds BF16 activations, sparse-KV offload and persistent server prompt caching.",
+      "assessment": "Supplied primary release excerpt. Establishes the December 31 release features. Its truncation prevents a project-wide conclusion about comparative measurements."
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/releases?expanded=true",
+      "excerpt": "Add persistent disk prompt cache with size/min-token controls and secure `0600` files (#32303, #35700)",
+      "assessment": "Independently retrieved project release search excerpt. Corroborates persistent disk prompt caching and configurable controls."
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md?ref=cognativ.com",
+      "excerpt": "also after a restart (default: disabled, requires cache-ram)",
+      "assessment": "Independently retrieved maintainer documentation search excerpt. Establishes that disk caching requires configuration and RAM caching. The documentation describes saving prompts dropped from the RAM cache. This is a moving documentation branch."
+    },
+    {
+      "url": "https://docs.ollama.com/quickstart",
+      "excerpt": "The examples use Gemma 4 E2B for inference on your computer. The model download is about 7.2 GB. We recommend 8 GB of available VRAM, or unified memory on a Mac.",
+      "assessment": "Supplied primary documentation. Supports the local example, download size and memory recommendation. It also qualifies system-memory fallback and additional memory for larger contexts."
+    },
+    {
+      "url": "https://docs.ollama.com/quickstart",
+      "excerpt": "For inference in Ollama’s cloud, sign in and use a :cloud model name such as gemma4:cloud in the requests below.",
+      "assessment": "Supplied primary documentation. The suffix guidance is scoped to requests through the local server. The same quickstart uses an unsuffixed gemma4:31b name for its direct hosted API examples."
+    },
+    {
+      "url": "https://docs.ollama.com/quickstart",
+      "excerpt": "Download the model: ollama pull gemma4:e2b Send a request to your local server:",
+      "assessment": "Supplied primary documentation. Provides a feasible concrete step and destination for the lesson's local inference check."
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview",
+      "excerpt": "Requests are authorized with IAM and signed with AWS Signature Version 4 (SigV4) instead of an API key, and you can record them in AWS CloudTrail.",
+      "assessment": "Supplied primary vendor excerpt. Supports the limited builder and thesis reviews. It establishes neither a delegated-authority registry nor two qualifying platforms. No publication date is visible in the supplied excerpt."
+    }
+  ],
+  "lesson": {
+    "id": "local-inference",
+    "name": "Local inference with Ollama",
+    "question": "How do I run a first chat model on my own computer?",
+    "url": "https://docs.ollama.com/quickstart",
+    "aliases": [
+      "lokale Inferenz"
+    ],
+    "area": "operations",
+    "area_label": {
+      "de": "Lokaler Betrieb",
+      "en": "Local deployment"
+    }
+  },
+  "red_team_report": {
+    "readability": {
+      "clear": true,
+      "de": "Die drei Schlagzeilen benennen unterschiedliche Ereignisse. Die Beiträge erklären die Folgen verständlich und unterscheiden beobachtete Angriffsversuche von bestätigten Schäden. Die Wiederholung der Grok-Kostenangabe in Überschrift und Grafik liefert mit dem absoluten Betrag zusätzlichen Nutzen.",
+      "en": "The headline identifies three distinct developments. The stories explain the practical consequences and preserve uncertainty. The cost chart adds absolute savings, and the package matrix makes the security story easier to apply without excessive repetition.",
+      "concept": "The out-of-office example introduces a transferable local inference skill. Installation, model selection, memory requirements and the limits of checking cloud use are understandable in both languages. The topic differs from the supplied recent lessons.",
+      "visuals": "Both graphics answer practical questions with explicit alternatives and text-based conclusions. The cost chart identifies its units and measurement basis. The package matrix distinguishes listening on interfaces from actual network reachability."
+    },
+    "approved": true,
+    "issues": [],
+    "checks": [
+      "Rechecked all eight previous issues against the repaired bilingual text, supplied evidence and initial review source checks. All eight are resolved.",
+      "Checked the headline against the five selected stories, section order, category limits, standalone reader value and supplied previous coverage. No repeated event or unsupported follow-up was identified.",
+      "Verified the December 31 Artificial Analysis comparison, SpaceX attribution, high and max settings, Intelligence Index v5.1.1, nine evaluations and qualified availability. Recalculated $6.97 minus $2.98 as $3.99 and the reduction as approximately 57.25%.",
+      "Checked UI-TARS HTTP exposure, package names and versions, the December 28 installation check, matching GitHub version, reported decoy attempts and separate laboratory finding. Unsupported remediation instructions have been removed.",
+      "Checked RPG Stealer's laboratory classification, signed distribution, remote access, developer identity revocation and separately attributed coding-tool targets. The draft preserves uncertainty about victims and credential theft.",
+      "Checked Google's December 24–25 intrusion and December 29 disclosure, affected models, credential-related weakness, containment statement and unresolved model-weight theft. The unrelated Anthropic incident is absent from the story.",
+      "Checked llama.cpp 1.3.0 against the release excerpt and prior independent documentation check. Optional caching, RAM dependency, restart distinction and expert caching are appropriately scoped. No measured speedup is asserted.",
+      "Compared the Ollama lesson with the dossier concept and quickstart, including the download command, 7.2 GB download, 8 GB recommendation, memory fallback and local versus hosted request distinction.",
+      "Reviewed German and English independently and compared meanings, qualifications, examples, numerical labels, chart calculations, matrix dimensions and colour-independent conclusions.",
+      "Checked the Python-verified coverage summary, retrieval outcomes, research-stage limitations, selection rationale and omitted-context descriptions. Later review evidence is distinguished from the initial research gaps.",
+      "Matched all six supplied historical prediction reviews, eight builder reviews, two thesis reviews and two selected storyline reviews. Historical prediction findings remain inconclusive, with no unsupported outcome or retrospective.",
+      "Checked the Cantwell review against the November 5 legislative-text criteria. No qualifying deadline evidence establishes an outcome.",
+      "Checked the ThinkingBox review against the November 5 independent reproduction requirements. Missing evidence remains inconclusive.",
+      "Checked the EU watermarking review against the November 6 activation and postponement criteria. No qualifying update establishes an outcome.",
+      "Checked the DeepSeek review against the November 6 completed-round requirement and inclusive 80-billion-yuan threshold. No completed amount is established.",
+      "Checked the Anthropic review against the November 10 operational disclosure criteria. No qualifying disclosure or explicit deferral is established.",
+      "Checked the Clef-omni review against the November 10 requirement for both weight licensing and a numerical media limit. Neither confirmation nor falsification is established.",
+      "The repaired draft contains no new predictions or outlook items requiring successive-update, equality or missing-evidence tests. It contains no try_today activity or published weekly text.",
+      "Used the supplied passages and previous source checks only. No new retrieval was performed. Unchanged source checks are omitted as requested."
+    ],
+    "source_checks": [],
+    "previous_issues_resolved": true
+  },
+  "publish_decision": "publish",
+  "visual_plan": [
+    {
+      "id": "grok-effort-cost",
+      "target": "story-1",
+      "kind": "bars",
+      "title": {
+        "de": "Grok 5 im Kostenvergleich",
+        "en": "Grok 5 cost comparison"
+      },
+      "question": {
+        "de": "Was kostete eine Testaufgabe je nach gewähltem Rechenaufwand?",
+        "en": "How much did one benchmark task cost at each reasoning setting?"
+      },
+      "takeaway": {
+        "de": "Mit «high» kostete eine Aufgabe im Durchschnitt 3,99 US-Dollar weniger als mit «max».",
+        "en": "High saved an average of $3.99 per task compared with max."
+      },
+      "sources": [
+        {
+          "label": "Artificial Analysis — Grok 5",
+          "url": "https://artificialanalysis.ai/articles/grok-5"
+        },
+        {
+          "label": "Artificial Analysis — Methodology",
+          "url": "https://artificialanalysis.ai/models/grok-5"
+        }
+      ]
+    },
+    {
+      "id": "uitars-package-check",
+      "target": "story-2",
+      "kind": "matrix",
+      "title": {
+        "de": "Drei betroffene UI-TARS-Pakete",
+        "en": "Three affected UI-TARS packages"
+      },
+      "question": {
+        "de": "Welche npm-Pakete sollte ich in meiner Installation suchen?",
+        "en": "Which npm packages should I look for in my installation?"
+      },
+      "takeaway": {
+        "de": "Prüfen Sie neben der Paketversion auch die Herkunft des Codes und die Erreichbarkeit des Servers.",
+        "en": "Check where the installed code came from and who can reach the server alongside the package version."
+      },
+      "sources": [
+        {
+          "label": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks"
+        },
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+        },
+        {
+          "label": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+        }
+      ]
+    }
+  ],
+  "prediction_scorecard": {
+    "confirmed": 2,
+    "falsified": 3,
+    "expired": 0,
+    "open": 67,
+    "progress": 1
+  }
+}

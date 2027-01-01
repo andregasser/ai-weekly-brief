@@ -14,7 +14,7 @@
         "NVLink Fusion sees little production adoption outside NVIDIA-centric systems",
         "NVIDIA retreats from third-party XPU integration"
       ],
-      "last_reviewed": "2026-12-28",
+      "last_reviewed": "2027-01-01",
       "evidence_updates": [
         {
           "date": "2026-09-09",
@@ -123,6 +123,11 @@
           "date": "2026-12-28",
           "note": "No new evidence addresses third-party accelerator integration into NVIDIA rack architecture.",
           "sources": []
+        },
+        {
+          "date": "2027-01-01",
+          "note": "No verified development establishes additional third-party accelerator adoption of NVIDIA rack infrastructure.",
+          "sources": []
         }
       ]
     },
@@ -139,7 +144,7 @@
         "Customer-controlled agent telemetry remains a niche or pilot-only feature without meaningful enterprise production adoption",
         "Major providers retreat toward model-only refusals without exposing operational policy controls"
       ],
-      "last_reviewed": "2026-12-28",
+      "last_reviewed": "2027-01-01",
       "evidence_updates": [
         {
           "date": "2026-09-09",
@@ -304,6 +309,16 @@
             {
               "label": "The Hacker News — sandbox audit limitations",
               "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+            }
+          ]
+        },
+        {
+          "date": "2027-01-01",
+          "note": "AWS documents customer-controlled execution, IAM and request logging, but the evidence does not establish two qualifying platforms with configurable runtime policies and customer-controlled telemetry.",
+          "sources": [
+            {
+              "label": "AWS managed agents preview",
+              "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview"
             }
           ]
         }

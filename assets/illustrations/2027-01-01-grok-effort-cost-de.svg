@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 541.4" role="img" aria-labelledby="title desc">
+<title id="title">Grok 5 im Kostenvergleich</title><desc id="desc">Was kostete eine Testaufgabe je nach gewähltem Rechenaufwand? US-Dollar pro Aufgabe: Grok 5 high 2,98; Grok 5 max 6,97. Mit «high» kostete eine Aufgabe im Durchschnitt 3,99 US-Dollar weniger als mit «max». Artificial Analysis berechnet die gewichteten Durchschnittskosten aus dem tatsächlichen Verbrauch und den geltenden Preisen. Wiederholungen bleiben unberücksichtigt. Die Kosten eigener Aufgaben können abweichen.</desc>
+<rect width="480" height="541.4" fill="#fffdf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="32" font-size="13" fill="#16786d" font-weight="700" text-anchor="start">DATENVERGLEICH</text>
+<text x="28" y="68" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Grok 5 im Kostenvergleich</text>
+<text x="28" y="119.45" font-size="17" fill="#64748b" font-weight="400" text-anchor="start">US-Dollar pro Aufgabe</text>
+<path d="M28 157.4 L28 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">0</text>
+<path d="M125.5 157.4 L125.5 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="125.5" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">1,742</text>
+<path d="M223 157.4 L223 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="223" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">3,485</text>
+<path d="M320.5 157.4 L320.5 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="320.5" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">5,228</text>
+<path d="M418 157.4 L418 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="418" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">6,97</text>
+<text x="28" y="177.4" font-size="21" fill="#233548" font-weight="600" text-anchor="start">Grok 5 high</text>
+<rect class="data-bar" data-value="2.98" x="28" y="210.75" width="166.743" height="19" rx="2" fill="#8b9bb0"/>
+<text x="450" y="177.4" font-size="24" fill="#8b9bb0" font-weight="700" text-anchor="end">2,98</text>
+<text x="28" y="269.4" font-size="21" fill="#233548" font-weight="600" text-anchor="start">Grok 5 max</text>
+<rect class="data-bar" data-value="6.97" x="28" y="302.75" width="390" height="19" rx="2" fill="#16786d"/>
+<text x="450" y="269.4" font-size="24" fill="#16786d" font-weight="700" text-anchor="end">6,97</text>
+<path d="M28 401.4 L452 401.4" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="28" y="434.4" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Mit «high» kostete eine Aufgabe im</text>
+<text x="28" y="461.4" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Durchschnitt 3,99 US-Dollar weniger</text>
+<text x="28" y="488.4" font-size="20" fill="#233548" font-weight="600" text-anchor="start">als mit «max».</text>
+</g></svg>

@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-28",
-  "de": "briefings/2026-12-28-de.html",
-  "en": "briefings/2026-12-28-en.html",
-  "updated_at": "2026-12-28T06:02:01.093255+00:00",
+  "date": "2027-01-01",
+  "de": "briefings/2027-01-01-de.html",
+  "en": "briefings/2027-01-01-en.html",
+  "updated_at": "2027-01-01T06:02:13.428889+00:00",
   "layout": "newsletter",
   "headline": {
-    "de": "Einbruch in Mistrals Vibe-Arbeitsumgebungen · Gemini schränkt Kryptografiehilfe ein · Warnsignale vor manipulierten Tests",
-    "en": "Intruder accessed Mistral Vibe workspaces · Gemini limits cryptography assistance · Warning signs before test tampering"
+    "de": "Grok 5 «high» kostet pro Testaufgabe im Schnitt 57 Prozent weniger als «max» · Sicherheitslücke in UI-TARS-Paketen · Optionaler Festplattencache für llama.cpp",
+    "en": "Grok 5 high costs 57% less per benchmark task on average than max · Vulnerable UI-TARS packages · Optional disk caching in llama.cpp"
   }
 }

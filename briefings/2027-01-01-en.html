@@ -1,0 +1,60 @@
+<section class="chapter news-models" data-edition="newsletter">
+  <h2><span class="editorial-icon" aria-hidden="true">🚀</span>Models &amp; Platforms</h2>
+  <div id="story-1" class="news-item">
+  <article class="story">
+    <h3><a href="https://artificialanalysis.ai/articles/grok-5">Grok 5 high costs 57% less per benchmark task on average than max</a></h3>
+    <p>Teams automating terminal tasks with Grok 5 can try the high reasoning setting first. On December 31, Artificial Analysis reported that high and max both scored 60 on its Intelligence Index v5.1.1. A tie across nine evaluations leaves open whether both settings handle your own tasks equally well. Artificial Analysis reported that SpaceX offered access only on request.</p>
+<figure class="editorial-visual visual-editorial-data visual-data-visualization" data-visual-id="grok-effort-cost"><img src="assets/illustrations/2027-01-01-grok-effort-cost-en.svg" alt="USD per task: Grok 5 high 2.98; Grok 5 max 6.97. High saved an average of $3.99 per task compared with max." loading="lazy"><figcaption><strong class="visual-question">How much did one benchmark task cost at each reasoning setting?</strong> High saved an average of $3.99 per task compared with max. Artificial Analysis calculates weighted average costs from actual usage and applicable prices, excluding repeat runs. Your own tasks may cost different amounts.<span class="visual-sources">AI Daily Brief · Original graphic · <a href="https://artificialanalysis.ai/articles/grok-5">Artificial Analysis — Grok 5</a> · <a href="https://artificialanalysis.ai/models/grok-5">Artificial Analysis — Methodology</a></span></figcaption></figure>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://artificialanalysis.ai/articles/grok-5">Artificial Analysis — Grok 5</a> · <a href="https://artificialanalysis.ai/models/grok-5">Artificial Analysis — Grok 5 measurements</a></div>
+  </article>
+  </div>
+</section>
+<section class="chapter news-security">
+  <h2 id="ai-security"><span class="editorial-icon" aria-hidden="true">🛡️</span>AI Security</h2>
+  <div id="story-2" class="news-item">
+  <article class="story">
+    <h3><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent">UI-TARS command server from npm allows commands without authentication in HTTP mode</a></h3>
+    <p><strong data-security-type="vulnerability">Vulnerability</strong> · ByteDance&#x27;s UI-TARS is an AI agent that can operate a computer. Anyone who can reach its command server in HTTP mode can run commands with the server user&#x27;s privileges without signing in. The file server allows reading and writing in configured folders. Pluto Security said npm still distributed the vulnerable mcp-http-server 1.2.4 on December 28. The patched GitHub source carries the same version number. BleepingComputer reports that VulnCheck observed attempts against decoys. The number of compromised systems remains unknown.</p>
+<figure class="editorial-visual visual-editorial-data visual-explanatory-diagram" data-visual-id="uitars-package-check"><img src="assets/illustrations/2027-01-01-uitars-package-check-en.svg" alt="Package name: HTTP library — mcp-http-server, Command server — @agent-infra/mcp-server-commands, File server — @agent-infra/mcp-server-filesystem; Reported version: HTTP library — 1.2.4, Command server — 1.2.29, File server — 1.2.29; Risk in HTTP mode: HTTP library — Listens on all network interfaces by default, Command server — Commands run with the server user&#x27;s privileges, File server — Read and change files in configured folders. Check where the installed code came from and who can reach the server alongside the package version." loading="lazy"><figcaption><strong class="visual-question">Which npm packages should I look for in my installation?</strong> Check where the installed code came from and who can reach the server alongside the package version. The documented npm check dates to December 28. Pluto also demonstrated a separate weakness affecting a localhost-only server in a lab.<span class="visual-sources">AI Daily Brief · Original graphic · <a href="https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks">SecurityWeek</a> · <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent">BleepingComputer</a> · <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html">The Hacker News</a></span></figcaption></figure>
+    <div class="sources"><strong>Reported:</strong> <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent">BleepingComputer</a> · <a href="https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks">SecurityWeek</a> · <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html">The Hacker News</a></div>
+  </article>
+  </div>
+  <div id="story-3" class="news-item">
+  <article class="story">
+    <h3><a href="https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/">Fake Chrome update targets Codex and Claude Code credentials on Macs</a></h3>
+    <p><strong data-security-type="lab">Lab finding</strong> · If you suspect an infection on a developer Mac, include coding assistant credentials in the exposure review. Jamf Threat Labs ran RPG Stealer in a controlled test. The malware enables remote access and was distributed through a signed loader disguised as a Chrome update. The Hacker News lists Codex, Claude Code and GitHub Copilot among its targets. Apple revoked the developer identity. The reports confirm neither individual victims nor theft of those credentials.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/">Jamf Threat Labs</a> · <a href="https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html">The Hacker News</a></div>
+  </article>
+  </div>
+  <div id="story-4" class="news-item">
+  <article class="story">
+    <h3><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk">Attacker copies Gemini code from Google&#x27;s separate testing environment</a></h3>
+    <p><strong data-security-type="attack">Observed attack</strong> · On December 24 and 25, an attacker copied Gemini 4 Hydrogen and Carbon code from a cloud testing environment. Google disclosed on December 29 that the attacker exploited a weakness involving an employee credential. Google blocked access and found no signs of model tampering or unauthorized access to customer, user or training data. Whether the attacker also copied the models&#x27; learned parameters remains unknown.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk">Google</a> · <a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html">The Hacker News</a></div>
+  </article>
+  </div>
+</section>
+<section class="chapter news-tools">
+  <h2><span class="editorial-icon" aria-hidden="true">🛠️</span>Tools &amp; Open Source</h2>
+  <div id="story-5" class="news-item">
+  <article class="story">
+    <h3><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0">llama.cpp can now cache repeated instructions on disk</a></h3>
+    <p>If you repeatedly send the same manual to a local AI server, llama.cpp 1.3.0 can reuse processed input after a restart. Its experimental disk cache is disabled by default and requires an active memory cache. Enable both and check for reuse after restarting the server. An immediate repeat alone could draw on the memory cache. The December 31 release also adds disk caching for specialized parts of a model.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0">llama.cpp v1.3.0 — GitHub</a> · <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md?ref=cognativ.com">llama.cpp — Server documentation</a></div>
+  </article>
+  </div>
+</section>
+<section class="concept">
+  <div class="section-kicker">🧠 Concept of the Day</div>
+  <h2 class="concept-heading">Local inference with Ollama – How do I run a chat model on my computer?</h2>
+  <h3>What is it?</h3>
+  <p>You want to draft an out-of-office message without sending the text to a cloud service. Ollama lets you run a chat model on your computer. Check both where you send the request and which model handles it.</p>
+  <h3>How does it work?</h3>
+    <p>Install and open Ollama. In a terminal, download Gemma 4 E2B with “ollama pull gemma4:e2b”. The download is about 7.2 GB. Ollama recommends 8 GB of available graphics memory or unified memory on a Mac.</p>
+    <p>As you chat, the model processes your input and generates a reply one piece at a time. If graphics memory runs short, Ollama can use system memory. Responses may then take longer.</p>
+  <h3>An everyday example</h3>
+  <p>For an illustrative example, enter “Write one sentence saying I&#x27;ll be back on Monday.” A suitable reply would be “I&#x27;ll be available again from Monday.”</p>
+  <h3>Try it yourself</h3>
+  <p>Select gemma4:e2b in the local Ollama app and try the prompt. With the local Ollama server, :cloud indicates cloud processing. Requests sent directly to Ollama&#x27;s cloud can omit that suffix. Neither its absence nor the wording of the reply proves that processing happened locally.</p>
+  <div class="sources"><strong>Sources:</strong> <a href="https://docs.ollama.com/quickstart">Ollama Quickstart</a></div>
+</section>

@@ -88,9 +88,14 @@
           "date": "2026-12-25",
           "note": "No new evidence addresses capacity fallback through SageMaker instance preference lists.",
           "sources": []
+        },
+        {
+          "date": "2027-01-01",
+          "note": "No retrieved evidence changes the capacity-aware training trial.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-12-25"
+      "last_reviewed": "2027-01-01"
     },
     {
       "id": "builder-authority-boundary-suite",
@@ -205,9 +210,14 @@
               "url": "https://arxiv.org/abs/2612.40575"
             }
           ]
+        },
+        {
+          "date": "2027-01-01",
+          "note": "The reported inconsistent agent refusals lack retrieved first-hand evidence sufficient to revise the trial.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-12-25"
+      "last_reviewed": "2027-01-01"
     },
     {
       "id": "builder-inference-admin-hardening",
@@ -297,9 +307,19 @@
           "date": "2026-12-25",
           "note": "The DJL advisory concerns model loading and supplies no new evidence about administrative mutation endpoints.",
           "sources": []
+        },
+        {
+          "date": "2027-01-01",
+          "note": "The MCP exposure reinforces auditing reachable privileged interfaces, although the affected components are tool servers rather than inference administration endpoints.",
+          "sources": [
+            {
+              "label": "SecurityWeek",
+              "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks"
+            }
+          ]
         }
       ],
-      "last_reviewed": "2026-12-25"
+      "last_reviewed": "2027-01-01"
     },
     {
       "id": "builder-nvidia-dynamo-epd",
@@ -541,9 +561,14 @@
           "date": "2026-12-25",
           "note": "No verified alias migration or regression evidence changes the watch status.",
           "sources": []
+        },
+        {
+          "date": "2027-01-01",
+          "note": "No verified DeepSeek alias migration or regression-test result changes the watch status.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-12-25"
+      "last_reviewed": "2027-01-01"
     },
     {
       "id": "builder-agent-memory-write-gate",
@@ -633,9 +658,14 @@
               "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
             }
           ]
+        },
+        {
+          "date": "2027-01-01",
+          "note": "No new evaluation isolates the effects of authorizing persistent memory writes.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-12-25"
+      "last_reviewed": "2027-01-01"
     },
     {
       "id": "builder-agent-registry-poc",
@@ -730,9 +760,19 @@
               "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore"
             }
           ]
+        },
+        {
+          "date": "2027-01-01",
+          "note": "AWS describes IAM-authorized agent requests and CloudTrail logging, but the excerpt does not establish a delegated-authority registry.",
+          "sources": [
+            {
+              "label": "AWS managed agents",
+              "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview"
+            }
+          ]
         }
       ],
-      "last_reviewed": "2026-12-25"
+      "last_reviewed": "2027-01-01"
     },
     {
       "id": "builder-hermetic-coding-agent-canary",
@@ -820,9 +860,19 @@
           "date": "2026-12-25",
           "note": "No new isolation test or verified EIM1 investigation result establishes how the proposed canary would behave.",
           "sources": []
+        },
+        {
+          "date": "2027-01-01",
+          "note": "The UI-TARS package discrepancy supports checking actual installed artifacts and network exposure in isolation tests.",
+          "sources": [
+            {
+              "label": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+            }
+          ]
         }
       ],
-      "last_reviewed": "2026-12-25"
+      "last_reviewed": "2027-01-01"
     },
     {
       "id": "builder-outcome-cost-benchmark-harness",
@@ -1086,9 +1136,14 @@
           "date": "2026-12-28",
           "note": "No relevant independent reproduction or performance measurement was supplied.",
           "sources": []
+        },
+        {
+          "date": "2027-01-01",
+          "note": "No relevant independent reproduction or measurement was retrieved.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-12-28"
+      "last_reviewed": "2027-01-01"
     },
     {
       "id": "builder-agentcore-v2-runtime",

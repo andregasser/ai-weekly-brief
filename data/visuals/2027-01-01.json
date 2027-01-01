@@ -1,0 +1,164 @@
+[
+  {
+    "id": "grok-effort-cost",
+    "target": "story-1",
+    "kind": "bars",
+    "title": {
+      "de": "Grok 5 im Kostenvergleich",
+      "en": "Grok 5 cost comparison"
+    },
+    "question": {
+      "de": "Was kostete eine Testaufgabe je nach gewähltem Rechenaufwand?",
+      "en": "How much did one benchmark task cost at each reasoning setting?"
+    },
+    "unit": {
+      "de": "US-Dollar pro Aufgabe",
+      "en": "USD per task"
+    },
+    "items": [
+      {
+        "label": {
+          "de": "Grok 5 high",
+          "en": "Grok 5 high"
+        },
+        "value": 2.98
+      },
+      {
+        "label": {
+          "de": "Grok 5 max",
+          "en": "Grok 5 max"
+        },
+        "value": 6.97
+      }
+    ],
+    "takeaway": {
+      "de": "Mit «high» kostete eine Aufgabe im Durchschnitt 3,99 US-Dollar weniger als mit «max».",
+      "en": "High saved an average of $3.99 per task compared with max."
+    },
+    "caption": {
+      "de": "Artificial Analysis berechnet die gewichteten Durchschnittskosten aus dem tatsächlichen Verbrauch und den geltenden Preisen. Wiederholungen bleiben unberücksichtigt. Die Kosten eigener Aufgaben können abweichen.",
+      "en": "Artificial Analysis calculates weighted average costs from actual usage and applicable prices, excluding repeat runs. Your own tasks may cost different amounts."
+    },
+    "sources": [
+      {
+        "label": "Artificial Analysis — Grok 5",
+        "url": "https://artificialanalysis.ai/articles/grok-5"
+      },
+      {
+        "label": "Artificial Analysis — Methodology",
+        "url": "https://artificialanalysis.ai/models/grok-5"
+      }
+    ]
+  },
+  {
+    "id": "uitars-package-check",
+    "target": "story-2",
+    "kind": "matrix",
+    "title": {
+      "de": "Drei betroffene UI-TARS-Pakete",
+      "en": "Three affected UI-TARS packages"
+    },
+    "question": {
+      "de": "Welche npm-Pakete sollte ich in meiner Installation suchen?",
+      "en": "Which npm packages should I look for in my installation?"
+    },
+    "columns": [
+      {
+        "de": "HTTP-Bibliothek",
+        "en": "HTTP library"
+      },
+      {
+        "de": "Befehlsserver",
+        "en": "Command server"
+      },
+      {
+        "de": "Dateiserver",
+        "en": "File server"
+      }
+    ],
+    "rows": [
+      {
+        "label": {
+          "de": "Paketname",
+          "en": "Package name"
+        },
+        "cells": [
+          {
+            "de": "mcp-http-server",
+            "en": "mcp-http-server"
+          },
+          {
+            "de": "@agent-infra/mcp-server-commands",
+            "en": "@agent-infra/mcp-server-commands"
+          },
+          {
+            "de": "@agent-infra/mcp-server-filesystem",
+            "en": "@agent-infra/mcp-server-filesystem"
+          }
+        ]
+      },
+      {
+        "label": {
+          "de": "Gemeldete Version",
+          "en": "Reported version"
+        },
+        "cells": [
+          {
+            "de": "1.2.4",
+            "en": "1.2.4"
+          },
+          {
+            "de": "1.2.29",
+            "en": "1.2.29"
+          },
+          {
+            "de": "1.2.29",
+            "en": "1.2.29"
+          }
+        ]
+      },
+      {
+        "label": {
+          "de": "Risiko im HTTP-Modus",
+          "en": "Risk in HTTP mode"
+        },
+        "cells": [
+          {
+            "de": "Lauscht standardmässig an allen Netzwerkschnittstellen",
+            "en": "Listens on all network interfaces by default"
+          },
+          {
+            "de": "Befehle mit den Rechten des Serverbenutzers",
+            "en": "Commands run with the server user's privileges"
+          },
+          {
+            "de": "Dateien in freigegebenen Ordnern lesen und ändern",
+            "en": "Read and change files in configured folders"
+          }
+        ]
+      }
+    ],
+    "takeaway": {
+      "de": "Prüfen Sie neben der Paketversion auch die Herkunft des Codes und die Erreichbarkeit des Servers.",
+      "en": "Check where the installed code came from and who can reach the server alongside the package version."
+    },
+    "caption": {
+      "de": "Stand der dokumentierten npm-Prüfung vom 28. Dezember. Auch für einen nur lokal erreichbaren Server demonstrierte Pluto eine separate Schwachstelle im Labor.",
+      "en": "The documented npm check dates to December 28. Pluto also demonstrated a separate weakness affecting a localhost-only server in a lab."
+    },
+    "sources": [
+      {
+        "label": "SecurityWeek",
+        "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks"
+      },
+      {
+        "label": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+      },
+      {
+        "label": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+      }
+    ]
+  }
+]

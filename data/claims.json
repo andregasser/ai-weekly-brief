@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28",
+  "updated_at": "2027-01-01",
   "claims": [
     {
       "id": "2026-09-10-kya-joint-framework",
@@ -7916,6 +7916,255 @@
         "The calendar lookup is an illustrative application of the documented sequence. A function request alone does not establish successful execution."
       ],
       "date": "2026-12-28"
+    },
+    {
+      "id": "2027-01-01-e38965925ded",
+      "claim": "Artificial Analysis reported on December 31 that Grok 5 high and max each scored 60 on Intelligence Index v5.1.1, at $2.98 and $6.97 per task respectively. High cost 57% less.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Artificial Analysis",
+        "Grok 5",
+        "SpaceX"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_benchmark",
+          "name": "Artificial Analysis Grok 5 evaluation",
+          "url": "https://artificialanalysis.ai/articles/grok-5"
+        },
+        {
+          "role": "primary_benchmark",
+          "name": "Artificial Analysis Grok 5 measurements and methodology",
+          "url": "https://artificialanalysis.ai/models/grok-5"
+        }
+      ],
+      "contradictions": [
+        "The nine-evaluation aggregate does not establish equal performance on individual tasks. Cost calculations exclude repeats and depend on measured usage and applicable prices."
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "2027-01-01-fbd7eb5963b0",
+      "claim": "Artificial Analysis described Grok 5 access through SpaceX as request-only on December 31.",
+      "evidence_state": "reported",
+      "entities": [
+        "Grok 5",
+        "SpaceX",
+        "Artificial Analysis"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_benchmark",
+          "name": "Artificial Analysis availability notes",
+          "url": "https://artificialanalysis.ai/articles/grok-5"
+        }
+      ],
+      "contradictions": [
+        "No direct provider announcement or general API availability was verified."
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "2027-01-01-69518ca04412",
+      "claim": "Pluto reported that npm still served vulnerable mcp-http-server 1.2.4 on December 28 despite a July 1 source fix under the same version. The commands and filesystem packages at 1.2.29 were also affected.",
+      "evidence_state": "reported",
+      "entities": [
+        "ByteDance",
+        "UI-TARS",
+        "Pluto Security",
+        "npm"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+        },
+        {
+          "role": "journalism",
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks"
+        },
+        {
+          "role": "journalism",
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+        }
+      ],
+      "contradictions": [
+        "The latest explicit installation check was December 28. No subsequent npm release or direct maintainer advisory was verified."
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "2027-01-01-683caaa43699",
+      "claim": "UI-TARS is ByteDance's computer-operating AI agent. Affected HTTP servers listened on all interfaces by default without authentication, exposing command execution with server-user privileges or file access within configured folders. VulnCheck reportedly observed attempts against decoys.",
+      "evidence_state": "reported",
+      "entities": [
+        "UI-TARS",
+        "VulnCheck",
+        "Pluto Security"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
+        },
+        {
+          "role": "journalism",
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks"
+        }
+      ],
+      "contradictions": [
+        "Exposure depends on reachability and configuration. Attempts against decoys do not establish a victim count. A separate browser-related issue demonstrated in a lab limits protection from localhost binding alone."
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "2027-01-01-4b45794f2762",
+      "claim": "Jamf conducted a controlled execution of RPG Stealer, distributed through a signed macOS loader disguised as a Chrome updater. The malware enables remote access and data collection. Jamf reported revocation of the developer identity.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Jamf Threat Labs",
+        "RPG Stealer",
+        "Apple",
+        "macOS"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "primary",
+          "name": "Jamf Threat Labs",
+          "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+        }
+      ],
+      "contradictions": [
+        "The controlled execution and documented malware distribution do not establish a confirmed field victim. Revocation does not establish that previously infected systems are clean. The retrieved excerpt ends before the detailed collection sequence."
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "2027-01-01-ab4532cb1875",
+      "claim": "The Hacker News reported that RPG Stealer targets credentials for Codex, Claude Code and GitHub Copilot among other developer tools.",
+      "evidence_state": "reported",
+      "entities": [
+        "RPG Stealer",
+        "Codex",
+        "Claude Code",
+        "GitHub Copilot"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+        }
+      ],
+      "contradictions": [
+        "The available Jamf excerpt does not enumerate the coding tools. Successful theft from individual tools, victim numbers and the full affected macOS version range remain unverified."
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "2027-01-01-5d302878030a",
+      "claim": "Google disclosed on December 29 that an attacker exploited a weakness involving an employee credential on December 24–25 and obtained Gemini 4 Hydrogen and Carbon code from a standalone cloud testing environment.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Google",
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary",
+          "name": "Google incident statement",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk"
+        },
+        {
+          "role": "journalism",
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+        }
+      ],
+      "contradictions": [
+        "The exact credential weakness and copied material remain undisclosed. Theft of model weights is unconfirmed."
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "2027-01-01-c0b2be578ee1",
+      "claim": "Google said it blocked the attacker's access and found no signs of model tampering or unauthorized access to customer, user or training data.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Google",
+        "Gemini"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary",
+          "name": "Google incident statement",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?googsrc=ai-uk"
+        }
+      ],
+      "contradictions": [
+        "These are Google's findings during an ongoing investigation."
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "2027-01-01-1ef390ca476c",
+      "claim": "The December 31 llama.cpp 1.3.0 release adds persistent server prompt caching and disk-backed caching for mixture-of-experts models. Maintainer documentation describes optional disk caching that requires the RAM cache and permits reuse after a restart.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "llama.cpp"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary",
+          "name": "llama.cpp v1.3.0 release",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"
+        },
+        {
+          "role": "primary_documentation",
+          "name": "llama.cpp server documentation",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md?ref=cognativ.com"
+        }
+      ],
+      "contradictions": [
+        "The experimental disk cache is disabled by default. Repeating a request without restarting can exercise the RAM cache alone. The documentation is on a moving branch. The retrieved release excerpt supplies no comparative latency, storage traffic or memory measurements."
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "id": "2027-01-01-1b445163823a",
+      "claim": "Ollama's quickstart documents opening the app, downloading Gemma 4 E2B with ollama pull gemma4:e2b and using gemma4:e2b locally. The download is about 7.2 GB. Ollama recommends 8 GB of available graphics or Mac unified memory. System memory fallback may slow replies.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Ollama",
+        "Gemma 4 E2B"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary_documentation",
+          "name": "Ollama Quickstart",
+          "url": "https://docs.ollama.com/quickstart"
+        }
+      ],
+      "contradictions": [
+        "The memory recommendation applies to this example. Larger context windows require additional memory. The local server can route :cloud models to Ollama's cloud. Direct hosted requests can use unsuffixed model names, so the destination and model selection both matter."
+      ],
+      "date": "2027-01-01"
     }
   ]
 }
