@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "AI Daily Brief canonical bilingual edition",
+  "title": "AI Weekly Brief canonical bilingual edition",
   "type": "object",
   "required": [
     "date",
@@ -277,45 +277,6 @@
       "minItems": 3,
       "items": {
         "type": "string"
-      }
-    },
-    "weekly_review": {
-      "type": "object",
-      "required": [
-        "week",
-        "headline",
-        "intro",
-        "sections"
-      ],
-      "properties": {
-        "week": {
-          "type": "string"
-        },
-        "headline": {
-          "$ref": "#/$defs/localized"
-        },
-        "intro": {
-          "$ref": "#/$defs/localized"
-        },
-        "sections": {
-          "type": "array",
-          "minItems": 3,
-          "items": {
-            "type": "object",
-            "required": [
-              "title",
-              "body"
-            ],
-            "properties": {
-              "title": {
-                "$ref": "#/$defs/localized"
-              },
-              "body": {
-                "$ref": "#/$defs/localizedList"
-              }
-            }
-          }
-        }
       }
     },
     "research_audit": {

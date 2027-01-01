@@ -35,7 +35,7 @@ SECTIONS = {
 
 SECTION_GUIDE = """Choose one category per event by its main consequence. Use these keys in order.
 Omit quiet sections. Limits are ceilings. Never repeat a story as a quick link.
-Consider discoveries even on busy days. A new release belongs in tools. Use discoveries
+Consider discoveries even on busy weeks. A new release belongs in tools. Use discoveries
 for an overlooked project with documented activity in the last 14 days and a concrete
 task, input and observable benefit. Prefer free, open-source or self-hosted projects.
 Avoid ads, routine tutorials, repeated projects, and implying an older project just launched.
@@ -67,7 +67,7 @@ unless the result transfers to a familiar task. No quotas. Require a specific an
 at least one question per story, including quick links.
 """ + "\n".join(f"- {key}: {question}" for key, question in READER_VALUES.items()) + """
 Require a new development, decision, credible finding or concrete risk in the
-coverage window. Allow only the stated exceptions for unpublished carry-over and dated discoveries. A fresh tutorial, a newly published example of an existing feature,
+coverage window. Only dated discoveries may fall outside the week. A fresh tutorial, a newly published example of an existing feature,
 a routine API call or a product-specific setup tip alone is insufficient, even as a quick link.
 For a niche product, identify a concrete result or change that matters to people outside
 its customer base. Ask what remains useful if the product name disappears. Preserve new
@@ -88,9 +88,7 @@ Cite the dated original and the project. A listing, generic activity or a README
 does not prove a launch. A commit dates only that change. Verify what it changed.
 Use GitHub github_activity links only for the specific release or commit they document.
 Use original article URLs instead of Google News. Search by title and publisher if unresolved.
-Candidates in pool "carry" may precede window_start but must be unpublished, material
-and within carry_start. State the original date and why it still matters. Those in pool
-"discovery" are eligible only as discoveries. Skip unchanged previous coverage.
+Candidates in pool "discovery" are eligible only as discoveries. State the date. Skip unchanged previous coverage.
 Use changed to state what actually changed or was discovered and when. In why
 state a concrete consequence for AI/IT readers beyond a product's existing users,
 or the affected audience for a security alert. Use the rejection codes tip_only and product_niche for mere tips and narrow product examples.

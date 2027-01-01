@@ -12,7 +12,7 @@ STORY_AUDIT_FIELDS = {"counterevidence": "assessment", "builder_actions": "actio
 STORY_AUDIT_PREFIXES = tuple(f"/research_audit/{field}/" for field in STORY_AUDIT_FIELDS)
 
 
-PROMPT = """Repair the specified text in the bilingual AI Daily Brief. Return only JSON
+PROMPT = """Repair the specified text in the bilingual AI Weekly Brief. Return only JSON
 {"changes":[{"op":"replace","path":"/exact/pointer","value":"corrected text"}]}.
 Use 1–40 distinct paths from editable_paths. The keys of draft_blocks are absolute JSON
 Pointer prefixes for the original draft. Replace individual strings, never parent objects or lists.

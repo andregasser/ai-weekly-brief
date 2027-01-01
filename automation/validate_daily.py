@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the minimum publishing contract for one AI Daily Brief edition."""
+"""Validate the minimum publishing contract for one AI Weekly Brief edition."""
 
 from __future__ import annotations
 
@@ -203,7 +203,7 @@ def main() -> int:
             expected = sum(v.get("target") != "cover" for v in research.get("visual_plan", []))
             if fragment.count('class="editorial-visual ') != expected:
                 raise AssertionError("Rendered graphics do not match the editorial visual plan")
-    print(f"Validated AI Daily Brief publishing contract for {run_date}")
+    print(f"Validated AI Weekly Brief publishing contract for {run_date}")
     return 0
 
 

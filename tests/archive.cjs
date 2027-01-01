@@ -33,7 +33,7 @@ const editions = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/archiv
         const cards = await page.locator('.archive-card').evaluateAll(links => links.map(a => ({date:a.querySelector('time').dateTime, title:a.querySelector('strong').textContent, href:a.href})));
         assert.deepEqual(cards.map(card => card.date), editions.map(item => item.date));
         for (const [i, card] of cards.entries()) {
-          assert.equal(card.title, editions[i].headline?.[language] || 'AI Daily Brief');
+          assert.equal(card.title, editions[i].headline?.[language] || 'AI Weekly Brief');
           const url = new URL(card.href);
           assert.equal(url.searchParams.get('date'), editions[i].date);
           assert.equal(url.searchParams.get('lang'), language);

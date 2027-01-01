@@ -328,8 +328,14 @@ def render(output, run_date, entries, report=None):
                       f"- Meldungen von {local('window_start')} bis {local('as_of')}",
                       f"- Erste Vorauswahl ab {local('base')} · {windows['initial']} Themen, "
                       f"{windows['direct']} direkte Kandidaten",
-                      "- " + ("Auf 48 Stunden erweitert" if windows["extended"] else "Keine Erweiterung nötig"),
-                      f"- Nachlese ab {local('carry_start')} · Entdeckungen ab {local('discovery_start')}"])
+                      f"- Entdeckungen ab {local('discovery_start')}"])
+        if windows.get("cadence") == "weekly":
+            dates = ", ".join(windows["snapshot_dates"]) or "keine"
+            lines.append(f"- Wochenrückblick · {windows['archive_count']} Kandidaten aus gespeicherten Feeds")
+            lines.append(f"- Eingelesene Tagesstände inkl. Entdeckungen · {dates}")
+        else:
+            lines.append("- " + ("Auf 48 Stunden erweitert" if windows["extended"] else "Keine Erweiterung nötig"))
+            lines.append(f"- Nachlese ab {local('carry_start')}")
         filters = {
             "future": "Datum in der Zukunft", "age": "Ausserhalb des Zeitfensters",
             "covered": "Frühere Berichterstattung", "routine": "Routine oder reiner Tipp",

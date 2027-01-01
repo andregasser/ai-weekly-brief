@@ -37,6 +37,13 @@ def as_of(run_date):
     return min(datetime.now(timezone.utc), end.astimezone(timezone.utc))
 
 
+def weekly_start(now):
+    # Keep the same Zurich wall-clock hour across DST changes. Include a small
+    # overlap so differences in timer jitter cannot leave a gap between issues.
+    local = now.astimezone(ZoneInfo("Europe/Zurich"))
+    return (local.replace(minute=0, second=0, microsecond=0) - timedelta(days=7)).astimezone(timezone.utc)
+
+
 def bounds(now, previous):
     base = now - timedelta(hours=24)
     last = instant(previous)
@@ -80,7 +87,7 @@ def originals(items):
             item.update(google_url=item["url"], url=match["url"])
 
 
-def archived(output, run_date):
+def archived(output, run_date, *, weekly=False):
     """Read at most one snapshot per day. Never inherit a previous run's decisions."""
     if output.parent.parent.name != run_date or not output.parent.name.startswith("run."):
         return
@@ -93,8 +100,12 @@ def archived(output, run_date):
                 saved = json.loads(path.read_text(encoding="utf-8"))
                 if saved["run_date"] != day:
                     continue
+                if not isinstance(saved.get("items"), list):
+                    continue
                 for row in saved["items"]:
-                    if row.get("archived_on") or not instant(row.get("published_at")):
+                    if not isinstance(row, dict) or not all(row.get(k) for k in ("url", "source", "title")):
+                        continue
+                    if row.get("archived_on") or (not weekly and not instant(row.get("published_at"))):
                         continue
                     yield dict(row, archived_on=day)
                 break
@@ -102,8 +113,11 @@ def archived(output, run_date):
                 continue
 
 
-def collect(feeds, history, now, previous, limits, past=()):
-    start, floor = bounds(now, previous)
+def collect(feeds, history, now, previous, limits, past=(), *, weekly=False):
+    if weekly:
+        start = floor = weekly_start(now)
+    else:
+        start, floor = bounds(now, previous)
     earliest = now - timedelta(days=14)
     live = [dict(i) for feed in feeds for i in feed["items"]]
     originals(live)
@@ -111,9 +125,11 @@ def collect(feeds, history, now, previous, limits, past=()):
     current, reserve, projects = [], [], []
     excluded = Counter()
     index = curation.coverage_index(history)
+    snapshots = set()
     for item in live + list(past):
         saved = item.get("archived_on")
         if saved:
+            snapshots.add(saved)
             if item["url"] in seen:
                 continue
             seen.add(item["url"])
@@ -127,7 +143,12 @@ def collect(feeds, history, now, previous, limits, past=()):
         if stamp and stamp > now:
             excluded["future"] += 1
             continue
-        if not saved and (not stamp or stamp >= start):
+        # Archived articles in the weekly window compete on the same terms as
+        # live leads. A snapshot date never substitutes for a publication date.
+        if weekly and saved and not stamp and saved < start.date().isoformat():
+            excluded["age"] += 1
+            continue
+        if (weekly or not saved) and (not stamp or stamp >= start):
             current.append(item)
             continue
         if not stamp or stamp < min(earliest, floor):
@@ -174,7 +195,8 @@ def collect(feeds, history, now, previous, limits, past=()):
     for _, _, item in sorted(projects, key=lambda r: r[:2], reverse=True)[:6]:
         chosen.append(dict(item, pool="discovery"))
     items = [dict(item, candidate_id=f"F{i:03d}") for i, item in enumerate(chosen, 1)]
-    return items, dict(as_of=now.isoformat(), previous=previous, base=start.isoformat(),
+    return items, dict(cadence="weekly" if weekly else "daily", snapshot_dates=sorted(snapshots),
+                       as_of=now.isoformat(), previous=previous, base=start.isoformat(),
                        archive_count=sum(bool(i.get("archived_on")) for i in items), live_count=len(live),
                        window_start=window.isoformat(), carry_start=floor.isoformat(),
                        discovery_start=earliest.isoformat(), initial=len(initial), direct=direct,

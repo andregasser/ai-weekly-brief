@@ -6,6 +6,8 @@ const path = require('node:path');
 const base = process.env.BRIEF_URL || 'http://127.0.0.1:8766/';
 const date = process.env.BRIEF_DATE || '2026-09-24';
 const covers = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/covers.json'), 'utf8'));
+const archive = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/archive.json'), 'utf8'));
+const weekly = archive.find(row => row.date === date)?.cadence === 'weekly';
 const newsletter = covers[date]?.layout === 'newsletter';
 const digest = covers[date]?.layout === 'digest';
 const hasIllustration = !!covers[date]?.illustration;
@@ -21,7 +23,11 @@ const hasIllustration = !!covers[date]?.illustration;
         await page.goto(`${base}?date=${date}&lang=${lang}#brief`);
         await page.waitForSelector('#brief-content[aria-busy="false"] .story');
         if (newsletter) {
-          assert.equal(await page.getByRole('heading', {level:1}).textContent(), 'AI Daily Brief');
+          assert.equal(await page.getByRole('heading', {level:1}).textContent(), weekly ? 'AI Weekly Brief' : 'AI Daily Brief');
+          if (weekly) {
+            assert.match(await page.locator('h2.concept-section-title').innerText(),
+              lang === 'de' ? /Konzept der Woche/ : /Concept of the Week/);
+          }
           assert.ok(await page.locator('#edition').evaluate(el => el.offsetHeight <= 1));
           assert.ok(await page.locator('#hero-date').isVisible());
           assert.match(await page.locator('#edition-label').textContent(), /Lesezeit|min read/);

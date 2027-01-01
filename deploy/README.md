@@ -1,4 +1,4 @@
-# AI Daily Brief auf dem Ubuntu-Server
+# AI Weekly Brief auf dem Ubuntu-Server
 
 Der systemd-Timer startet täglich einen kurzlebigen Container. Für jeden Tageslauf lädt der Container den aktuellen Stand von `main` in ein temporäres Verzeichnis und protokolliert die Commit-ID. Nach dem Lauf löscht er dieses Verzeichnis. Das Entwicklungsprojekt unter `/srv/projects/ai-daily-brief` bleibt für T3 verfügbar. Der Tageslauf braucht dort weder einen Mount noch ein `git pull`.
 
@@ -91,9 +91,11 @@ docker compose run --rm -T ai-daily-brief --test
 
 Erwartet werden `Logged in using ChatGPT`, eine Commit-ID und bestandene Tests. Bei abgelaufener Sitzung die Anmeldung wiederholen. Zugangsdaten bleiben ausserhalb des Build-Kontexts.
 
-## Tageslauf und Veröffentlichung
+## Tägliche Sammlung und Sonntagsausgabe
 
-Der Dienst nutzt diese Einstellungen für die tägliche Einreichung. Falls beim bestehenden Dienst nur der Startbefehl geändert werden muss, lässt er sich mit `sudo systemctl edit ai-daily-brief.service` überschreiben. Die leere Zeile `ExecStart=` entfernt den alten Befehl im Override.
+Montag bis Samstag speichert der Container die Feed-Einträge im jeweiligen Lauf unter `.ai-daily/feed-items.json`. Diese Läufe brauchen kein Codex-Kontingent. Am Sonntag prüft er zusätzlich die aktuellen Feeds, wählt die stärksten Entwicklungen der vergangenen sieben Tage und erstellt genau eine Ausgabe auf Deutsch und Englisch. GitHub Actions akzeptiert nur Sonntagsausgaben. Die Veröffentlichung erfolgt nach den Prüfungen.
+
+Für den Wechsel genügt der bestehende Dienst mit `--submit`. Falls beim bestehenden Dienst nur der Startbefehl geändert werden muss, lässt er sich mit `sudo systemctl edit ai-daily-brief.service` überschreiben. Die leere Zeile `ExecStart=` entfernt den alten Befehl im Override.
 
 ```ini
 [Service]
@@ -102,9 +104,17 @@ ExecStart=
 ExecStart=/usr/bin/docker compose run --rm -T ai-daily-brief --submit
 ```
 
-Der bestehende Timer mit `OnCalendar=*-*-* 07:00:00 Europe/Zurich` kann unverändert bleiben. So prüfst du den nächsten Start und das Protokoll des letzten Laufs.
+Der bisherige Timer funktioniert weiter und startet auch am Sonntag um 07:00 Uhr. Für Montag bis Samstag um 07:00 Uhr und Sonntag um 08:00 Uhr Schweizer Zeit genügt eine Ergänzung auf dem Ubuntu-Host. Die leere Zeile `OnCalendar=` ersetzt die bisherige Startzeit. Der Dienst selbst bleibt unverändert.
 
 ```bash
+sudo mkdir -p /etc/systemd/system/ai-daily-brief.timer.d
+printf '%s\n' '[Timer]' 'OnCalendar=' \
+  'OnCalendar=Mon..Sat *-*-* 07:00:00 Europe/Zurich' \
+  'OnCalendar=Sun *-*-* 08:00:00 Europe/Zurich' | \
+  sudo tee /etc/systemd/system/ai-daily-brief.timer.d/weekly.conf
+sudo systemctl daemon-reload
+sudo systemctl restart ai-daily-brief.timer
+systemctl cat ai-daily-brief.timer --no-pager
 systemctl list-timers ai-daily-brief.timer --no-pager
 journalctl -u ai-daily-brief.service -n 50 --no-pager
 ```
@@ -114,11 +124,11 @@ Für einen manuellen Lauf im Docker-Verzeichnis den gewünschten Modus angeben, 
 | Modus | Ergebnis |
 | --- | --- |
 | `--test` | Lädt `main` und führt die Python-Tests ohne echte KI-Anfragen aus. |
-| `--preview` | Erstellt eine Vorschau im angezeigten Laufverzeichnis. |
-| `--local` (Standard) | Aktualisiert nach erfolgreicher Validierung `runs/latest` und übernimmt beim nächsten lokalen Lauf dessen Archiv. |
-| `--submit` | Überträgt die validierte Ausgabe auf `brief/YYYY-MM-DD`. GitHub Actions prüft sie vor der Veröffentlichung. |
+| `--preview` | Erstellt auch unter der Woche eine Wochenvorschau im angezeigten Laufverzeichnis. |
+| `--local` (Standard) | Sammelt täglich und aktualisiert sonntags nach erfolgreicher Validierung `runs/latest` und übernimmt beim nächsten lokalen Lauf dessen Archiv. |
+| `--submit` | Sammelt täglich und überträgt sonntags die validierte Ausgabe auf `brief/YYYY-MM-DD`. GitHub Actions prüft sie vor der Veröffentlichung. |
 
-Die drei redaktionellen Modi verwenden bei einer neuen Generierung Codex-Kontingent. Bereits auf `main` veröffentlichte Tagesausgaben werden übersprungen. Bei `--submit` verhindert auch ein bestehender Tagesbranch eine erneute Einreichung. Alte Laufverzeichnisse bleiben für die Diagnose erhalten. Beim Aufräumen das Ziel von `runs/latest` aufbewahren.
+Die drei redaktionellen Modi verwenden bei einer neuen Generierung Codex-Kontingent. Bereits auf `main` veröffentlichte Ausgaben desselben Datums werden übersprungen. Bei `--submit` verhindert auch ein bestehender Sonntagsbranch eine erneute Einreichung. Alte Laufverzeichnisse bleiben für die Diagnose erhalten. Beim Aufräumen das Ziel von `runs/latest` aufbewahren.
 
 Änderungen an Generator, Textvorgaben und Quellen kommen mit dem nächsten Lauf von `main`. Änderungen an den Dateien in `deploy/` müssen separat ins Docker-Verzeichnis übernommen werden. Bei geänderten Python-Abhängigkeiten die Versionen im Dockerfile mit `automation/requirements.txt` abgleichen und das Image neu bauen.
 
@@ -126,7 +136,7 @@ Die drei redaktionellen Modi verwenden bei einer neuen Generierung Codex-Konting
 
 Nach jeder Codex-Phase zeigt die Konsole Laufzeit, Eingabe, Cache, Ausgabe, Reasoning und abgeschlossene Websuchaktionen. Am Ende der Generierung folgt die Summe des aktuellen Versuchs. Das Monitoring benötigt keinen zusätzlichen Modellaufruf.
 
-Die Tagesdatei enthält unter `runs` alle gemessenen Versuche einschließlich Vorschauen und Fehlversuchen. Der Schlüssel entspricht dem Namen des jeweiligen Laufverzeichnisses. `totals` auf oberster Ebene summiert die gemeldeten Werte des Tages. Bei einer Wiederaufnahme zählen nur neu ausgeführte Phasen.
+Reine Sammelläufe erzeugen keine Tokenstatistik. Die Tagesdatei enthält unter `runs` alle gemessenen Versuche einschließlich Vorschauen und Fehlversuchen. Der Schlüssel entspricht dem Namen des jeweiligen Laufverzeichnisses. `totals` auf oberster Ebene summiert die gemeldeten Werte des Tages. Bei einer Wiederaufnahme zählen nur neu ausgeführte Phasen.
 
 ```bash
 cat "/srv/data/ai-daily-brief/runs/metrics/$(TZ=Europe/Zurich date +%F).json"
@@ -136,7 +146,7 @@ Im einzelnen Lauf liegt eine Kopie unter `.ai-daily/diagnostics/token-usage.json
 
 Unter `stages` stehen je Aufruf die Anzahl der übergebenen Quellenauszüge (`evidence_pages`) und die Zeichenanzahl ihrer Texte (`evidence_chars`). Die Konsole zeigt für Entwurf und Review zusätzlich die Werte vor der Auswahl. Die Zeichenanzahl umfasst nur die Auszüge, keine weiteren Anweisungen oder Websuchergebnisse.
 
-## Auswahl an ruhigen Tagen
+## Themenauswahl der Woche
 
 Unter `runs/JJJJ-MM-TT/run.*/.ai-daily/selection.md` stehen das Zeitfenster
 in Schweizer Zeit, die Gründe für abgelehnte Themen, fehlende Belege und
@@ -147,7 +157,6 @@ bis zu dreimal suchen. Das unabhängige Review darf einmal suchen.
 Die letzten 14 Tage der Laufverzeichnisse liefern zusätzliche Themen aus
 `feed-items.json`. Ohne diese Dateien funktionieren die aktuellen Feeds weiterhin.
 Für öffentliche GitHub-Metadaten ist kein zusätzlicher Schlüssel nötig.
-Der Timer und die Docker-Konfiguration bleiben unverändert.
 
 ## Tagescache für Quellenauszüge
 

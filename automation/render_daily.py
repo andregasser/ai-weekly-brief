@@ -61,12 +61,12 @@ def slug(value: str) -> str:
 
 LABELS = {
     "de": {
-        "sources": "Quellen", "concept": "🧠 Konzept des Tages", "intuition": "Worum geht es?",
+        "sources": "Quellen", "concept": "🧠 Konzept der Woche", "intuition": "Worum geht es?",
         "technical": "Wie funktioniert das?", "example": "Ein Beispiel aus dem Alltag", "practical": "Selbst ausprobieren",
         "next": "Was wir beobachten",
     },
     "en": {
-        "sources": "Sources", "concept": "🧠 Concept of the Day", "intuition": "What is it?",
+        "sources": "Sources", "concept": "🧠 Concept of the Week", "intuition": "What is it?",
         "technical": "How does it work?", "example": "An everyday example", "practical": "Try it yourself",
         "next": "What we’re watching",
     },
@@ -134,8 +134,8 @@ def news_section(kind: str, stories: list, lang: str, start: int) -> str:
 
 def activity_html(activity, lang):
     heading, needs, action, result = (
-        ("Heute ausprobieren", "Voraussetzung", "So geht’s", "Darauf achten") if lang == "de"
-        else ("Try it today", "What you need", "What to do", "What to look for"))
+        ("Diese Woche ausprobieren", "Voraussetzung", "So geht’s", "Darauf achten") if lang == "de"
+        else ("Try it this week", "What you need", "What to do", "What to look for"))
     return "\n".join([
         '<section class="chapter try-today">',
         f'  <h2><span class="editorial-icon" aria-hidden="true">🧪</span>{heading}</h2>',
@@ -224,28 +224,6 @@ def render(brief: dict[str, Any], lang: str) -> str:
     return "\n".join(part for part in output if part) + "\n"
 
 
-def render_weekly(review: dict[str, Any], lang: str) -> str:
-    week = review.get("week")
-    sections = review.get("sections")
-    if not isinstance(week, str) or not isinstance(sections, list) or len(sections) < 3:
-        raise ValueError("Sunday weekly_review needs week and at least three sections")
-    output = [
-        '<section class="briefing-intro">',
-        f'  <span class="brief-label">WEEKLY INTELLIGENCE REVIEW · {esc(week)}</span>',
-        f'  <h2>{esc(loc(review.get("headline"), lang, "weekly_review.headline"))}</h2>',
-        f'  <p>{esc(loc(review.get("intro"), lang, "weekly_review.intro"))}</p>',
-        "</section>",
-    ]
-    for section in sections:
-        output.extend([
-            f'<h2 class="chapter">{esc(loc(section.get("title"), lang, "weekly_review.section.title"))}</h2>',
-            '<section class="story">',
-            paragraphs(section.get("body", {}).get(lang, []) if isinstance(section.get("body"), dict) else []),
-            "</section>",
-        ])
-    return "\n\n".join(part for part in output if part and str(part).strip()) + "\n"
-
-
 def validate_brief(brief: dict[str, Any], expected_date: str | None) -> None:
     run_date = brief.get("date")
     if not isinstance(run_date, str):
@@ -259,8 +237,6 @@ def validate_brief(brief: dict[str, Any], expected_date: str | None) -> None:
         raise ValueError("Missing concept")
     if not isinstance(brief.get("tags"), list) or len(brief["tags"]) < 3:
         raise ValueError("At least three tags are required")
-    if date.fromisoformat(run_date).weekday() == 6 and not isinstance(brief.get("weekly_review"), dict):
-        raise ValueError("Sunday editions require weekly_review")
 
 
 def update_metadata(brief: dict[str, Any]) -> None:
@@ -268,13 +244,13 @@ def update_metadata(brief: dict[str, Any]) -> None:
     de_path = f"briefings/{run_date}-de.html"
     en_path = f"briefings/{run_date}-en.html"
     updated_at = brief.get("updated_at") or datetime.now().astimezone().isoformat(timespec="seconds")
-    write_json(ROOT / "data/latest.json", {"date": run_date, "de": de_path, "en": en_path, "updated_at": updated_at, "layout": "newsletter", "headline": brief["headline"]})
+    write_json(ROOT / "data/latest.json", {"date": run_date, "de": de_path, "en": en_path, "updated_at": updated_at, "layout": "newsletter", "cadence": "weekly", "headline": brief["headline"]})
 
     archive_path = ROOT / "data/archive.json"
     archive = load(archive_path)
     archive = [item for item in archive if item.get("date") != run_date]
     archive.insert(0, {
-        "date": run_date, "de": de_path, "en": en_path,
+        "date": run_date, "de": de_path, "en": en_path, "cadence": "weekly",
         "headline": brief["headline"], "tags": brief["tags"],
         "concept": brief["concept"]["title"],
     })
@@ -354,15 +330,10 @@ def main() -> int:
             output = ROOT / f"briefings/{brief['date']}-{lang}.html"
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(render(brief, lang), encoding="utf-8")
-            if isinstance(brief.get("weekly_review"), dict):
-                weekly = brief["weekly_review"]
-                weekly_output = ROOT / f"weekly/{weekly['week']}-{lang}.html"
-                weekly_output.parent.mkdir(parents=True, exist_ok=True)
-                weekly_output.write_text(render_weekly(weekly, lang), encoding="utf-8")
         update_metadata(brief)
         if args.approved:
             update_intelligence.update(brief, ROOT, predictions)
-        print(f"Rendered bilingual AI Daily Brief for {brief['date']}")
+        print(f"Rendered bilingual AI Weekly Brief for {brief['date']}")
         return 0
     except (ValueError, KeyError, TypeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

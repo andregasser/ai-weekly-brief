@@ -33,9 +33,9 @@ class DailyPipelineTests(unittest.TestCase):
         doc = brief()
         renderer.validate_brief(doc, doc["date"])
         for lang, labels in (("de", ["Modelle &amp; Plattformen",
-                                    "Quick Links", "Konzept des Tages", "Was wir beobachten"]),
+                                    "Quick Links", "Konzept der Woche", "Was wir beobachten"]),
                              ("en", ["Models &amp; Platforms",
-                                    "Quick Links", "Concept of the Day", "What we’re watching"])):
+                                    "Quick Links", "Concept of the Week", "What we’re watching"])):
             output = renderer.render(doc, lang)
             validate_daily.validate_newsletter(output, lang)
             positions = [output.index(label) for label in labels]

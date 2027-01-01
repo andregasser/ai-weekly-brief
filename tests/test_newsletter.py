@@ -239,7 +239,7 @@ class NewsletterTests(unittest.TestCase):
     def test_optional_activity_rendered_once_before_lesson_outside_news_count(self):
         doc = self.activity()
         generate_daily.validate_draft(doc, doc["date"], {URL})
-        for lang, label in (("de", "Heute ausprobieren"), ("en", "Try it today")):
+        for lang, label in (("de", "Diese Woche ausprobieren"), ("en", "Try it this week")):
             output = render_daily.render(doc, lang)
             self.assertIn("A &amp; B", output)
             self.assertLess(output.index('id="story-4"'), output.index(label))

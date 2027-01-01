@@ -18,8 +18,16 @@ export BRIEF_METRICS_DIR="$state/metrics"
 output="$state/$date_key"
 mkdir -p "$output"
 exec 9>"$state/daily.lock"
-flock -n 9 || { echo "Another daily run is active" >&2; exit 1; }
+flock -n 9 || { echo "Another brief run is active" >&2; exit 1; }
 python=$(command -v python3)
+# The existing timer runs daily. Only a Sunday run may publish or advance latest.
+if [[ $mode != --preview && $(date -d "$date_key" +%u) != 7 ]]; then
+  work=$(mktemp -d "$output/run.XXXXXXXX")
+  echo "Collecting feeds for Sunday without Codex: $work"
+  "$python" automation/run_step.py collect --timeout 120 --output "$work/.ai-daily/diagnostics" -- \
+    "$python" automation/prepare_daily_context.py "$date_key" --collect-only --output-dir "$work/.ai-daily"
+  exit 0
+fi
 if [[ $mode == --local && -f "$state/latest/briefings/$date_key-de.html" ]]; then
   "$python" "$state/latest/automation/validate_daily.py" "$date_key"
   echo "Local edition already generated"
@@ -77,9 +85,9 @@ fi
 "$python" automation/render_daily.py .ai-daily/daily-brief.json --date "$date_key" --approved
 "$python" automation/validate_daily.py "$date_key"
 if [[ $mode == --submit ]]; then
-  git add briefings weekly data assets/illustrations
+  git add briefings data assets/illustrations
   git diff --cached --check
-  git -c user.name="AI Daily Brief" -c user.email="ai-daily-brief@users.noreply.github.com" commit -m "chore(brief): publish AI Daily Brief $date_key"
+  git -c user.name="AI Weekly Brief" -c user.email="ai-daily-brief@users.noreply.github.com" commit -m "chore(brief): publish AI Weekly Brief $date_key"
   git push origin "HEAD:refs/heads/brief/$date_key"
 elif [[ $mode == --local ]]; then
   ln -s "$date_key/${work##*/}" "$output/latest.${work##*/}"

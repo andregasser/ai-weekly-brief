@@ -146,6 +146,7 @@ function normalizeHeadingHierarchy(article, retag) {
     [/^business\s*(?:&|und|and)\s*(?:strategie|strategy)$/i, de ? 'Business & Strategie' : 'Business & Strategy', '💼', 'business'],
     [/^(?:modelle|models),?\s*agents\s*(?:&|und|and)\s*engineering$/i, de ? 'Modelle, Agents & Engineering' : 'Models, Agents & Engineering', '🛠️', 'engineering'],
     [/^emerging signal$/i, 'Emerging Signal', '💡', 'emerging'],
+    [/^(?:konzept der woche|concept of the week)$/i, de ? 'Konzept der Woche' : 'Concept of the Week', '🧠', 'concept'],
     [/^(?:konzept des tages|concept of the day)$/i, de ? 'Konzept des Tages' : 'Concept of the Day', '🧠', 'concept'],
     [/^(?:was als nächstes wichtig wird|what (?:comes|matters) next|what to watch next)$/i, de ? 'Was als Nächstes wichtig wird' : 'What comes next', '🔭', 'outlook'],
     [/^(?:was aus unseren prognosen wurde|how our forecasts held up)$/i, de ? 'Was aus unseren Prognosen wurde' : 'How our forecasts held up', '📊', 'forecast-history'],
@@ -333,9 +334,9 @@ function normalizeConceptMarkup(article, retag) {
     concept.classList.add('concept-feature');
     let heading = concept.previousElementSibling;
     if (heading?.classList.contains('section-intro')) heading = heading.previousElementSibling;
-    if (!heading?.matches('.chapter') || !/konzept des tages|concept of the day/i.test(heading.textContent)) {
+    if (!heading?.matches('.chapter') || !/konzept (?:des tages|der woche)|concept of the (?:day|week)/i.test(heading.textContent)) {
       const label = concept.querySelector(':scope > .section-kicker, :scope > .concept-head > span');
-      if (label && /konzept des tages|concept of the day/i.test(label.textContent)) {
+      if (label && /konzept (?:des tages|der woche)|concept of the (?:day|week)/i.test(label.textContent)) {
         const parent = label.parentElement;
         heading = retag(label, 'h2');
         concept.before(heading);
@@ -347,7 +348,10 @@ function normalizeConceptMarkup(article, retag) {
     }
     heading.classList.remove('section-kicker');
     heading.classList.add('chapter', 'concept-section-title');
-    heading.textContent = /konzept/i.test(heading.textContent) ? 'Konzept des Tages' : 'Concept of the Day';
+    const weekly = /woche|week/i.test(heading.textContent);
+    heading.textContent = /konzept/i.test(heading.textContent)
+      ? (weekly ? 'Konzept der Woche' : 'Konzept des Tages')
+      : (weekly ? 'Concept of the Week' : 'Concept of the Day');
     const icon = editorialNode('span', 'editorial-icon', '🧠');
     icon.setAttribute('aria-hidden', 'true');
     heading.prepend(icon);
@@ -455,19 +459,20 @@ function decorateEditorialMarkup(article) {
 function renderEditionCover(article, meta, language, covers) {
   const de = language === 'de';
   const cover = covers?.[meta.date];
+  const publication = meta.cadence === 'weekly' ? 'AI Weekly Brief' : 'AI Daily Brief';
   const title = document.getElementById('cover-title');
   const intro = article.querySelector('.briefing-intro');
-  const heading = intro?.querySelector('h2')?.textContent || meta.headline?.[language] || 'AI Daily Brief';
+  const heading = intro?.querySelector('h2')?.textContent || meta.headline?.[language] || 'AI Weekly Brief';
   title.classList.add('long-title');
   const newsletter = article.querySelector('[data-edition="newsletter"]');
   const digest = newsletter || article.querySelector('[data-edition="digest"]');
-  title.textContent = digest ? 'AI Daily Brief' : heading;
+  title.textContent = digest ? publication : heading;
   document.getElementById('cover-kicker').textContent = cover?.kicker?.[language] || (de ? 'Die Leitgeschichte / ' : 'The lead story / ') + meta.date;
   const text = intro?.querySelector('p')?.textContent || '';
   const excerpt = text.length > 230 ? text.slice(0, 230).replace(/\s+\S*$/, '') + ' …' : text;
   document.getElementById('cover-deck').textContent = cover?.deck?.[language] || excerpt;
-  document.getElementById('edition-label').textContent = new URLSearchParams(location.search).has('date') ? (de ? 'Aus dem Archiv' : 'From the archive') : (de ? 'Die tägliche Dosis Klarheit' : 'Your daily dose of clarity');
-  document.title = `${heading} — AI Daily Brief`;
+  document.getElementById('edition-label').textContent = new URLSearchParams(location.search).has('date') ? (de ? 'Aus dem Archiv' : 'From the archive') : (de ? 'Jeden Sonntag' : 'Every Sunday');
+  document.title = `${heading} — AI Weekly Brief`;
 
   const coverElement = document.querySelector('.edition-cover');
   coverElement.classList.toggle('digest-cover', !!digest);
@@ -495,7 +500,7 @@ function renderEditionCover(article, meta, language, covers) {
       caption.append(editorialNode('span', 'visual-takeaway', illustration.takeaway?.[language] || ''));
     }
     caption.append(editorialNode(question ? 'span' : 'strong', '', illustration.caption?.[language] || ''));
-    caption.append(editorialNode('span', '', de ? 'AI Daily Brief · Eigene Grafik' : 'AI Daily Brief · Original graphic'));
+    caption.append(editorialNode('span', '', publication + (de ? ' · Eigene Grafik' : ' · Original graphic')));
     const sources = editorialNode('span', 'illustration-sources', de ? 'Grundlage: ' : 'Based on: ');
     (illustration.sources || []).forEach((source, i) => {
       if (i) sources.append(document.createTextNode(' / '));

@@ -81,7 +81,7 @@
       const concept = concepts.find(c => c.id === params.get('id'));
       if (!concept) {
         document.getElementById('concept-title').textContent = de ? 'Konzept nicht gefunden.' : 'Concept not found.';
-        document.title = `${de ? 'Konzept nicht gefunden' : 'Concept not found'} — AI Daily Brief`;
+        document.title = `${de ? 'Konzept nicht gefunden' : 'Concept not found'} — AI Weekly Brief`;
         root.append(node('p','empty',de ? 'Dieses Konzept gibt es noch nicht. Wähle ein Konzept aus der Concept Library.' : 'This concept does not exist yet. Choose a concept from the Concept Library.'));
         return;
       }

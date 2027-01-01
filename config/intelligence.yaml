@@ -25,7 +25,7 @@ prediction_scorecard:
   file: data/predictions.json
   states: [open, progress, confirmed, falsified, expired]
   score_predictions: true
-  review_open_items_daily: true
+  review_open_items_weekly: true
   monthly_accuracy_review: true
   require_falsification_criteria: true
 
@@ -87,20 +87,12 @@ concept_knowledge_base:
   avoid_repetition_without_new_angle: true
   expose_as_archive_dimension: true
 
-weekly_intelligence_review:
-  enabled: true
+weekly_edition:
   weekday: sunday
   timezone: Europe/Zurich
-  de_path_pattern: weekly/YYYY-Www-de.html
-  en_path_pattern: weekly/YYYY-Www-en.html
-  focus:
-    - what changed our mind
-    - strongest emerging signals
-    - signals that weakened or disappeared
-    - prediction and thesis updates
-    - builder radar follow-ups
-    - next-week tests
-  forbid_simple_daily_digest: true
+  window_days: 7
+  de_path_pattern: briefings/YYYY-MM-DD-de.html
+  en_path_pattern: briefings/YYYY-MM-DD-en.html
 
 research_audit:
   enabled: true

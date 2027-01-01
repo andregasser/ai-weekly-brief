@@ -1,8 +1,8 @@
-# AI Daily Brief — Editorial & Research Policy
+# AI Weekly Brief — Editorial & Research Policy
 
-This file defines the canonical process for every daily edition. `config/sources.yaml` defines the configurable source catalog and mandatory coverage floor. `config/source_roles.yaml`, `config/research_watches.yaml`, `config/intelligence.yaml` and `config/evals.yaml` define the advanced intelligence system.
+This file defines the canonical process for every weekly edition. `config/sources.yaml` defines the configurable source catalog and mandatory coverage floor. `config/source_roles.yaml`, `config/research_watches.yaml`, `config/intelligence.yaml` and `config/evals.yaml` define the advanced intelligence system.
 
-## Automated execution contract (2026-12-25)
+## Automated execution contract
 
 The quality requirements below remain authoritative. Their execution is split
 across fixed stages, not delegated wholesale to a coding agent. This section
@@ -47,25 +47,25 @@ run broad searches without a limit, update the repository or run tests itself.
 - Production publication requires successful validation and browser tests.
   On failure retain the previous edition. The local run directory stores
   diagnostics and token counts.
-- Sunday synthesis uses the available week's audit evidence and explicitly
-  discloses missing days. It does not launch a second unbounded research run.
-
+- Every Sunday produce one bilingual edition. Weekday collection only saves
+  feed entries and observations. It uses no model or publishing credentials
+  beyond the existing repository checkout.
 
 ## 1. Coverage window and continuity
-Cover at least 24 hours and any longer gap since the last edition. Use 48 hours
-when the previous timestamp is missing or the shorter window yields fewer than
-50 candidates or eight direct leads at normal priority. Consider overlooked,
-unpublished stories up to 72 hours old when the result still matters. Give
-the original date and check for prior coverage. Never present these as today's launches.
 
-Consider New Discoveries every day, including busy days. Include zero to two
+Start at the same Zurich hour seven calendar days ago. Compare all live and
+saved leads in the window. Give each day equal consideration. Verify dates,
+merge follow-up reporting into one item and report the latest verified status.
+Do not treat a feed observation timestamp as evidence of publication.
+
+Consider New Discoveries even on busy weeks. Include zero to two
 overlooked tools, experiments, demos or automations with a documented release,
 demonstration or relevant update in the past 14 days. Explain a task and an
 observable benefit. Prefer free, self-hosted or open-source projects. Exclude
 promotions, generic tutorials and projects already featured. A trending listing,
 an undated project description or a routine commit cannot establish novelty.
 
-Every run must explicitly compare candidate developments with the previous edition and ask **What changed since yesterday?** Avoid repeating unchanged stories. When a continuing story has genuinely moved, explain the delta rather than retelling the whole background.
+Every run must explicitly compare candidate developments with the previous edition and ask **What changed since the last edition?** Avoid repeating unchanged stories. When a continuing story has genuinely moved, explain the delta rather than retelling the whole background.
 
 Before research, inspect recent archive metadata, `data/storylines.json`, `data/predictions.json`, `data/builder_radar.json`, `data/trends.json`, `data/concepts.json`, `data/claims.json`, `data/entities.json` and `data/theses.json` when present. Review the previous edition's **What comes next** items and close the loop when new evidence answers one of those questions.
 
@@ -142,7 +142,7 @@ It must check at minimum:
 - DE/EN factual equivalence,
 - visual provenance and caption/source correctness.
 
-Store the result in the daily research audit. Unresolved material issues block publication until removed, corrected or explicitly downgraded.
+Store the result in the weekly research audit. Unresolved material issues block publication until removed, corrected or explicitly downgraded.
 
 ## 3. Source catalog maintenance and measurement
 Review previously unknown sources that materially helped discovery or verification. Promote sources with credible recurring value: repeated early high-signal discovery, newly important primary sources, unique technical depth, useful contrarian evidence or demonstrated reliability. Do not grow the catalog because of one incidental useful link.
@@ -168,7 +168,7 @@ publisher. Deduct four ranking points per earlier candidate from the same
 publisher to favour variety among closely matched items. Keep the raw score.
 
 Check new GitHub projects, coding workflows, runnable local models, unexpected
-agent behaviour, demos and unusual automations daily. Use the existing page
+agent behaviour, demos and unusual automations each week. Use the existing page
 and search budgets. Verify availability and compare with known alternatives.
 Require a dated change, finding, decision or risk in addition to a reader
 benefit. Record the category in `news_value` and the development in `changed`.
@@ -184,7 +184,7 @@ technical capability, save time or money, learn something surprising or respond
 to a security risk? Drop items without a credible answer. Check again in the
 independent review. Never fill a section for the sake of variety.
 
-Check the preceding 14 calendar days of daily audits. Compare individual
+Check the preceding 14 calendar days of published audits. Compare individual
 headlines in both languages, original feed titles and normalized source links.
 A new article date or a rewritten headline alone gives no novelty credit.
 Keep possible follow-ups for verification. Show the new dated fact up front.
@@ -205,8 +205,8 @@ Also evaluate whether a story materially changes architecture, developer workflo
 Perform a **source-diversity sanity check** before publication. Do not manufacture geographic or company balance, but detect accidental overreliance on one company, newsletter, source class or region when equally important developments exist elsewhere.
 
 Before final ranking, explicitly ask:
-1. What is the strongest new evidence today?
-2. What changed since yesterday?
+1. What is the strongest new evidence this week?
+2. What changed since the last edition?
 3. Is there credible evidence against the dominant interpretation?
 4. Are several small developments pointing to the same emerging trend?
 5. Is there something builders should actually test this week?
@@ -237,7 +237,7 @@ Every edition is built from one canonical research set and then rendered in Germ
 - Use Worth Reading for the insight in an essay, report or interview. Quick
   Links are standalone resources whose value fits into 30 words. Never repeat
   an event in a shorter format.
-- Review security leads daily across all feeds. Include only material changes
+- Review security leads each week across all feeds. Include only material changes
   affecting AI systems or involving documented AI misuse. Report each event
   once in AI Security, in order of urgency and impact. Label the main finding
   as a vulnerability, observed attack, data leak, mitigation or lab finding.
@@ -251,7 +251,7 @@ Every edition is built from one canonical research set and then rendered in Germ
   paragraph, usually 35–65 words with a hard limit of 90 words.
   Quick links have at most 30 words. Show a real change, a useful example
   or a surprising result. Keep caveats and attribution close to the claim.
-- Optionally follow the news with “Heute ausprobieren” / “Try it today”.
+- Optionally follow the news with “Diese Woche ausprobieren” / “Try it this week”.
   Use one documented check connected to a story, with prerequisites, a
   reversible action on sample data and an observable result. The title and
   steps together have at most 80 words per language. Cite retrieved primary
@@ -263,7 +263,7 @@ Every edition is built from one canonical research set and then rendered in Germ
   `free_account`. Omit paid or invitation-only products, company logins,
   special keys and administrator access. Skip basic setup, tool listings
   and login tests. Aim for an effect readers can observe or compare.
-  This exercise is separate from the news count and the daily lesson.
+  This exercise is separate from the news count and the weekly lesson.
 - Teach one practical concept independently of the news. Use an everyday task,
   a worked example, an observable mistake and a check the reader can try.
 - Preserve sourced forecast updates and Sunday totals. Add zero to three
@@ -280,14 +280,14 @@ Prefer one thought per sentence, active verbs and concrete actions. Aim for
 
 The independent review must record what it checked in each language, in the
 lesson and in the graphics. Consider the headline, stories,
-outlook and weekly review. A reader should know what happened, why it matters
+outlook and lesson. A reader should know what happened, why it matters
 and what they can do. Report material obstacles to understanding with exact
 paths. Only approve a clear edition. Sentence length alone is a writing aid.
 
 ### Headlines and reader value
 
 Name the actor, action and result in each news title where possible.
-Use Swiss Standard German and natural English. Aim for at most 900 words per language, with no minimum.
+Use Swiss Standard German and natural English. Aim for at most 1,600 words per language, with no minimum.
 Avoid repeating the same numbers in the story, chart and caption. Lead with developments that affect a familiar AI or IT task.
 Place niche research in brief unless the result changes such a task.
 Weave the actual development, relevance, limitation and attribution into
@@ -332,7 +332,7 @@ Maintain a small structured memory rather than relying on prose archives alone:
 - `data/predictions.json` — shorter predictions and What-comes-next scorecard.
 - `data/builder_radar.json` — builder experiments and lifecycle follow-ups.
 - `data/trends.json` — internal topic momentum/heatmap.
-- `data/concepts.json` — Concept-of-the-Day knowledge base.
+- `data/concepts.json` — Concept-of-the-Week knowledge base.
 - `data/evals.json` — house benchmark results.
 
 Use stable IDs and dated updates. Memory informs research and analysis but does not need to be printed verbatim.
@@ -373,7 +373,7 @@ Reject specialist methods that only make sense inside one paper. Cite the
 lesson reference. Store the topic area, original date, sources and links to
 earlier lessons in that area. Preserve legacy concept pages and URLs.
 
-Keep the date-based archive separate from the Concept Library. Each concept opens a dedicated explanation page rather than an archived daily edition.
+Keep the date-based archive separate from the Concept Library. Each concept opens a dedicated explanation page rather than an archived weekly edition.
 
 ## 9. Visual editorial & media policy
 Use one plain-language question per graphic and give a short answer a reader
@@ -392,13 +392,13 @@ Every visual must declare exactly one of these classes in its markup and researc
 No decorative fifth class exists. Generic AI illustrations, robot hands, glowing brains, server-room stock photos, portraits without editorial relevance and imagery sourced only because it is available are prohibited.
 
 ### Edition budget and hierarchy
-Use **zero to three information-bearing visuals per daily edition**. There is no minimum and no mandatory cover or concept graphic. Every visual must answer a concrete question and state a sourced takeaway. Omit topic lists, decorated text boxes and graphics that merely repeat the article.
+Use **zero to three information-bearing visuals per weekly edition**. There is no minimum and no mandatory cover or concept graphic. Every visual must answer a concrete question and state a sourced takeaway. Omit topic lists, decorated text boxes and graphics that merely repeat the article.
 
 - Add an opening visual only if it helps explain the first item.
 - Business & Strategy usually receives at most one timeline, comparison or chart.
 - Models, Agents & Engineering may receive one or two architecture, evidence or data visuals.
 - Emerging Signals may surface the internal trend heatmap when it is informative.
-- Concept of the Day may include a concrete worked example with explicit alternatives; illustrative choices must be labelled and must not be presented as measured model outcomes.
+- Concept of the Week may include a concrete worked example with explicit alternatives; illustrative choices must be labelled and must not be presented as measured model outcomes.
 - Builder Radar may use compact cards for 1–3 items with action, effort and maturity; do not turn the section into a tool-logo gallery.
 
 ### Selection and factual rules
@@ -412,7 +412,7 @@ Use **zero to three information-bearing visuals per daily edition**. There is no
 ### Source, provenance and accessibility
 Media preference order: suitable official media; clearly reusable/licensed technical media; an original diagram/chart from verified facts; otherwise no image. Never scrape or hotlink arbitrary search images or use unclear copyrighted news photography.
 
-Every third-party visual must include a visible organization/author credit linked to the original source plus license/reuse status where relevant. Publication-created charts and diagrams must be labeled `AI Daily Brief · Original graphic` and cite the underlying source or dataset. Every image requires meaningful alt text; diagrams need an adjacent text summary or semantic labels. Visual meaning must not rely on color alone.
+Every third-party visual must include a visible organization/author credit linked to the original source plus license/reuse status where relevant. Publication-created charts and diagrams must be labeled `AI Weekly Brief · Original graphic` and cite the underlying source or dataset. Every image requires meaningful alt text; diagrams need an adjacent text summary or semantic labels. Visual meaning must not rely on color alone.
 
 ### Newsletter presentation
 
@@ -420,18 +420,18 @@ Every third-party visual must include a visible organization/author credit linke
 - Select an edition-specific quantitative comparison, aligned comparison matrix or worked decision example only when it adds information. Every specification supplies a question, takeaway and sources. Bar charts share a unit and zero baseline; matrices compare the same dimensions; decision examples show alternatives and identify the illustrated route. A cover can highlight a concrete finding from the edition. No slot requires an illustration.
 - Store original vector assets in `assets/illustrations/`. Register the date in `data/covers.json` with `layout: "newsletter"`, and, when a cover graphic is selected, `illustration: {src, alt: {de, en}, caption: {de, en}, sources: [{label, href}]}`. Use repo-relative paths, meaningful alternative text and original source links. The September 24 entry is a schema/style reference, not artwork to reuse for an unrelated story.
 - Place any cover illustration at the end of the first item. Keep legacy cover titles, decks and analysis callouts on historical editions.
-- Include the cover metadata and illustration assets in the publication, together with the briefings and research audit. Record the visual plan and provenance in the edition audit. The publishing runner stages `assets/illustrations` alongside `briefings`, `weekly` and `data`.
+- Include the cover metadata and illustration assets in the publication, together with the briefings and research audit. Record the visual plan and provenance in the edition audit. The publishing runner stages `assets/illustrations` alongside `briefings` and `data`.
 - Keep “Archiv / Archive” for dated briefs. Register concepts with stable IDs and `briefing.de` / `briefing.en` paths; link concepts to `concept.html?id=<id>&lang=<language>`, not to an old edition. Place the complete explanation and its graphics inside `.concept` so the dedicated page includes them.
 - Verify DE/EN at desktop and 320 px: title illustration loads, navigation opens the edition via `#edition`, all linked items remain readable, and the concept detail page retains the explanation, diagrams and sources.
 
 ### Rendering contract
 - Use Space Grotesk for headings and Inter for reading copy. Keep a compact masthead with date and reading time, smaller quick-link titles and clear spacing between stories. Preserve historical typography on archived pages.
 - Use the shared graphite/navy dark theme in `assets/editorial.css`: ice-blue links, mint actions, violet knowledge panels and restrained warm evidence accents. Keep the cover open, with generous typography and a subtle rule rather than a bright boxed hero. All companion pages share this system. Keep diagrams and their labels readable against their authored canvas; avoid edition-specific light/pastel themes. Fonts are served locally.
-- All daily chapters use the same emoji/title/rule header. Do not display chapter numbers or an edition contents menu. Keep existing chapter anchor IDs compatible with previously shared links.
-- Place the Emerging Signal and Concept of the Day chapter headings above their panels. Feature panels share 24 px desktop / 20 px mobile inner padding. Chapter spacing is 48 px desktop / 36 px mobile, with 8 px between title and rule and 24 px before the following content; an optional section introduction sits between the rule and content.
+- All newsletter chapters use the same emoji/title/rule header. Do not display chapter numbers or an edition contents menu. Keep existing chapter anchor IDs compatible with previously shared links.
+- Place the Emerging Signal and Concept of the Week chapter headings above their panels. Feature panels share 24 px desktop / 20 px mobile inner padding. Chapter spacing is 48 px desktop / 36 px mobile, with 8 px between title and rule and 24 px before the following content; an optional section introduction sits between the rule and content.
 - Concept topics use `h3`; their real subsections (what it is, how it works, an example and a practical check) use `h4`, rather than inline bold prefixes. Callout labels and evidence badges retain their separate visual roles.
 - Do not display story priority badges such as “Focus” or “On the radar”: selecting a story already establishes its relevance. Preserve evidence and provenance labels; internal ranking and audit metadata remain available.
-- Prefer concise, self-contained story titles. When a long title contains a second clause, a smaller deck may carry that clause, including its limitations. Never truncate a title, hide a caveat or drop wording to achieve a line limit. The daily normalizer can split an existing long title at a spaced dash while preserving emphasis and links.
+- Prefer concise, self-contained story titles. When a long title contains a second clause, a smaller deck may carry that clause, including its limitations. Never truncate a title, hide a caveat or drop wording to achieve a line limit. The newsletter normalizer can split an existing long title at a spaced dash while preserving emphasis and links.
 - Keep chapter headings separate from chapter contents: use `h2.chapter` for the heading and `h3` for story titles. If grouping content in `section.chapter`, supply a direct `h2` or `.section-kicker` label; the renderer converts it into the chapter heading without flattening the section.
 - For legacy editions, separate signal-card titles from explanation text: use `h3.signal-title` and `p`, with optional `strong.signal-label` metadata. Do not put body text in a heading or rely on line breaks for typographic hierarchy.
 - Display fonts belong to headings; paragraphs, evidence explanations and callouts use the body font. Verify DE and EN at desktop and 320 px, including that story paragraphs, source links and chapter anchors survive rendering.
@@ -443,7 +443,7 @@ Every third-party visual must include a visible organization/author credit linke
 
 The per-edition research audit records `visual_plan`, including selected class, story, purpose, source/provenance and rejection reason for tempting but non-informative imagery.
 
-## 10. Daily Research Audit
+## 10. Weekly Research Audit
 Retain feed-level diagnostics in the local run directory. Store the editorial audit at `data/research/YYYY-MM-DD.json`. Together these records cover the following.
 - discovered candidates and source attribution,
 - event clusters/deduplication,
@@ -461,23 +461,18 @@ Retain feed-level diagnostics in the local run directory. Store the editorial au
 
 The audit is an internal reproducibility/debugging artifact, not a prominent public section of the publication.
 
-## 11. Weekly Intelligence Review
-On Sundays, in addition to the Daily Brief, produce a German and English **Weekly Intelligence Review** under `weekly/YYYY-Www-de.html` and `weekly/YYYY-Www-en.html` when enabled in `config/intelligence.yaml`.
+## 11. Weekly edition
 
-The Weekly Review is **not** a seven-day article digest. It must answer:
-- What changed our assessment this week?
-- Which Emerging Signals strengthened, weakened or disappeared?
-- Which predictions/theses progressed, failed or were confirmed?
-- Which Builder Radar experiments gained or lost credibility?
-- What should builders test next week?
-- Which trends moved most in the internal heatmap, and why?
-
-Use the week's research audits, claims, storylines, predictions, builder lifecycle, trends and source metrics as inputs. Publish only evidence-backed synthesis.
+Publish the weekly newsletter once in both languages. Present the strongest
+verified changes by subject. Explain how a development affects a concrete task,
+decision or risk. Include practical discoveries, forecast outcomes and next
+steps when the evidence warrants them. Keep the practical concept accessible
+independently. Aim for a reading time of ten minutes or less.
 
 ## 12. Archive as knowledge library
-The full edition listing lives on `archive.html`, linked as “Archiv / Archive” from the main menu and companion pages. Do not append the archive listing to a daily edition. Archive links retain the selected language and open the chosen edition at its cover.
+The full edition listing lives on `archive.html`, linked as “Archiv / Archive” from the main menu and companion pages. Do not append the archive listing to a weekly edition. Archive links retain the selected language and open the chosen edition at its cover.
 
-Archive metadata should expose editorial headline, topic tags and Concept of the Day when available. Preserve backward compatibility. Over time, the archive should allow readers to follow recurring storylines, emerging signals and concepts, not merely dates.
+Archive metadata should expose editorial headline, topic tags and Concept of the Week when available. Preserve backward compatibility. Over time, the archive should allow readers to follow recurring storylines, emerging signals and concepts, not merely dates.
 
 ## 13. Publishing and structured intelligence contract
 For date `YYYY-MM-DD`, publish `briefings/YYYY-MM-DD-de.html` and `briefings/YYYY-MM-DD-en.html`, then update `data/latest.json` and `data/archive.json`.
@@ -495,7 +490,6 @@ Also maintain as applicable:
 - `data/source_metrics.json`
 - `data/research/YYYY-MM-DD.json`
 
-On Sundays, also publish the Weekly Intelligence Review when enabled.
 
 The website must remain readable if one language file fails; do not replace a valid previous edition with incomplete or unverified output.
 

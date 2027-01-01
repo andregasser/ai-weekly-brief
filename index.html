@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="AI Daily Brief — evidence-first AI engineering and strategy intelligence, published daily.">
+  <meta name="description" content="AI Weekly Brief — evidence-first AI engineering and strategy intelligence, published on Sundays.">
   <meta name="theme-color" content="#0b111b">
-  <title>AI Daily Brief</title>
+  <title>AI Weekly Brief</title>
   <link rel="stylesheet" href="assets/style.css?v=20260910-1544-wide">
   <link rel="stylesheet" href="assets/layout-v3.css?v=20260922-visual">
   <link rel="stylesheet" href="assets/editorial.css?v=20261225-compact">
@@ -14,7 +14,7 @@
   <a class="skip-link" href="#brief" data-de="Zum Briefing" data-en="Skip to briefing">Zum Briefing</a>
   <div id="progress" class="progress" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="AI Daily Brief — Home">ai daily brief<span aria-hidden="true">↗</span></a>
+    <a class="brand" href="./" aria-label="AI Weekly Brief — Home">ai weekly brief<span aria-hidden="true">↗</span></a>
     <nav aria-label="Navigation">
       <a href="#edition" aria-current="page" data-de="Die Ausgabe" data-en="The edition">Die Ausgabe</a>
       <a href="concepts.html" data-de="Konzepte" data-en="Concepts">Konzepte</a>
@@ -26,11 +26,11 @@
     </nav>
   </header>
   <main>
-    <div class="edition-line"><span class="edition-date"><time id="hero-date">—</time><span id="edition-label" data-de="Die tägliche Dosis Klarheit" data-en="Your daily dose of clarity">Die tägliche Dosis Klarheit</span></span><span>Engineering / Business / Research</span></div>
+    <div class="edition-line"><span class="edition-date"><time id="hero-date">—</time><span id="edition-label" data-de="Jeden Sonntag" data-en="Every Sunday">Jeden Sonntag</span></span><span>Engineering / Business / Research</span></div>
     <section id="edition" class="edition-cover" aria-labelledby="cover-title" aria-busy="true">
       <div class="cover-copy">
         <div id="cover-kicker" class="cover-kicker" data-de="Die aktuelle Ausgabe" data-en="The latest edition">Die aktuelle Ausgabe</div>
-        <h1 id="cover-title"><span>AI</span><span class="outline">Daily</span><span>Brief.</span></h1>
+        <h1 id="cover-title"><span>AI</span><span class="outline">Weekly</span><span>Brief.</span></h1>
         <p id="cover-deck" data-de="Die wichtigsten Entwicklungen in AI. Technisch eingeordnet, mit Quellen und konkreten Impulsen für Builder." data-en="The developments that matter in AI. Technical context, original sources and practical ideas for builders.">Die wichtigsten Entwicklungen in AI. Technisch eingeordnet, mit Quellen und konkreten Impulsen für Builder.</p>
         <a class="cover-action" href="#brief"><span data-de="Zum Schnellüberblick" data-en="Quick overview">Zum Schnellüberblick</span><span aria-hidden="true">↗</span></a>
       </div>
@@ -38,23 +38,22 @@
     </section>
 
     <section id="brief" class="brief">
-      <div class="brief-head" hidden><div><span class="kicker" data-de="DER DAILY BRIEF" data-en="THE DAILY BRIEF">DER DAILY BRIEF</span><h2 id="brief-title" data-de="Was heute zählt." data-en="What matters today.">Was heute zählt.</h2></div><time id="brief-date">—</time></div>
+      <div class="brief-head" hidden><div><span class="kicker" data-de="DER WEEKLY BRIEF" data-en="THE WEEKLY BRIEF">DER WEEKLY BRIEF</span><h2 id="brief-title" data-de="Was diese Woche zählt." data-en="What matters this week.">Was diese Woche zählt.</h2></div><time id="brief-date">—</time></div>
       <a id="back-to-cover" class="back-to-cover" href="#edition" data-de="↑ Zum Titelbild" data-en="↑ Back to cover illustration" hidden>↑ Zum Titelbild</a>
       <article id="brief-content" class="content" aria-busy="true"><p class="loading" role="status" data-de="Briefing wird geladen …" data-en="Loading brief …">Briefing wird geladen …</p></article>
       <noscript><p>JavaScript ist nötig, um die Ausgaben zu laden. / JavaScript is required to load the editions.</p><a href="data/archive.json">Ausgaben / Editions</a></noscript>
     </section>
     <section id="intelligence" class="intelligence-hub">
-      <div class="section-head"><div><span class="kicker">EXPLORE THE INTELLIGENCE</span><h2 data-de="Wissen, das bleibt." data-en="Knowledge that lasts.">Wissen, das bleibt.</h2></div><p data-de="Konzepte, Storylines und Wochenanalysen verbinden die täglichen Signale." data-en="Concepts, storylines and weekly analysis connect the daily signals.">Konzepte, Storylines und Wochenanalysen verbinden die täglichen Signale.</p></div>
+      <div class="section-head"><div><span class="kicker">EXPLORE THE INTELLIGENCE</span><h2 data-de="Wissen, das bleibt." data-en="Knowledge that lasts.">Wissen, das bleibt.</h2></div><p data-de="Frühere Ausgaben und praktische Erklärungen zum Nachlesen." data-en="Explore past editions and practical explanations.">Frühere Ausgaben und praktische Erklärungen zum Nachlesen.</p></div>
       <div class="intelligence-grid">
         <a class="intelligence-card concept-card" href="concepts.html"><span aria-hidden="true">01 / LEARN ↗</span><strong>Concept Library</strong><p data-de="Technische Konzepte verständlich und tief erklärt." data-en="Technical concepts explained clearly and deeply.">Technische Konzepte verständlich und tief erklärt.</p></a>
-        <a class="intelligence-card" href="archive.html"><span aria-hidden="true">02 / READ ↗</span><strong>Daily Briefs</strong><p data-de="Die täglichen evidenzbasierten Ausgaben." data-en="The daily evidence-first editions.">Die täglichen evidenzbasierten Ausgaben.</p></a>
-        <a class="intelligence-card" href="weekly/"><span aria-hidden="true">03 / CONNECT ↗</span><strong>Weekly Intelligence</strong><p data-de="Was unsere Einschätzung wirklich verändert hat." data-en="What actually changed our assessment.">Was unsere Einschätzung wirklich verändert hat.</p></a>
-        <div class="intelligence-card trend-card"><span aria-hidden="true">04 / FOLLOW ↑</span><strong>Storylines &amp; Trends</strong><p data-de="Aktuelle Entwicklungen über Zeit." data-en="Current developments over time.">Aktuelle Entwicklungen über Zeit.</p><div id="trend-preview" class="trend-preview"></div></div>
+        <a class="intelligence-card" href="archive.html"><span aria-hidden="true">02 / READ ↗</span><strong>Archive</strong><p data-de="Alle bisherigen Ausgaben." data-en="Browse past editions.">Alle bisherigen Ausgaben.</p></a>
+        <div class="intelligence-card trend-card"><span aria-hidden="true">03 / FOLLOW ↑</span><strong>Storylines &amp; Trends</strong><p data-de="Aktuelle Entwicklungen über Zeit." data-en="Current developments over time.">Aktuelle Entwicklungen über Zeit.</p><div id="trend-preview" class="trend-preview"></div></div>
       </div>
     </section>
   </main>
-  <footer><a class="brand" href="./">ai daily brief<span aria-hidden="true">↗</span></a><span data-de="Evidence first. Jeden Tag." data-en="Evidence first. Every day.">Evidence first. Jeden Tag.</span><a href="#top" data-de="Nach oben ↑" data-en="Back to top ↑">Nach oben ↑</a></footer>
-  <script src="assets/editorial.js?v=20261225-compact"></script>
-  <script src="assets/app.js?v=20261225-compact"></script>
+  <footer><a class="brand" href="./">ai weekly brief<span aria-hidden="true">↗</span></a><span data-de="Evidence first. Jeden Sonntag." data-en="Evidence first. Every Sunday.">Evidence first. Jeden Sonntag.</span><a href="#top" data-de="Nach oben ↑" data-en="Back to top ↑">Nach oben ↑</a></footer>
+  <script src="assets/editorial.js?v=20270101-weekly"></script>
+  <script src="assets/app.js?v=20270101-weekly"></script>
 </body>
 </html>

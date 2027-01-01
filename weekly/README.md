@@ -1,7 +1,6 @@
-# Weekly Intelligence Review
+# AI Weekly Brief
 
-Generated on Sundays from the week's structured intelligence state. This is not a digest of daily articles. It focuses on changed assessments, strengthening/weakening emerging signals, prediction/thesis calibration, Builder Radar follow-ups, trend movement and concrete tests for the coming week.
-
-Expected outputs:
-- `YYYY-Www-de.html`
-- `YYYY-Www-en.html`
+The weekly newsletter is the main edition. Sunday runs publish both languages
+under `briefings/YYYY-MM-DD-{de,en}.html`. The existing `weekly/` route links
+to the latest edition and the archive. Previously generated files stay here
+so shared links remain valid.

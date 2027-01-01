@@ -17,10 +17,10 @@
   async function render() {
     const current = ++request, language = lang, de = language === 'de';
     document.documentElement.lang = language;
-    document.title = `${de ? 'Archiv' : 'Archive'} — AI Daily Brief`;
+    document.title = `${de ? 'Archiv' : 'Archive'} — AI Weekly Brief`;
     document.querySelector('meta[name="description"]').content = de
-      ? 'Alle Ausgaben des AI Daily Brief: Entwicklungen, Quellen und technische Konzepte im Rückblick.'
-      : 'Every AI Daily Brief edition: developments, sources and technical concepts in retrospect.';
+      ? 'Alle Ausgaben des AI Weekly Brief: Entwicklungen, Quellen und technische Konzepte im Rückblick.'
+      : 'Every AI Weekly Brief edition: developments, sources and technical concepts in retrospect.';
     document.querySelectorAll('[data-de]').forEach(el => el.textContent = el.dataset[language]);
     document.querySelectorAll('[data-lang]').forEach(button => {
       button.classList.toggle('active', button.dataset.lang === language);
@@ -44,7 +44,7 @@
         link.href = `./?date=${encodeURIComponent(item.date)}&lang=${language}#edition`;
         link.append(node('span', 'archive-num', String(index + 1).padStart(2, '0')));
         const date = node('time', 'archive-date', item.date); date.dateTime = item.date;
-        link.append(date, node('strong', '', item.headline?.[language] || 'AI Daily Brief'));
+        link.append(date, node('strong', '', item.headline?.[language] || 'AI Weekly Brief'));
         const concept = item.concept?.[language];
         link.append(node('span', 'archive-action', [(item.tags || []).slice(0, 3).join(' · '), concept ? (de ? 'Konzept: ' : 'Concept: ') + concept : '', de ? 'Ausgabe lesen ↗' : 'Read edition ↗'].filter(Boolean).join(' · ')));
         return link;

@@ -2,7 +2,7 @@ name: Deploy published brief to Pages
 
 on:
   workflow_run:
-    workflows: ['Publish AI Daily Brief']
+    workflows: ['Publish AI Weekly Brief']
     types: [completed]
     branches: ['brief/*']
   workflow_dispatch:

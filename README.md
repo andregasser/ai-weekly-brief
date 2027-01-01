@@ -1,10 +1,14 @@
-# AI Daily Brief
+# AI Weekly Brief
 
-Bilingual daily AI intelligence for builders — evidence-first, no hype.
+A German and English newsletter for people who build, run and use AI systems.
+The collector saves feed entries every day. On Sundays a single editorial run
+selects the week's strongest developments, verifies them and teaches one
+practical concept. Allow up to ten minutes to read the edition.
 
-The project is not only a news digest. It maintains a small structured intelligence system around daily AI developments: source roles and source quality, research watches, claim-level evidence, story memory, predictions, emerging signals, builder experiments, trend momentum, concepts and reproducible research audits.
+The repository, URLs, Docker service, state paths and command names retain
+`ai-daily-brief` for compatibility. Earlier daily editions remain in the archive.
 
-## Daily output
+## Weekly output
 
 Each research run produces one canonical research set and two editorially equivalent editions:
 
@@ -33,7 +37,7 @@ Persistent intelligence state:
 - `data/predictions.json` — What-comes-next prediction scorecard
 - `data/builder_radar.json` — builder experiments and follow-up lifecycle
 - `data/trends.json` — internal trend heatmap
-- `data/concepts.json` — Concept-of-the-Day knowledge base
+- `data/concepts.json` — Concept-of-the-Week knowledge base
 - `data/evals.json` — house-eval results
 - `data/source_metrics.json` — measured source contribution and quality
 - `data/research/YYYY-MM-DD.json` — per-edition research audit
@@ -50,12 +54,11 @@ Every run can combine several explicit passes:
 6. **Red-Team Pass** — adversarially challenge the draft before publication.
 7. **House Evals** — run small reproducible tests when they materially improve a model/tool decision.
 8. **Trend Heatmap** — track momentum from independent events rather than article volume.
-9. **Concept Knowledge Base** — turn Concepts of the Day into a reusable AI-engineering library.
-10. **Weekly Intelligence Review** — on Sundays, synthesize what changed our assessment rather than summarizing seven daily editions.
+9. **Concept Knowledge Base** — turn Concepts of the Week into a reusable AI-engineering library.
 
 ## Editorial standards
 
-Daily editions open with the first relevant section below the date and reading time.
+Weekly editions open with the first relevant section below the date and reading time.
 Each development appears once, with its title linked to the best verified source.
 Choose the section by the main consequence for the reader. All nine are optional.
 
@@ -78,7 +81,7 @@ changes a familiar task or a result worth sharing. Use a title of at most
 have up to 30 words. Keep concrete examples, attribution and limitations together.
 
 **Artificial Analysis** feeds Models & Platforms through its public
-[changelog](https://artificialanalysis.ai/changelog). The daily run checks new
+[changelog](https://artificialanalysis.ai/changelog). The weekly selection checks new
 articles and model evaluations and looks for recent model pages matching
 other headlines. It prioritises up to two candidates and two page requests
 within the existing limits. No extra API key or model call is required.
@@ -91,7 +94,7 @@ a vulnerability, observed attack, data leak, mitigation or lab finding and
 explains who is affected and what they can do. Both languages use the same
 classification and advisory identifiers. Omit any quiet section entirely.
 
-An optional “Try it today” exercise follows the news when primary documentation
+An optional “Try it this week” exercise follows the news when primary documentation
 supports a specific check. It covers access, one reversible step and an observable
 result in up to 80 words. Each edition also teaches a standalone practical
 concept in 120–180 words. Sourced forecast updates and an optional outlook
@@ -145,7 +148,6 @@ For each new edition:
 7. Create both dated briefing files under `briefings/`.
 8. Update `data/latest.json` and `data/archive.json`.
 9. Include edition-specific cover metadata in `data/covers.json` and its original assets in `assets/illustrations/`; the publishing runner stages both with the content. From the 2026-09-25 edition onward, follow the approved illustrated presentation in `config/EDITORIAL_POLICY.md`.
-10. On Sundays, additionally publish the Weekly Intelligence Review under `weekly/`.
 
 The site intentionally separates presentation from generated briefing content so the publisher can evolve the intelligence system without coupling the homepage to the research pipeline.
 
@@ -171,13 +173,13 @@ automation/local_daily.sh
 
 The last command uses live feeds and Codex quota. It creates an isolated copy of the local project files, prints its path and leaves the result there for inspection. No push occurs. Keep the run referenced by `.ai-daily/latest` when cleaning up old diagnostics. An existing valid edition for the Zurich date is skipped.
 
-Each phase runs in a fresh, read-only [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) session. The CLI selects its default OpenAI model. Only research and independent review enable live search. Research shortlists events from supplied material and skips search when excerpts suffice. Preparation sets the research search budget from the retrieved evidence. The editor batches unresolved questions and may use up to three web calls on thin days. Independent review checks the entire draft against supplied excerpts first. It skips search when those suffice and may batch unresolved material gaps or conflicts into one separate web call. Unsupported material claims still block approval. Both rechecks run with search disabled. These limits are prompt guidance. Check the actual counts in each stage’s `web_searches` metric. Python retrieves newly cited pages and rejects unavailable evidence. A schema repair or an editorial repair uses the first repair slot. The editorial budget is 30 minutes. Missing ChatGPT authentication, CLI errors, malformed output and failed checks stop publication.
+Each phase runs in a fresh, read-only [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) session. The CLI selects its default OpenAI model. Only research and independent review enable live search. Research shortlists events from supplied material and skips search when excerpts suffice. Preparation sets the research search budget from the retrieved evidence. The editor batches unresolved questions and may use up to three web calls on thin weeks. Independent review checks the entire draft against supplied excerpts first. It skips search when those suffice and may batch unresolved material gaps or conflicts into one separate web call. Unsupported material claims still block approval. Both rechecks run with search disabled. These limits are prompt guidance. Check the actual counts in each stage’s `web_searches` metric. Python retrieves newly cited pages and rejects unavailable evidence. A schema repair or an editorial repair uses the first repair slot. The editorial budget is 30 minutes. Missing ChatGPT authentication, CLI errors, malformed output and failed checks stop publication.
 
-The daily runner shares a SQLite cache across preparation, research and review. Article downloads are limited to 3,000,000 bytes and excerpts to 5,000 characters. Successful excerpts are reused by URL until local midnight. RSS feeds are fetched afresh. After a 403 the URL pauses for 30 minutes. A 429 pauses new requests to the host for 30 minutes. Two failures or one rate limit within six hours flag a host for lower retrieval priority and alert the research and review prompts. Successful retrieval clears earlier failures for that URL. Mandatory checks keep priority. Up to a quarter of remaining feed slots (maximum three) prioritize independent journalism and counterevidence from distinct accessible hosts. Up to six of the 100 local candidates and four distinct hosts within the 36 initial page requests are prioritised for AI security, counting security reporting already selected. Unused capacity returns to other topics. Up to six further slots prioritise tools, coding agents, local models, experiments, workflows and transferable field reports. Remaining slots follow score and availability with a small preference for source variety. Long pages retain their opening and up to two passages about methods, limitations, results or security fixes and exposure. Artificial Analysis excerpts can retain up to three passages on methodology, cost and speed. A […] marks gaps within the same 5,000-character limit.
+The runner shares a SQLite cache across preparation, research and review. Article downloads are limited to 3,000,000 bytes and excerpts to 5,000 characters. Successful excerpts are reused by URL until local midnight. RSS feeds are fetched afresh. After a 403 the URL pauses for 30 minutes. A 429 pauses new requests to the host for 30 minutes. Two failures or one rate limit within six hours flag a host for lower retrieval priority and alert the research and review prompts. Successful retrieval clears earlier failures for that URL. Mandatory checks keep priority. Up to a quarter of remaining feed slots (maximum three) prioritize independent journalism and counterevidence from distinct accessible hosts. Up to six of the 100 local candidates and four distinct hosts within the 36 initial page requests are prioritised for AI security, counting security reporting already selected. Unused capacity returns to other topics. Up to six further slots prioritise tools, coding agents, local models, experiments, workflows and transferable field reports. Remaining slots follow score and availability with a small preference for source variety. Long pages retain their opening and up to two passages about methods, limitations, results or security fixes and exposure. Artificial Analysis excerpts can retain up to three passages on methodology, cost and speed. A […] marks gaps within the same 5,000-character limit.
 
 When unavailable citations affect only one or two stories and each retains retrieved evidence, `research_revision` receives those stories and their remaining excerpts. Python accepts only replacements with the same IDs, categories and fields, sourced facts and citations drawn from each story’s remaining URLs. It preserves the other stories and appends new coverage gaps. Broader failures, incomplete mappings or loss of a story’s sole source use the full dossier from the start. The console explains why a full revision was selected. Both paths share one offline revision attempt. An invalid response stops generation.
 
-**Avoiding repeats.** Each daily audit records the final selection with both
+**Avoiding repeats.** Each edition audit records the final selection with both
 translated titles, original feed titles when matched, cited URLs, entities,
 detected version strings and a short excerpt. The selector consults the
 previous 14 calendar days, using headlines and claim support for older
@@ -206,11 +208,11 @@ must explain a concrete reason to share, try, reconsider a technical limit,
 save time or money, revisit an expectation or respond to a security risk.
 The independent review checks the final story against the evidence.
 
-**Coverage and quiet days.** The first window starts at the earlier of the last
-edition timestamp and 24 hours ago. A missing timestamp gives 48 hours. Fewer
-than 50 shortlisted leads or eight direct, normal-priority leads extends a
-short window to 48 hours. Longer gaps remain covered. Up to eight additional
-unpublished leads from the last 72 hours can compete with at least 50 points.
+**Weekly coverage.** The window starts seven days before the current hour
+in Zurich, allowing a small overlap between runs. Each Sunday combines live
+feeds with locally saved leads, prefers live copies of repeated URLs and
+checks earlier coverage. Verify dates from original evidence and combine
+updates to the same event. The collection date cannot prove a release date.
 Selected project feeds and the latest local feed snapshot from each of the
 previous 14 days can supply overlooked projects. Delete old run directories
 only if their snapshots are no longer needed. The archive contributes leads
@@ -260,7 +262,7 @@ needs a documented, reversible experiment with an observable result. Prefer
 a public demo or free local tool. A documented free personal account is
 acceptable. Omit restricted and unlinked exercises before review.
 
-**Local selection report.** Each fresh run writes a German Markdown report and
+**Local selection report.** Each fresh editorial run writes a German Markdown report and
 three JSON files in its private `.ai-daily` directory. Use the run name printed
 after `Edition and diagnostics`. On the Ubuntu host, substitute the actual date
 and run name in this example.
@@ -273,6 +275,8 @@ less "$RUN/selection.md"
 Search for `/Verpasste Chancen` or a run-local ID such as `/F012` in `less`.
 Press `n` to find the next match and `q` to quit. Runs that skip generation
 because the edition already exists do not produce another report.
+Collection-only runs save raw leads and feed observations. Use an editorial
+run for the selection report and ranking simulation below.
 
 - `feed-items.json` saves normalized feed items before scoring, the coverage
   window, recent story index, catalog, feed outcomes and limits. It contains
@@ -288,7 +292,7 @@ because the edition already exists do not produce another report.
   revision the preceding decisions remain in `selection-before-revision.json`.
 - `selection.md` summarises the funnel, lists all shortlisted items in actual
   rank order and explains their scores. It shows the Zurich time window,
-  extensions, carry-over, retrieval problems, GitHub checks, search budget,
+  saved feed dates, retrieval problems, GitHub checks, search budget,
   rejection counts and five further misses below 70 points. It separates editorial misses at 70+
   raw points from strong leads excluded by budget. Source statistics credit
   the feed that suggested a lead. The history counts days with approved
@@ -334,23 +338,31 @@ For internal forecast conflicts, the reviewer marks each finding with `forecast_
 
 A second repair is possible only after an editorial recheck explicitly confirms resolution of all first-round issues and finds new issues in untouched blocks. A different untouched paragraph may qualify after a body correction if both translations of that paragraph and the title are unchanged and the original sources remain. Counterevidence and builder action corrections also receive successful supplementary review excerpts. All findings must have precise paths and qualify for targeted repair. There is no full-context fallback or third attempt. The separate `repair_second` and `review_final` stages use no web search and share the same editorial deadline. The final review checks the entire corrected draft against both sets of findings. Missing approval, unresolved issues or an invalid patch stop publication.
 
-### Daily submission
+### Daily collection and weekly submission
 
-First deploy the generator and both workflows to main. The old scheduled API workflow stays active until replaced. Remove the obsolete OPENAI_API_KEY repository secret after migration. The local account needs Git push access to origin and GitHub Actions needs permission to push tested editions to main. Restrict write access to trusted publishers.
+Schedule `automation/local_daily.sh --submit` once per day. Monday through
+Saturday it saves a local feed snapshot in the run's `.ai-daily/feed-items.json`
+with a 48-hour lookback for ordinary feeds. There is no model call or candidate push.
+Sunday's run prepares the full week and pushes one validated candidate commit
+to `brief/YYYY-MM-DD`. The local account needs push access and GitHub Actions
+needs permission to fast-forward main. Only Sunday dates can be published.
+The `--local` mode follows the same schedule and promotes successful editions
+locally. Use `--preview` for a manual weekly preview on any unpublished date.
 
-Run `automation/local_daily.sh --submit` to generate from the current origin/main and push a single candidate commit to `brief/YYYY-MM-DD`. GitHub checks its parent and paths, validates the edition and runs Chromium tests before fast-forwarding main. A separate workflow requests the Pages build. If tests fail, inspect the candidate and rerun the failed job. If main advances, regenerate on the new base after resolving the old candidate branch. The script never force-pushes.
+GitHub checks its parent and paths, validates the edition and runs Chromium tests before fast-forwarding main. A separate workflow requests the Pages build. If tests fail, inspect the candidate and rerun the failed job. If main advances, regenerate on the new base after resolving the old candidate branch. The script never force-pushes.
 
 For daily operation on a machine with cron supporting CRON_TZ, adapt this example to the installation paths. Ensure the scheduler can access the same ChatGPT login and Git credentials. The host must be awake at the scheduled time.
 
 ```cron
 CRON_TZ=Europe/Zurich
 PATH=/absolute/path/to/ai-daily-brief/.ai-daily/venv/bin:/absolute/path/to/codex-bin:/usr/local/bin:/usr/bin:/bin
-0 7 * * * cd /absolute/path/to/ai-daily-brief && automation/local_daily.sh --submit >> .ai-daily/scheduler.log 2>&1
+0 7 * * 1-6 cd /absolute/path/to/ai-daily-brief && automation/local_daily.sh --submit >> .ai-daily/scheduler.log 2>&1
+0 8 * * 0 cd /absolute/path/to/ai-daily-brief && automation/local_daily.sh --submit >> .ai-daily/scheduler.log 2>&1
 ```
 
 ## Visual editorial system
 
-Daily editions include zero to three graphics, with no compulsory cover or concept image. The generator chooses sourced bar charts on a shared zero-based scale, matrices comparing the same dimensions, or explicitly illustrative decision examples with alternative outcomes. Each must answer a concrete question and give a takeaway. Generic text-box diagrams and decorative quotas are excluded. Source specifications are retained in `data/visuals/YYYY-MM-DD.json`; `python3 automation/refresh_visuals.py YYYY-MM-DD` updates just an existing edition's graphics and their audit, without regenerating or rewriting its articles. Every original graphic carries source attribution and meaningful alternative text.
+Weekly editions include zero to three graphics, with no compulsory cover or concept image. The generator chooses sourced bar charts on a shared zero-based scale, matrices comparing the same dimensions, or explicitly illustrative decision examples with alternative outcomes. Each must answer a concrete question and give a takeaway. Generic text-box diagrams and decorative quotas are excluded. Source specifications are retained in `data/visuals/YYYY-MM-DD.json`; `python3 automation/refresh_visuals.py YYYY-MM-DD` updates just an existing edition's graphics and their audit, without regenerating or rewriting its articles. Every original graphic carries source attribution and meaningful alternative text.
 
 
 ## Editorial presentation
@@ -366,7 +378,7 @@ browser tab use the translated `headline` with two topics for short editions and
 Historical editions retain their opening covers, links, decks and
 callouts. Archive links open the chosen language at `#edition`.
 
-Concept cards link to `concept.html?id=<concept-id>&lang=de|en`. `assets/concepts.js` resolves the selected record from `data/concepts.json`, loads its language-specific `briefing` path and renders only the `.concept` explanation (or historical `.concept-story` section) on the dedicated page. Paragraphs, diagrams, code and source links are preserved; daily briefing chrome and unrelated news are excluded. Future concepts need a unique ID, translated title/summary and `briefing.de` / `briefing.en` paths to fragments containing one `.concept` section. Explicit URL language takes precedence over saved preferences. Unknown IDs and load failures show recoverable states.
+Concept cards link to `concept.html?id=<concept-id>&lang=de|en`. `assets/concepts.js` resolves the selected record from `data/concepts.json`, loads its language-specific `briefing` path and renders only the `.concept` explanation (or historical `.concept-story` section) on the dedicated page. Paragraphs, diagrams, code and source links are preserved; edition navigation and unrelated news are excluded. Future concepts need a unique ID, translated title/summary and `briefing.de` / `briefing.en` paths to fragments containing one `.concept` section. Explicit URL language takes precedence over saved preferences. Unknown IDs and load failures show recoverable states.
 
 Preview locally with `python3 -m http.server 8766 --bind 127.0.0.1`, then open `http://localhost:8766/`. Check both languages and archived editions at desktop and 320px widths when changing the shell. Explicit `?lang=de` / `?lang=en` links take precedence over the saved language preference. `node tests/theme.cjs` checks dark surfaces, loaded fonts, text contrast and responsive layout on daily and companion routes.
 
@@ -384,4 +396,4 @@ Use `<type>[optional scope][!]: <description>`. Use `feat` for new features and 
 
 - `feat(metrics): report token usage per editorial stage`
 - `fix(research): reject citations without retrieved evidence`
-- `chore(brief): publish AI Daily Brief 2026-12-20`
+- `chore(brief): publish AI Weekly Brief 2026-12-20`

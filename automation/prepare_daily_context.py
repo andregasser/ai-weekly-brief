@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build bounded research and continuity inputs for the daily editorial agent.
+"""Build bounded research and continuity inputs for the weekly edition.
 
 The expensive model should judge evidence, not spend an open-ended session
 discovering feeds or re-reading the complete historical intelligence store.
@@ -513,13 +513,13 @@ def research_candidates(candidates, evidence):
     return [item for item in candidates if item["url"] in urls]
 
 
-def build(run_date: str, output_dir: Path) -> None:
+def build(run_date: str, output_dir: Path, *, collect_only=False) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     sources = source_catalog()
     latest = load_json("data/latest.json", {})
     now = discovery.as_of(run_date)
     previous = latest.get("updated_at")
-    _, cutoff = discovery.bounds(now, previous)
+    cutoff = now - timedelta(hours=48) if collect_only else discovery.weekly_start(now)
     feed_sources = [source for source in sources if source.get("feed")]
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
         def collect_feed(source):
@@ -528,23 +528,33 @@ def build(run_date: str, output_dir: Path) -> None:
 
         feed_results = list(pool.map(collect_feed, feed_sources))
 
+    snapshot = {
+        "schema_version": 1, "run_date": run_date, "sources": sources,
+        "feeds": [{**{k: v for k, v in feed.items() if k != "items"}, "items_seen": len(feed["items"])}
+                  for feed in feed_results],
+    }
+    if collect_only:
+        snapshot.update(window_start=cutoff.isoformat(), collected_at=now.isoformat(),
+                        items=[i for feed in feed_results for i in feed["items"]])
+        coverage = feed_coverage.measure(snapshot)
+        if not coverage["successful_feeds"]:
+            raise ValueError("No successful feeds for weekly collection")
+        selection_report.save_json(output_dir / "feed-items.json", snapshot)
+        print(f"Saved {len(snapshot['items'])} leads from "
+              f"{coverage['successful_feeds']}/{coverage['feed_sources']} feeds")
+        return
+
     history = list(recent_stories(run_date))
     limits = {"max_candidates": MAX_CANDIDATES, "max_research_candidates": MAX_RESEARCH_CANDIDATES,
               "max_per_source": MAX_PER_SOURCE, "summary_chars": MAX_SUMMARY_CHARS}
     items, windows = discovery.collect(feed_results, history, now, previous, limits,
-                                       discovery.archived(output_dir, run_date))
-    print(f"News since {windows['window_start']} ({windows['initial']} initial candidates, "
-          f"{windows['direct']} direct, extended={windows['extended']})", flush=True)
+                                       discovery.archived(output_dir, run_date, weekly=True), weekly=True)
+    print(f"Weekly news since {windows['window_start']} "
+          f"({windows['archive_count']} archived leads, {windows['initial']} initial candidates, "
+          f"{windows['direct']} direct)", flush=True)
     feedback = editorial_feedback.load(output_dir)
-    snapshot = {
-        "reader_examples": feedback,
-        "schema_version": 1, "run_date": run_date, "window_start": windows["window_start"], "windows": windows,
-        "limits": limits, "publisher_penalty": curation.PUBLISHER_PENALTY,
-        "items": items,
-        "history": history, "sources": sources,
-        "feeds": [{**{k: v for k, v in feed.items() if k != "items"}, "items_seen": len(feed["items"])}
-                  for feed in feed_results],
-    }
+    snapshot.update(reader_examples=feedback, window_start=windows["window_start"], windows=windows,
+                    limits=limits, publisher_penalty=curation.PUBLISHER_PENALTY, items=items, history=history)
     coverage = feed_coverage.measure(snapshot)
     selection_report.save_json(output_dir / "feed-items.json", snapshot)
     candidates, selection = selection_report.shortlist(snapshot)
@@ -611,19 +621,10 @@ def build(run_date: str, output_dir: Path) -> None:
     selection_report.render(output_dir, run_date, selection)
     research["lesson"] = concept_plan.assignment(options, fallback, evidence)
     research["lesson_references"] = [item["url"] for item in references]
-    print("Concept of the day:", research["lesson"].get("name", "New topic in " + fallback["area"]))
+    print("Concept of the week:", research["lesson"].get("name", "New topic in " + fallback["area"]))
     (output_dir / "evidence.json").write_text(json.dumps(evidence, ensure_ascii=False) + "\n", encoding="utf-8")
     research["recent_fetch_problems"] = retrieval_warnings()
     research["watch_themes"] = re.findall(r"^    title: (.+)$", (ROOT / "config/research_watches.yaml").read_text(), re.MULTILINE)
-    if date.fromisoformat(run_date).weekday() == 6:
-        # The weekly synthesis gets real week's audits, not just today's stories.
-        audits = []
-        for age in range(7):
-            day = (date.fromisoformat(run_date) - timedelta(days=age)).isoformat()
-            doc = load_json(f"data/research/{day}.json", {})
-            if doc:
-                audits.append({"date": day, "answer": doc.get("answer"), "claims": doc.get("claims", [])[:8], "red_team": doc.get("red_team_report", doc.get("red_team", {}))})
-        research["weekly_evidence"] = audits
     (output_dir / "research-input.json").write_text(json.dumps(research, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output_dir / "editorial-context.json").write_text(json.dumps(editorial_packet(run_date), ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Prepared {len(candidates)} candidates locally, {len(sent)} for research "
@@ -634,13 +635,14 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("run_date", nargs="?", default=date.today().isoformat())
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--collect-only", action="store_true", help="Save feeds for the weekly edition and stop")
     args = parser.parse_args()
     try:
         date.fromisoformat(args.run_date)
     except ValueError:
         print(f"Invalid ISO date: {args.run_date}", file=sys.stderr)
         return 2
-    build(args.run_date, args.output_dir)
+    build(args.run_date, args.output_dir, collect_only=args.collect_only)
     return 0
 
 

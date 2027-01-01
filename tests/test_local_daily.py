@@ -20,7 +20,7 @@ class LocalDailyTests(unittest.TestCase):
         (self.root / "index.html").touch()
         shutil.copy(ROOT / "automation/local_daily.sh", self.root / "automation")
         for name, body in {
-            "date": 'echo "$TEST_DATE"',
+            "date": 'if [[ $1 == +%F ]]; then echo "$TEST_DATE"; else exec /usr/bin/date "$@"; fi',
             "python3": '''
 if [[ $1 == automation/run_step.py ]]; then
   echo "$2" >> "$CALLS"
@@ -44,13 +44,24 @@ fi''',
                                        BRIEF_STATE_DIR=str(self.state), CALLS=str(self.calls),
                                        TEST_DATE=day, FAIL_VALIDATION=fail))
 
-    def test_daily_history_skip_and_failure(self):
+    def test_weekdays_only_collect_even_with_submit_and_no_git(self):
+        for day in range(14, 20):
+            for mode in ("--submit", "--local"):
+                result = self.invoke(f"2026-12-{day}", mode)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("without Codex", result.stdout)
+        self.assertEqual(self.calls.read_text().splitlines(), ["collect"] * 12)
+        self.assertFalse((self.state / "latest").exists())
+        self.assertEqual(self.invoke("2026-12-17", "--preview").returncode, 0)
+        self.assertEqual(self.calls.read_text().splitlines()[-2:], ["prepare", "generate"])
+
+    def test_weekly_history_skip_and_failure(self):
         latest = self.state / "latest"
-        first = self.invoke("2026-12-19")
+        first = self.invoke("2026-12-13")
         self.assertEqual(first.returncode, 0, first.stderr)
         original = latest.resolve()
-        self.assertTrue((original / "briefings/2026-12-19-de.html").is_file())
-        self.assertEqual(self.invoke("2026-12-19").returncode, 0)
+        self.assertTrue((original / "briefings/2026-12-13-de.html").is_file())
+        self.assertEqual(self.invoke("2026-12-13").returncode, 0)
         self.assertEqual(self.calls.read_text().splitlines(), ["prepare", "generate"])
         self.assertNotEqual(self.invoke("2026-12-20", fail="1").returncode, 0)
         self.assertEqual(latest.resolve(), original)
@@ -99,7 +110,7 @@ fi''',
         self.assertEqual(self.git("rev-parse", candidate + "^"), self.git("rev-parse", "main"))
         self.assertEqual(self.git("diff", "--name-only", "main", candidate), "briefings/2026-12-20-de.html")
         self.assertEqual(self.git("log", "-1", "--format=%s", candidate),
-                         "chore(brief): publish AI Daily Brief 2026-12-20")
+                         "chore(brief): publish AI Weekly Brief 2026-12-20")
         self.assertIn("Candidate already submitted", self.launcher("--submit").stdout)
         self.assertEqual(self.calls.read_text().splitlines(), ["prepare", "generate"])
         self.assertFalse((self.state / "latest").exists())

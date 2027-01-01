@@ -106,7 +106,7 @@ async function loadBrief() {
     $('#brief-date').dateTime = meta.date;
     $('#hero-date').textContent = new Intl.DateTimeFormat(language === 'de' ? 'de-CH' : 'en-GB', {day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'}).format(new Date(meta.date + 'T12:00:00Z'));
     $('#hero-date').dateTime = meta.date;
-    $('#brief-title').textContent = requestedDate ? (language === 'de' ? 'Aus dem Archiv.' : 'From the archive.') : (language === 'de' ? 'Was heute zählt.' : 'What matters today.');
+    $('#brief-title').textContent = requestedDate ? (language === 'de' ? 'Aus dem Archiv.' : 'From the archive.') : (language === 'de' ? 'Was diese Woche zählt.' : 'What matters this week.');
     enhanceEditorial(article);
     renderEditionCover(article, meta, language, covers);
     // Deep links may target chapter IDs created after the briefing arrives.
@@ -128,10 +128,10 @@ async function loadBrief() {
     $('#back-to-cover').hidden = true;
     document.querySelector('.lead-illustration')?.remove();
     document.querySelector('.edition-cover').classList.remove('with-illustration', 'digest-cover', 'newsletter-cover');
-    $('#cover-kicker').textContent = 'AI DAILY BRIEF';
+    $('#cover-kicker').textContent = 'AI WEEKLY BRIEF';
     $('#hero-date').textContent = requestedDate || '—';
     $('#brief-date').textContent = requestedDate || '—';
-    document.title = 'AI Daily Brief';
+    document.title = 'AI Weekly Brief';
   } finally {
     if (request === briefRequest) {
       article.setAttribute('aria-busy', 'false');
