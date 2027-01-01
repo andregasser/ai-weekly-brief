@@ -4,8 +4,8 @@ import unittest
 from unittest.mock import patch
 
 from jsonschema import ValidationError
-from automation import curation, fetch_evidence, generate_daily, newsletter, prepare_daily_context
-from automation import render_daily, validate_daily
+from automation import curation, fetch_evidence, generate_weekly, newsletter, prepare_weekly_context
+from automation import render_weekly, validate_weekly
 from pipeline_fixture import URL, brief, localized
 
 
@@ -29,7 +29,7 @@ def security_brief(category="lab"):
 
 class DiscoveryTests(unittest.TestCase):
     def test_feed_roles_and_ai_filter(self):
-        sources = [s for s in prepare_daily_context.source_catalog() if "security" in s["roles"]]
+        sources = [s for s in prepare_weekly_context.source_catalog() if "security" in s["roles"]]
         self.assertTrue(all(s.get("feed") for s in sources))
         self.assertTrue({"primary", "journalism", "discovery"} <= {s["role"] for s in sources})
         chosen, log = curation.shortlist([
@@ -94,7 +94,7 @@ class DiscoveryTests(unittest.TestCase):
         excerpt = fetch_evidence.article_excerpt(text, security=True)
         pages = [dict(url=f"{URL}/{i}", text=excerpt, status="ok") for i in range(fetch_evidence.MAX_PAGES)]
         research = {"candidates": [{"url": pages[0]["url"], "discovery": "security"}]}
-        news = generate_daily.research_excerpts(pages, research)
+        news = generate_weekly.research_excerpts(pages, research)
         self.assertLessEqual(sum(len(p["text"]) for p in news), 90000)
         for passage in ("Issue reported", "Fixed in release A", "No evidence of exposure"):
             self.assertIn(passage, news[0]["text"])
@@ -104,23 +104,23 @@ class SecuritySectionTests(unittest.TestCase):
     def test_labels_order_and_omission(self):
         for category, labels in newsletter.SECURITY_LABELS.items():
             doc = security_brief(category)
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
             for lang, label in labels.items():
-                html = render_daily.render(doc, lang)
+                html = render_weekly.render(doc, lang)
                 self.assertIn(f'data-security-type="{category}">{label}', html)
                 self.assertLess(html.index("news-models"), html.index('id="ai-security"'))
                 self.assertLess(html.index("AI Security"), html.index("Quick Links"))
-                validate_daily.validate_newsletter(html, lang, lang)
+                validate_weekly.validate_newsletter(html, lang, lang)
                 with self.assertRaises(AssertionError):
-                    validate_daily.validate_newsletter(html.replace(label, "Unknown"), lang, lang)
-                self.assertNotIn("AI Security", render_daily.render(brief(), lang))
+                    validate_weekly.validate_newsletter(html.replace(label, "Unknown"), lang, lang)
+                self.assertNotIn("AI Security", render_weekly.render(brief(), lang))
 
     def test_security_can_open_and_no_empty_or_duplicate_sections(self):
         doc = security_brief()
         news = doc["sections"].pop(0)
         doc["sections"][1]["stories"].extend(news["stories"])
-        generate_daily.validate_draft(doc, doc["date"], {URL})
-        validate_daily.validate_newsletter(render_daily.render(doc, "de"), "de")
+        generate_weekly.validate_draft(doc, doc["date"], {URL})
+        validate_weekly.validate_newsletter(render_weekly.render(doc, "de"), "de")
         with self.assertRaisesRegex(ValueError, "once"):
             newsletter.check_order([("security", 2), ("security", 2)])
         for size in (0, 5):
@@ -131,32 +131,32 @@ class SecuritySectionTests(unittest.TestCase):
         doc = security_brief()
         del doc["sections"][1]["stories"][0]["security_type"]
         with self.assertRaises(ValidationError):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
         doc = brief()
         doc["sections"][0]["stories"][0]["security_type"] = "leak"
         with self.assertRaises(ValidationError):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_no_incident_from_early_signal_or_missing_claim_support(self):
         for category in ("attack", "leak"):
             doc = security_brief(category)
             doc["sections"][1]["stories"][0]["evidence"] = "early_signal"
             with self.assertRaisesRegex(ValueError, "Preliminary"):
-                generate_daily.validate_draft(doc, doc["date"], {URL})
+                generate_weekly.validate_draft(doc, doc["date"], {URL})
         doc = security_brief()
         doc["sections"][1]["stories"][0]["sources"] = [dict(url=URL + "/other", label="Other")]
         with self.assertRaisesRegex(ValueError, "claim-level"):
-            generate_daily.validate_draft(doc, doc["date"], {URL, URL + "/other"})
+            generate_weekly.validate_draft(doc, doc["date"], {URL, URL + "/other"})
 
     def test_identifiers_must_agree_and_appear_in_cited_material(self):
         doc = security_brief("vulnerability")
         body = doc["sections"][1]["stories"][0]["body"]
         body["en"][0] += " CVE-2099-0001"
         with self.assertRaisesRegex(ValueError, "both languages"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
         body["de"][0] += " CVE-2099-0001"
         pages = [dict(url=URL + "/other", status="ok", text="CVE-2099-0001")]
         with self.assertRaisesRegex(ValueError, "absent"):
-            generate_daily.validate_draft(doc, doc["date"], {URL}, pages=pages)
+            generate_weekly.validate_draft(doc, doc["date"], {URL}, pages=pages)
         pages[0]["final_url"] = URL
-        generate_daily.validate_draft(doc, doc["date"], {URL}, pages=pages)
+        generate_weekly.validate_draft(doc, doc["date"], {URL}, pages=pages)

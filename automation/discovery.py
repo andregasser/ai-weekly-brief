@@ -94,8 +94,10 @@ def archived(output, run_date, *, weekly=False):
     for age in range(1, 15):
         day = (date.fromisoformat(run_date) - timedelta(days=age)).isoformat()
         folder = output.parent.parent.parent / day
-        for path in sorted(folder.glob("run.*/.ai-daily/feed-items.json"),
-                           key=lambda p: p.stat().st_mtime_ns, reverse=True):
+        # Earlier snapshots still provide leads during the first two weeks.
+        files = [path for name in (".ai-weekly", ".ai-daily")
+                 for path in folder.glob(f"run.*/{name}/feed-items.json")]
+        for path in sorted(files, key=lambda p: p.stat().st_mtime_ns, reverse=True):
             try:
                 saved = json.loads(path.read_text(encoding="utf-8"))
                 if saved["run_date"] != day:

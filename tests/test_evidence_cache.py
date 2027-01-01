@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from automation import evidence_cache, fetch_evidence, prepare_daily_context
+from automation import evidence_cache, fetch_evidence, prepare_weekly_context
 
 
 def success(item):
@@ -112,10 +112,10 @@ class EvidenceCacheTests(unittest.TestCase):
         self.assertEqual(evidence_cache.retrieval_warnings(), {})
         self.assertEqual(fetch.call_count, 2)
 
-    @patch("automation.prepare_daily_context.source_catalog", return_value=[])
+    @patch("automation.prepare_weekly_context.source_catalog", return_value=[])
     def test_research_packet_contains_recent_host_failures(self, _):
         with evidence_cache.open_cache() as cache:
             cache.record(dict(self.item, status="error", error="HTTP 429"))
-        prepare_daily_context.build("2026-12-21", self.folder)
+        prepare_weekly_context.build("2026-12-21", self.folder)
         research = json.loads((self.folder / "research-input.json").read_text())
         self.assertEqual(research["recent_fetch_problems"], {"news.example": 1})

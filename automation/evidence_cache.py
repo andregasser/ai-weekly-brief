@@ -1,4 +1,4 @@
-"""Shared by the daily runner's sequential retrieval batches, never by worker threads."""
+"""Shared by the weekly runner's sequential retrieval batches, never by worker threads."""
 from contextlib import contextmanager
 from datetime import date
 import json

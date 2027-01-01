@@ -1,4 +1,4 @@
-# AI Daily Brief
+# AI Weekly Brief
 
 ## Commit messages
 

@@ -75,7 +75,7 @@ def save(path, document):
 
 
 class Monitor:
-    """The daily runner holds daily.lock across all updates to the date file."""
+    """The weekly runner holds weekly.lock across all updates to the date file."""
 
     def __init__(self, output, run_date, metrics_dir=None):
         self.local = output / "diagnostics" / "token-usage.json"

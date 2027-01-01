@@ -1,5 +1,5 @@
 services:
-  ai-daily-brief:
+  ai-weekly-brief:
     build:
       context: .
       args:
@@ -7,8 +7,8 @@ services:
         USER_GID: ${USER_GID:-1000}
         CODEX_VERSION: ${CODEX_VERSION:-0.179.0}
 
-    image: homelab/ai-daily-brief:local
-    hostname: ai-daily-brief
+    image: homelab/ai-weekly-brief:local
+    hostname: ai-weekly-brief
     restart: "no"
     init: true
 
@@ -16,7 +16,11 @@ services:
     command: ["--local"]
 
     volumes:
-      - /srv/data/ai-daily-brief:/home/developer
+      - type: bind
+        source: /srv/data/ai-weekly-brief
+        target: /home/developer
+        bind:
+          create_host_path: false
       - type: bind
         source: ./entrypoint.sh
         target: /opt/brief-entrypoint.sh
@@ -27,7 +31,7 @@ services:
     environment:
       TZ: Europe/Zurich
       BRIEF_TZ: Europe/Zurich
-      BRIEF_REMOTE: ${BRIEF_REMOTE:-git@github.com:andregasser/ai-daily-brief.git}
+      BRIEF_REMOTE: ${BRIEF_REMOTE:-git@github.com:andregasser/ai-weekly-brief.git}
       GIT_SSH_COMMAND: >-
         ssh -i /home/developer/.ssh/id_ed25519
         -o IdentitiesOnly=yes -o BatchMode=yes

@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from automation import generate_daily
+from automation import generate_weekly
 from pipeline_fixture import brief, URL
 
 
@@ -28,7 +28,7 @@ class ResearchRevisionTests(unittest.TestCase):
         self.client = Mock()
         self.client.call.return_value = self.response
 
-    @patch("automation.generate_daily.prefetch")
+    @patch("automation.generate_weekly.prefetch")
     def test_only_affected_story_and_redirected_evidence_reach_revision(self, fetch):
         fetch.return_value = [{"url": self.missing, "status": "error", "error": "HTTP 403"}]
         self.client.call.side_effect = [self.dossier, self.response, brief(),
@@ -39,7 +39,7 @@ class ResearchRevisionTests(unittest.TestCase):
                                ("editorial-context", {"run_date": self.inputs["run_date"]}),
                                ("evidence", self.inputs["evidence"])]:
                 (root / f"{name}.json").write_text(json.dumps(data))
-            generate_daily.generate(self.inputs["run_date"], root, self.client)
+            generate_weekly.generate(self.inputs["run_date"], root, self.client)
         calls = self.client.call.call_args_list
         self.assertEqual([c.args[0] for c in calls], ["research", "research_revision", "draft", "review"])
         research, revision, draft, review = calls
@@ -64,12 +64,12 @@ class ResearchRevisionTests(unittest.TestCase):
 
     def test_ambiguous_or_unsubstantiated_cases_defer_without_call(self):
         self.dossier["concept"] = {"sources": [{"url": self.missing}]}
-        self.assertIsNone(generate_daily.revise_stories(self.client, self.dossier, self.inputs))
+        self.assertIsNone(generate_weekly.revise_stories(self.client, self.dossier, self.inputs))
         del self.dossier["concept"]
         self.stories[1]["facts"][0]["sources"].pop(0)
-        self.assertIsNone(generate_daily.revise_stories(self.client, self.dossier, self.inputs))
+        self.assertIsNone(generate_weekly.revise_stories(self.client, self.dossier, self.inputs))
         self.stories[0]["sources"] = self.stories[2]["sources"] = [{"url": self.missing}]
-        self.assertIsNone(generate_daily.revise_stories(self.client, self.dossier, self.inputs))
+        self.assertIsNone(generate_weekly.revise_stories(self.client, self.dossier, self.inputs))
         self.client.call.assert_not_called()
 
     def test_reject_unauthorized_edits_or_unsupported_facts(self):
@@ -79,14 +79,14 @@ class ResearchRevisionTests(unittest.TestCase):
                      {"sources": [{"url": "https://example.org/unrelated"}]}):
             with self.subTest(edit=edit), self.assertRaises(ValueError):
                 self.response["stories"] = [{**self.replacement, **edit}]
-                generate_daily.revise_stories(self.client, self.dossier, self.inputs)
+                generate_weekly.revise_stories(self.client, self.dossier, self.inputs)
 
     def test_replacements_match_ids_even_in_reverse_order(self):
         other = copy.deepcopy(self.stories[3])
         self.stories[3]["sources"].append({"url": self.missing})
         self.response["stories"].insert(0, other)
-        revised = generate_daily.revise_stories(self.client, self.dossier, self.inputs)
+        revised = generate_weekly.revise_stories(self.client, self.dossier, self.inputs)
         self.assertEqual([s["id"] for s in revised["stories"]], ["0", "1", "2", "3"])
         self.response["stories"] = [other, other]
         with self.assertRaises(ValueError):
-            generate_daily.revise_stories(self.client, self.dossier, self.inputs)
+            generate_weekly.revise_stories(self.client, self.dossier, self.inputs)

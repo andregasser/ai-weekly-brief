@@ -1,0 +1,11 @@
+[Unit]
+Description=Collect AI Weekly Brief feeds daily and start the Sunday edition
+
+[Timer]
+OnCalendar=Mon..Sat *-*-* 07:00:00 Europe/Zurich
+OnCalendar=Sun *-*-* 08:00:00 Europe/Zurich
+Persistent=true
+Unit=ai-weekly-brief.service
+
+[Install]
+WantedBy=timers.target

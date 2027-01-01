@@ -1,0 +1,13 @@
+[Unit]
+Description=Collect feeds and publish AI Weekly Brief on Sundays
+Requires=docker.service
+Wants=network-online.target
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+User=aga
+WorkingDirectory=/srv/docker/ai-weekly-brief
+ExecStart=/usr/bin/docker compose run --rm -T ai-weekly-brief --submit
+StandardOutput=append:/srv/data/ai-weekly-brief/weekly.log
+StandardError=inherit

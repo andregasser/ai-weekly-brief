@@ -26,7 +26,7 @@ def repository(url):
 
 
 def read(url):
-    request = Request(public_url(url), headers={"User-Agent": "AI-Daily-Brief/1.0",
+    request = Request(public_url(url), headers={"User-Agent": "AI-Weekly-Brief/1.0",
                                                 "Accept": "application/vnd.github+json"})
     with build_opener(PublicRedirect()).open(request, timeout=4) as response:
         if urlsplit(response.url).hostname != "api.github.com":

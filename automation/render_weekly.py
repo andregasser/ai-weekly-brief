@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a canonical bilingual daily-brief JSON document into site artifacts."""
+"""Render a canonical bilingual weekly-brief JSON document into site artifacts."""
 
 from __future__ import annotations
 
@@ -304,9 +304,9 @@ def main() -> int:
         validate_brief(brief, args.expected_date)
         if args.approved:
             try:
-                from .generate_daily import validate_draft
+                from .generate_weekly import validate_draft
             except ImportError:
-                from generate_daily import validate_draft
+                from generate_weekly import validate_draft
             provenance = load(args.input.parent / "provenance.json")
             lesson = provenance.get("lesson")
             validate_draft(brief, args.expected_date, set(provenance["retrieved_urls"]), lesson)

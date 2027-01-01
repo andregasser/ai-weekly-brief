@@ -170,7 +170,9 @@ def previous_days(output, run_date):
         key = (day - timedelta(days=age)).isoformat()
         folder = output.parent.parent.parent / key
         latest = None
-        for path in folder.glob("run.*/.ai-daily/selection-review.json"):
+        files = (path for name in (".ai-weekly", ".ai-daily")
+                 for path in folder.glob(f"run.*/{name}/selection-review.json"))
+        for path in files:
             try:
                 report = json.loads(path.read_text(encoding="utf-8"))
                 if report.get("run_date") != key or not isinstance(report.get("approved"), list):

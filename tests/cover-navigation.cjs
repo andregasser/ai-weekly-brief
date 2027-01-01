@@ -23,7 +23,7 @@ const hasIllustration = !!covers[date]?.illustration;
         await page.goto(`${base}?date=${date}&lang=${lang}#brief`);
         await page.waitForSelector('#brief-content[aria-busy="false"] .story');
         if (newsletter) {
-          assert.equal(await page.getByRole('heading', {level:1}).textContent(), weekly ? 'AI Weekly Brief' : 'AI Daily Brief');
+          assert.equal(await page.getByRole('heading', {level:1}).textContent(), 'AI Weekly Brief');
           if (weekly) {
             assert.match(await page.locator('h2.concept-section-title').innerText(),
               lang === 'de' ? /Konzept der Woche/ : /Concept of the Week/);
@@ -57,7 +57,7 @@ const hasIllustration = !!covers[date]?.illustration;
             item.querySelector('h3 a')?.href === item.querySelector('.sources a').href)));
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         } else if (digest) {
-          assert.equal(await page.locator('#cover-title').textContent(), 'AI Daily Brief');
+          assert.equal(await page.locator('#cover-title').textContent(), 'AI Weekly Brief');
           assert.equal(await page.locator('.cover-action').isVisible(), false);
           assert.equal(await page.locator('.digest-content .section-intro, .briefing-intro, .editorial-callout').count(), 0);
           assert.equal(await page.locator('.news-lead .story').count(), 1);

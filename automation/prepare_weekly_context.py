@@ -42,8 +42,8 @@ except ImportError:
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUT = ROOT / ".ai-daily"
-USER_AGENT = "AI-Daily-Brief/1.0 (+https://andregasser.github.io/ai-daily-brief/)"
+DEFAULT_OUT = ROOT / ".ai-weekly"
+USER_AGENT = "AI-Weekly-Brief/1.0 (+https://andregasser.github.io/ai-weekly-brief/)"
 MAX_CANDIDATES = 100
 MAX_RESEARCH_CANDIDATES = 50
 MAX_PER_SOURCE = 6

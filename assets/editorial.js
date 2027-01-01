@@ -459,10 +459,10 @@ function decorateEditorialMarkup(article) {
 function renderEditionCover(article, meta, language, covers) {
   const de = language === 'de';
   const cover = covers?.[meta.date];
-  const publication = meta.cadence === 'weekly' ? 'AI Weekly Brief' : 'AI Daily Brief';
+  const publication = 'AI Weekly Brief';
   const title = document.getElementById('cover-title');
   const intro = article.querySelector('.briefing-intro');
-  const heading = intro?.querySelector('h2')?.textContent || meta.headline?.[language] || 'AI Weekly Brief';
+  const heading = intro?.querySelector('h2')?.textContent || meta.headline?.[language] || publication;
   title.classList.add('long-title');
   const newsletter = article.querySelector('[data-edition="newsletter"]');
   const digest = newsletter || article.querySelector('[data-edition="digest"]');
@@ -472,7 +472,7 @@ function renderEditionCover(article, meta, language, covers) {
   const excerpt = text.length > 230 ? text.slice(0, 230).replace(/\s+\S*$/, '') + ' …' : text;
   document.getElementById('cover-deck').textContent = cover?.deck?.[language] || excerpt;
   document.getElementById('edition-label').textContent = new URLSearchParams(location.search).has('date') ? (de ? 'Aus dem Archiv' : 'From the archive') : (de ? 'Jeden Sonntag' : 'Every Sunday');
-  document.title = `${heading} — AI Weekly Brief`;
+  document.title = `${heading} — ${publication}`;
 
   const coverElement = document.querySelector('.edition-cover');
   coverElement.classList.toggle('digest-cover', !!digest);

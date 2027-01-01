@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from automation import generate_daily
+from automation import generate_weekly
 from pipeline_fixture import URL, brief
 
 
@@ -23,16 +23,16 @@ class EvidenceSelectionTests(unittest.TestCase):
         pages[0]["final_url"] = URL
         dossier = {"stories": [{"facts": [source(URL + "/?utm_source=test")], **source(pages[1]["url"])}],
                    "concept": source(pages[2]["url"]), "continuity_reviews": [source(pages[3]["url"])]}
-        selected = generate_daily.select_evidence("draft", pages, dossier, {})
+        selected = generate_weekly.select_evidence("draft", pages, dossier, {})
         self.assertEqual(selected, pages[:4])
         self.assertEqual(len(pages), 5)
 
     def test_ambiguous_mapping_preserves_all_pages(self):
         pages = [page("evidence"), page("other")]
         for stories in ([], [source(URL), {}], [source("https://example.org/missing")]):
-            self.assertEqual(generate_daily.select_evidence("draft", pages, {"stories": stories}, {}), pages)
+            self.assertEqual(generate_weekly.select_evidence("draft", pages, {"stories": stories}, {}), pages)
 
-    @patch("automation.generate_daily.prefetch")
+    @patch("automation.generate_weekly.prefetch")
     def test_compact_repair_includes_review_sources_and_preserves_full_audit(self, fetch):
         pages = [page(name) for name in ("evidence", "press", "critic", "dossier", "unused", "checked")]
         extra = page("new")
@@ -57,9 +57,9 @@ class EvidenceSelectionTests(unittest.TestCase):
             output = Path(folder)
             for name, data in (("research-input", research), ("editorial-context", {"run_date": date}),
                                ("evidence", pages)):
-                generate_daily.write(output / f"{name}.json", data)
-            generate_daily.generate(date, output, client)
-            audit = json.loads((output / "daily-brief.json").read_text())["research_audit"]
+                generate_weekly.write(output / f"{name}.json", data)
+            generate_weekly.generate(date, output, client)
+            audit = json.loads((output / "weekly-brief.json").read_text())["research_audit"]
         calls = client.call.call_args_list
         self.assertEqual([c.args[0] for c in calls], ["research", "draft", "review", "repair", "review_repaired"])
         self.assertFalse(calls[3].kwargs["search"])
@@ -82,7 +82,7 @@ class EvidenceSelectionTests(unittest.TestCase):
         client.call.return_value = {"changes": [{"op": "replace", "path": "/sections/0/stories/0/sources/0/url",
                                                  "value": pages[1]["url"]}]}
         with self.assertRaisesRegex(ValueError, "outside the supplied excerpts"):
-            generate_daily.repair_draft(client, "Repair", inputs, brief(), issues)
+            generate_weekly.repair_draft(client, "Repair", inputs, brief(), issues)
         client.call.assert_called_once()
         self.assertEqual(client.call.call_args.args[2]["evidence"], pages[:1])
         self.assertEqual(inputs["evidence"], pages)
@@ -100,7 +100,7 @@ class EvidenceSelectionTests(unittest.TestCase):
                 client = Mock()
                 client.call.return_value = {"changes": [{"op": "replace", "path": "/what_next/en/0",
                                                          "value": "Updated forecast"}]}
-                generate_daily.repair_draft(client, "Repair", inputs, brief(), [finding])
+                generate_weekly.repair_draft(client, "Repair", inputs, brief(), [finding])
                 packet = client.call.call_args.args[2]
                 self.assertEqual(packet["evidence"], pages)
                 self.assertEqual(packet["schema"], inputs["schema"])
@@ -135,9 +135,9 @@ class EvidenceSelectionTests(unittest.TestCase):
             output = Path(folder)
             for name, data in (("research-input", research), ("editorial-context", {"run_date": date}),
                                ("evidence", pages)):
-                generate_daily.write(output / f"{name}.json", data)
-            generate_daily.generate(date, output, Client())
-            audit = json.loads((output / "daily-brief.json").read_text())["research_audit"]
+                generate_weekly.write(output / f"{name}.json", data)
+            generate_weekly.generate(date, output, Client())
+            audit = json.loads((output / "weekly-brief.json").read_text())["research_audit"]
             provenance = json.loads((output / "provenance.json").read_text())
         self.assertEqual(calls["research"], pages)
         self.assertEqual(calls["draft"], pages[:1])

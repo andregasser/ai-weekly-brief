@@ -7,9 +7,9 @@ import json
 from pathlib import Path
 
 try:
-    from .prepare_daily_context import canonical_url
+    from .prepare_weekly_context import canonical_url
 except ImportError:
-    from prepare_daily_context import canonical_url
+    from prepare_weekly_context import canonical_url
 
 
 OUTCOMES = {"confirmed", "falsified", "progress"}

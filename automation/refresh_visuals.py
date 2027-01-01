@@ -15,14 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def refresh(run_date, root=ROOT):
     specs = json.loads((root / f'data/visuals/{run_date}.json').read_text())
-    schema = json.loads((root / 'config/daily_brief.schema.json').read_text())
+    schema = json.loads((root / 'config/weekly_brief.schema.json').read_text())
     Draft202012Validator({'$defs': schema['$defs'], **schema['properties']['visuals']}).validate(specs)
     render_visuals.validate_visuals(specs)
     brief = {'date': run_date, 'visuals': specs}
     render_visuals.materialize(brief, root)
-    archive = json.loads((root / 'data/archive.json').read_text())
-    weekly = any(row['date'] == run_date and row.get('cadence') == 'weekly' for row in archive)
-    publication = 'AI Weekly Brief' if weekly else 'AI Daily Brief'
     for lang in ('de', 'en'):
         path = root / f'briefings/{run_date}-{lang}.html'
         html = path.read_text()
@@ -32,12 +29,12 @@ def refresh(run_date, root=ROOT):
         def story(match):
             nonlocal index
             index += 1
-            graphics = ''.join(render_visuals.figure(v, lang, legacy=legacy, publication=publication) for v in specs if v['target'] == f'story-{index}')
+            graphics = ''.join(render_visuals.figure(v, lang, legacy=legacy) for v in specs if v['target'] == f'story-{index}')
             return match[0].replace('</article>', graphics + '</article>')
         html = re.sub(r'<article class="story">.*?</article>', story, html, flags=re.S)
         if any(v['target'].startswith('story-') and int(v['target'][6:]) > index for v in specs):
             raise ValueError('Visual target story does not exist')
-        graphics = ''.join(render_visuals.figure(v, lang, legacy=legacy, publication=publication) for v in specs if v['target'] == 'concept')
+        graphics = ''.join(render_visuals.figure(v, lang, legacy=legacy) for v in specs if v['target'] == 'concept')
         html = re.sub(r'(<section class="concept">.*?)(</section>)', lambda m: m[1] + graphics + m[2], html, flags=re.S)
         path.write_text(html)
     path = root / 'data/covers.json'

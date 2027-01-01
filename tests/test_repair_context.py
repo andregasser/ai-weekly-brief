@@ -2,7 +2,7 @@ import json
 import unittest
 from unittest.mock import Mock
 
-from automation import generate_daily, repair_context
+from automation import generate_weekly, repair_context
 from pipeline_fixture import brief, URL
 
 
@@ -31,7 +31,7 @@ class RepairContextTests(unittest.TestCase):
         client = Mock()
         client.call.return_value = {"changes": [
             {"op": "replace", "path": "/research_audit/claims/1/claim", "value": "51% of attempts"}]}
-        fixed = generate_daily.repair_draft(client, "Write a full edition", self.inputs, self.doc, self.issues)
+        fixed = generate_weekly.repair_draft(client, "Write a full edition", self.inputs, self.doc, self.issues)
         client.call.assert_called_once()
         _, prompt, data = client.call.call_args.args
         self.assertNotIn("Write a full edition", prompt)
@@ -105,12 +105,12 @@ class RepairContextTests(unittest.TestCase):
                  "$.draft.what_next.de[2]", "$.draft.what_next.en[2]",
                  "$.draft.predictions[2].confirmation_criteria[0]", "$.draft.predictions[2].falsification_criteria[0]"]},
         ]
-        generate_daily.Draft202012Validator(generate_daily.REVIEW_ISSUES).validate(issues)
+        generate_weekly.Draft202012Validator(generate_weekly.REVIEW_ISSUES).validate(issues)
         client = Mock()
         paths = [repair_context.pointer(p) for issue in issues for p in issue["paths"]]
         client.call.return_value = {"changes": [
             {"op": "replace", "path": p, "value": "Aligned forecast text"} for p in paths]}
-        fixed = generate_daily.repair_draft(client, "Full draft", self.inputs, self.doc, issues)
+        fixed = generate_weekly.repair_draft(client, "Full draft", self.inputs, self.doc, issues)
         client.call.assert_called_once()
         packet = client.call.call_args.args[2]
         self.assertEqual(packet["editable_paths"], sorted(paths))
@@ -159,7 +159,7 @@ class RepairContextTests(unittest.TestCase):
         client = Mock()
         client.call.return_value = {"changes": [
             {"op": "replace", "path": path, "value": "Check regional eligibility"}]}
-        fixed = generate_daily.repair_draft(client, "Full draft", self.inputs, self.doc, issues)
+        fixed = generate_weekly.repair_draft(client, "Full draft", self.inputs, self.doc, issues)
         client.call.assert_called_once()
         packet = client.call.call_args.args[2]
         self.assertEqual(packet["editable_paths"], [path])

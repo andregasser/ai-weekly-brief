@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from automation import curation, fetch_evidence, generate_daily, newsletter
-from automation import prepare_daily_context as prepare
+from automation import curation, fetch_evidence, generate_weekly, newsletter
+from automation import prepare_weekly_context as prepare
 from pipeline_fixture import brief, URL
 
 
@@ -64,7 +64,7 @@ class ReaderSelectionTests(unittest.TestCase):
         listing = "https://www.producthunt.com/r/p/123"
         doc["sections"][0]["stories"][0]["sources"][0]["url"] = listing
         with self.assertRaisesRegex(ValueError, "discovery listing"):
-            generate_daily.validate_draft(doc, doc["date"], {URL, listing})
+            generate_weekly.validate_draft(doc, doc["date"], {URL, listing})
 
     def test_three_story_pipeline_records_selected_and_rejected_without_extra_call(self):
         doc = brief()
@@ -91,8 +91,8 @@ class ReaderSelectionTests(unittest.TestCase):
                 "editorial-context": dict(run_date=doc["date"]), "evidence": pages,
                 "selection": [dict(rank=51, decision="shortlisted", in_research=False, title="Outside")],
             }.items():
-                generate_daily.write(root / f"{key}.json", value)
-            generate_daily.generate(doc["date"], root, client)
+                generate_weekly.write(root / f"{key}.json", value)
+            generate_weekly.generate(doc["date"], root, client)
             report = json.loads((root / "selection-review.json").read_text())
             self.assertEqual(len(report["approved"]), 3)
             self.assertEqual(report["approved"][1]["why"], stories[1]["why"])
@@ -104,6 +104,6 @@ class ReaderSelectionTests(unittest.TestCase):
             client.call.reset_mock()
             client.call.side_effect = [dict(dossier, stories=stories[:1] + weak)]
             with self.assertRaisesRegex(ValueError, "threshold"):
-                generate_daily.generate(doc["date"], root, client)
+                generate_weekly.generate(doc["date"], root, client)
             client.call.assert_called_once()
             self.assertNotIn("approved", json.loads((root / "selection-review.json").read_text()))

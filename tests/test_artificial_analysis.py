@@ -5,8 +5,8 @@ import io
 import unittest
 from unittest.mock import Mock, patch
 
-from automation import artificial_analysis as aa, curation, fetch_evidence, generate_daily
-from automation import prepare_daily_context as prepare
+from automation import artificial_analysis as aa, curation, fetch_evidence, generate_weekly
+from automation import prepare_weekly_context as prepare
 from pipeline_fixture import brief, URL
 
 
@@ -103,7 +103,7 @@ class BenchmarkTests(unittest.TestCase):
         full = fetch_evidence.article_excerpt(text, benchmark=True)
         pages = [dict(url=REPORT, status="ok", text=full)]
         pages += [dict(url=f"{URL}/{i}", text="x" * 5000) for i in range(35)]
-        compact = generate_daily.research_excerpts(pages, {})
+        compact = generate_weekly.research_excerpts(pages, {})
         self.assertLessEqual(len(full), 5000)
         self.assertLessEqual(sum(len(p["text"]) for p in compact), 90000)
         for fact in ("Sample 3", "Intelligence Index v5.2", "Cost per task $1", "Output speed 46 tok/s"):
@@ -114,9 +114,9 @@ class BenchmarkTests(unittest.TestCase):
         research = {"benchmark_references": [{"url": MODEL}]}
         dossier = {"stories": [{"sources": [{"url": URL}]}]}
         doc = brief()
-        self.assertEqual(generate_daily.select_evidence("review", pages, dossier, research, doc), pages[:2])
+        self.assertEqual(generate_weekly.select_evidence("review", pages, dossier, research, doc), pages[:2])
         doc["sections"][0]["kind"] = "engineering"
-        self.assertEqual(generate_daily.select_evidence("review", pages, dossier, research, doc), pages[:1])
+        self.assertEqual(generate_weekly.select_evidence("review", pages, dossier, research, doc), pages[:1])
 
     def test_named_results_require_direct_retrieved_evidence(self):
         doc = brief()
@@ -126,8 +126,8 @@ class BenchmarkTests(unittest.TestCase):
                     "https://artificialanalysis.ai.example.org/articles/test"):
             story["sources"] = [{"url": url, "label": "Measurement"}]
             with self.assertRaisesRegex(ValueError, "Artificial Analysis"):
-                generate_daily.validate_draft(doc, doc["date"], {URL, url})
+                generate_weekly.validate_draft(doc, doc["date"], {URL, url})
         story["sources"] = [{"url": REPORT, "label": "Measurement"}]
         with self.assertRaisesRegex(ValueError, "Unretrieved"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
-        generate_daily.validate_draft(doc, doc["date"], {URL, REPORT})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
+        generate_weekly.validate_draft(doc, doc["date"], {URL, REPORT})

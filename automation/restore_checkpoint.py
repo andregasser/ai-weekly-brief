@@ -51,7 +51,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("run_date")
     parser.add_argument("source", type=Path)
-    parser.add_argument("--output", type=Path, default=Path(".ai-daily"))
+    parser.add_argument("--output", type=Path, default=Path(".ai-weekly"))
     args = parser.parse_args()
     restored = restore(args.source, args.output, args.run_date)
     print("Restored completed editorial phases" if restored else "No reusable checkpoint")

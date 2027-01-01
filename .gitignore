@@ -1,4 +1,5 @@
 node_modules/
+.ai-weekly/
 .ai-daily/
 __pycache__/
 

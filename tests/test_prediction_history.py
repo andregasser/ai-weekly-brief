@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock
 
-from automation import generate_daily, render_daily, restore_checkpoint, update_intelligence as ledger
+from automation import generate_weekly, render_weekly, restore_checkpoint, update_intelligence as ledger
 from pipeline_fixture import URL, brief
 
 
@@ -51,14 +51,14 @@ class PredictionHistoryTests(unittest.TestCase):
         self.assertEqual(doc["predictions"][0]["status"], "open")
         self.assertEqual(doc["predictions"][0]["last_reviewed"], self.date)
         self.audit["prediction_scorecard"] = doc["scorecard"]
-        self.assertEqual(render_daily.forecast_history(self.doc, "de"), "")
+        self.assertEqual(render_weekly.forecast_history(self.doc, "de"), "")
         self.doc["date"] = "2026-10-04"
-        self.assertIn("4 offen", render_daily.forecast_history(self.doc, "de"))
-        self.assertIn("1 falsified", render_daily.forecast_history(self.doc, "en"))
+        self.assertIn("4 offen", render_weekly.forecast_history(self.doc, "de"))
+        self.assertIn("1 falsified", render_weekly.forecast_history(self.doc, "en"))
 
     def test_material_updates_have_bilingual_summary_and_link(self):
         self.audit["prediction_scorecard"] = ledger.prepare_predictions(self.doc, self.root)["scorecard"]
-        de, en = (render_daily.forecast_history(self.doc, lang) for lang in ("de", "en"))
+        de, en = (render_weekly.forecast_history(self.doc, lang) for lang in ("de", "en"))
         self.assertIn("Bestätigt", de)
         self.assertIn("&lt;heute&gt;", de)
         self.assertNotIn("Launch on time", de)
@@ -78,7 +78,7 @@ class PredictionHistoryTests(unittest.TestCase):
         dossier = dict(publish=True, continuity_reviews=[])
         client.call.return_value = dossier
         with self.assertRaisesRegex(ValueError, "Missing review"):
-            generate_daily.generate(self.date, self.root, client)
+            generate_weekly.generate(self.date, self.root, client)
         client.call.assert_called_once()
         self.assertEqual(client.call.call_args.args[0], "research")
         ledger.save(self.root / "research.json", dossier)

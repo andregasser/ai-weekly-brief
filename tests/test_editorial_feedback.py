@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from automation import curation, editorial_feedback, generate_daily, newsletter, selection_report
+from automation import curation, editorial_feedback, generate_weekly, newsletter, selection_report
 from pipeline_fixture import URL, brief, localized
 
 
@@ -77,7 +77,7 @@ class EditorialFeedbackTests(unittest.TestCase):
         for data in [dict(news_value="change"), dict(news_value="finding", changed=" "),
                      dict(news_value="tip_only", changed="New blog post")]:
             decision = {"F001": {"story_id": "a", "code": "selected"}}
-            screened = generate_daily.screen_stories({"stories": [{**base, **data}]}, decision, require_news=True)
+            screened = generate_weekly.screen_stories({"stories": [{**base, **data}]}, decision, require_news=True)
             self.assertFalse(screened["stories"])
             self.assertIn("screened_out", decision["F001"])
 
@@ -93,11 +93,11 @@ class EditorialFeedbackTests(unittest.TestCase):
             doc["sections"][0]["stories"][0]["research_id"] = "a"
             doc["try_today"] = exercise()
             doc["try_today"]["requires"]["en"] = requires
-            generate_daily.omit_restricted_activity(doc, [dict(story, builder_access=access)])
+            generate_weekly.omit_restricted_activity(doc, [dict(story, builder_access=access)])
             self.assertEqual("try_today" in doc, allowed, requires)
         doc = brief()
         doc["try_today"] = exercise()
-        generate_daily.omit_restricted_activity(doc, [story])
+        generate_weekly.omit_restricted_activity(doc, [story])
         self.assertNotIn("try_today", doc)
         self.assertFalse(newsletter.accessible_action(dict(story, builder_action="Use a paid plan")))
 
@@ -122,11 +122,11 @@ class EditorialFeedbackTests(unittest.TestCase):
             "editorial-context": dict(run_date=doc["date"]),
             "evidence": [dict(url=URL, status="ok", text="test")],
         }.items():
-            generate_daily.write(self.root / f"{name}.json", data)
+            generate_weekly.write(self.root / f"{name}.json", data)
         client = Mock()
         client.call.side_effect = [dict(publish=True, stories=stories, decisions=decisions), doc,
                                    dict(approved=True, issues=[], checks=["Reviewed"])]
-        generate_daily.generate(doc["date"], self.root, client)
+        generate_weekly.generate(doc["date"], self.root, client)
         research, draft, review = client.call.call_args_list
         self.assertIn(newsletter.RESEARCH_GUIDE, research.args[1])
         self.assertEqual(research.args[2]["research"]["reader_examples"], examples)
@@ -134,6 +134,6 @@ class EditorialFeedbackTests(unittest.TestCase):
         for stage in [draft, review]:
             self.assertNotIn("Unique private preference", json.dumps(stage.args[2]))
         self.assertIn("Unique private preference", (self.root / "selection.md").read_text())
-        result = (self.root / "daily-brief.json").read_text()
+        result = (self.root / "weekly-brief.json").read_text()
         for private in ("Unique private preference", "Check with an API key", "reader_examples", "try_today"):
             self.assertNotIn(private, result)

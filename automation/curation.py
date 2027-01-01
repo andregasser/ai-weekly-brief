@@ -296,7 +296,7 @@ def ranking_score(points, earlier):
 
 
 def story_record(kind, story, claims, candidates):
-    """Keep coverage in the existing daily audit, after the final editorial repair."""
+    """Keep coverage in the edition audit, after the final editorial repair."""
     urls = [s["url"] for s in story["sources"]]
     keys = {canonical_url(url) for url in urls}
     related = [c for c in claims if any(canonical_url(s["url"]) in keys for s in c["support"])]

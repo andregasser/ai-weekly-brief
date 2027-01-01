@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from automation.generate_daily import Codex
+from automation.generate_weekly import Codex
 from automation.token_metrics import Monitor, read_usage
 
 
@@ -39,14 +39,14 @@ class TokenMetricsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             day = "2026-12-20"
-            first = Monitor(root / "run.first" / ".ai-daily", day, root / "metrics")
+            first = Monitor(root / "run.first" / ".ai-weekly", day, root / "metrics")
             first.record(dict(stage="research", **read_usage(completed())))
             first.start("draft")
             pending = json.loads(first.daily.read_text())
             self.assertFalse(pending["totals"]["complete"])
             first.record(dict(stage="draft", status="failed", **read_usage(None)))
             first.finish("failed")
-            second = Monitor(root / "run.next" / ".ai-daily", day, root / "metrics")
+            second = Monitor(root / "run.next" / ".ai-weekly", day, root / "metrics")
             second.record(dict(stage="draft", **read_usage(completed(200, 30))))
             second.finish("completed")
             report = json.loads(second.daily.read_text())
@@ -55,7 +55,7 @@ class TokenMetricsTests(unittest.TestCase):
             self.assertEqual(report["totals"]["total_tokens"], 350)
             self.assertFalse(report["totals"]["complete"])
 
-    @patch("automation.generate_daily.subprocess.run")
+    @patch("automation.generate_weekly.subprocess.run")
     def test_bad_answer_and_timeout_still_record_usage_without_raw_events(self, run):
         def fake_cli(args, **kwargs):
             if args[1] == "login":

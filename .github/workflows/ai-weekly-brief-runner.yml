@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ai-daily-brief-publisher
+  group: ai-weekly-brief-publisher
   cancel-in-progress: false
 
 jobs:
@@ -41,7 +41,7 @@ jobs:
       - name: Validate publication
         run: |
           python3 -m pip install -r automation/requirements.txt
-          python3 automation/validate_daily.py "$RUN_DATE"
+          python3 automation/validate_weekly.py "$RUN_DATE"
 
       - uses: actions/setup-node@v6
         with:
@@ -59,7 +59,7 @@ jobs:
           BRIEF_DATES: ${{ env.RUN_DATE }}
           BRIEF_URL: http://127.0.0.1:8766/
         run: |
-          python3 -m http.server 8766 --bind 127.0.0.1 > /tmp/ai-daily-brief-http.log 2>&1 &
+          python3 -m http.server 8766 --bind 127.0.0.1 > /tmp/ai-weekly-brief-http.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           curl --fail --retry 10 --retry-delay 1 --retry-connrefused "$BRIEF_URL" > /dev/null

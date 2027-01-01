@@ -186,10 +186,10 @@ def materialize(brief, root: Path):
             }
 
 
-def figure(spec, lang, *, legacy=False, publication="AI Weekly Brief"):
+def figure(spec, lang, *, legacy=False):
     sources = ' · '.join(f'<a href="{escape(s["url"], quote=True)}">{escape(s["label"])}</a>' for s in spec['sources'])
     kind = 'data-visualization' if spec['kind'] == 'bars' else 'explanatory-diagram'
-    credit = escape(publication) + (' · Eigene Grafik' if lang == 'de' else ' · Original graphic')
+    credit = "AI Weekly Brief" + (' · Eigene Grafik' if lang == 'de' else ' · Original graphic')
     caption = escape(spec["caption"][lang])
     if not legacy:
         caption = (f'<strong class="visual-question">{escape(spec["question"][lang])}</strong> '

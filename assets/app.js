@@ -53,7 +53,7 @@ async function hydrateBriefVisuals(article){
           const direction=element('b','',arrow);direction.title=state;direction.setAttribute('aria-label',state);value.append(direction);row.append(label,bar,value);return row;
         });
         box.replaceChildren(...(rows.length?rows:[element('p','muted',visualLang==='de'?'Keine Trenddaten verfügbar.':'No trend data available.')]));
-        if(rows.length)box.append(element('p','visual-source',`${visualLang==='de'?'Aktueller Datenstand':'Current data'}${data.updated_at?' · '+data.updated_at.slice(0,10):''} · AI Daily Brief · ${visualLang==='de'?'Eigene Grafik':'Original graphic'} · data/trends.json`));
+        if(rows.length)box.append(element('p','visual-source',`${visualLang==='de'?'Aktueller Datenstand':'Current data'}${data.updated_at?' · '+data.updated_at.slice(0,10):''} · AI Weekly Brief · ${visualLang==='de'?'Eigene Grafik':'Original graphic'} · data/trends.json`));
       });
     }catch(e){heatmaps.forEach(box=>box.replaceChildren(element('p','muted',visualLang==='de'?'Trenddaten momentan nicht verfügbar.':'Trend data currently unavailable.')))}
   }

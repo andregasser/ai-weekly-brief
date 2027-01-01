@@ -1,7 +1,7 @@
 version: 1
 
 # Research Watches are persistent topic lenses, not publication quotas.
-# Each daily run scans these themes across papers, primary labs, engineering sources and open web.
+# Each editorial run scans these themes across papers, primary labs, engineering sources and open web.
 # Publish only when evidence clears the normal editorial quality bar.
 watches:
   - id: practical-discoveries

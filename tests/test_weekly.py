@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from automation import discovery, generate_daily, prepare_daily_context as prepare, render_daily
+from automation import discovery, generate_weekly, prepare_weekly_context as prepare, render_weekly
 from pipeline_fixture import brief, URL
 
 
@@ -34,8 +34,8 @@ class WeeklyTests(unittest.TestCase):
         feed = dict(source="Example", status="ok", url=URL, items=[monday, repeat, benchmark, project])
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            day = root / "2026-12-28/run.collect/.ai-daily"
-            sunday = root / "2027-01-03/run.weekly/.ai-daily"
+            day = root / "2026-12-28/run.collect/.ai-weekly"
+            sunday = root / "2027-01-03/run.weekly/.ai-weekly"
             with patch.object(prepare, "source_catalog", return_value=[dict(name="Example", feed=URL)]), \
                  patch.object(prepare, "fetch_feed", return_value=feed), \
                  patch.object(prepare, "prefetch") as prefetch:
@@ -56,6 +56,17 @@ class WeeklyTests(unittest.TestCase):
             self.assertEqual(window["window_start"], "2026-12-27T07:00:00+00:00")
             self.assertEqual(window["cadence"], "weekly")
 
+    def test_weekly_run_can_read_pre_migration_snapshots(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            old = root / "2027-01-01/run.old/.ai-daily"
+            old.mkdir(parents=True)
+            item = article("Migration", "2027-01-01T07:00:00+00:00")
+            (old / "feed-items.json").write_text(json.dumps(dict(run_date="2027-01-01", items=[item])))
+            output = root / "2027-01-03/run.new/.ai-weekly"
+            self.assertEqual(list(discovery.archived(output, "2027-01-03", weekly=True)),
+                             [dict(item, archived_on="2027-01-01")])
+
     def test_failed_collection_does_not_mask_an_earlier_snapshot(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
@@ -70,7 +81,7 @@ class WeeklyTests(unittest.TestCase):
         doc = brief()
         doc["date"] = "2026-10-04"
         doc["updated_at"] = "2026-10-04T08:00:00+02:00"
-        generate_daily.validate_draft(doc, doc["date"], {URL})
-        render_daily.validate_brief(doc, doc["date"])
+        generate_weekly.validate_draft(doc, doc["date"], {URL})
+        render_weekly.validate_brief(doc, doc["date"])
         for lang, heading in (("de", "Konzept der Woche"), ("en", "Concept of the Week")):
-            self.assertEqual(render_daily.render(doc, lang).count(heading), 1)
+            self.assertEqual(render_weekly.render(doc, lang).count(heading), 1)

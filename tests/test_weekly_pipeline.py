@@ -10,12 +10,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from automation import prepare_daily_context as prepare  # noqa: E402
-from automation import render_daily as renderer, validate_daily  # noqa: E402
+from automation import prepare_weekly_context as prepare  # noqa: E402
+from automation import render_weekly as renderer, validate_weekly  # noqa: E402
 from pipeline_fixture import brief  # noqa: E402
 
 
-class DailyPipelineTests(unittest.TestCase):
+class WeeklyPipelineTests(unittest.TestCase):
     def test_source_catalog_is_broad_and_has_feeds(self) -> None:
         sources = prepare.source_catalog()
         self.assertGreaterEqual(len(sources), 60)
@@ -37,7 +37,7 @@ class DailyPipelineTests(unittest.TestCase):
                              ("en", ["Models &amp; Platforms",
                                     "Quick Links", "Concept of the Week", "What we’re watching"])):
             output = renderer.render(doc, lang)
-            validate_daily.validate_newsletter(output, lang)
+            validate_weekly.validate_newsletter(output, lang)
             positions = [output.index(label) for label in labels]
             self.assertEqual(positions, sorted(positions))
             self.assertNotIn('class="executive"', output)
@@ -57,7 +57,7 @@ class DailyPipelineTests(unittest.TestCase):
             ('<section class="concept">', '<section>'),
         ]:
             with self.subTest(before=before), self.assertRaises(AssertionError):
-                validate_daily.validate_newsletter(output.replace(before, after, 1), "de")
+                validate_weekly.validate_newsletter(output.replace(before, after, 1), "de")
 
 
 if __name__ == "__main__":

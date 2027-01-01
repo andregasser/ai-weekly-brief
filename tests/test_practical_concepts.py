@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 
 from jsonschema import ValidationError
 
-from automation import concept_plan, generate_daily, render_daily, render_visuals
+from automation import concept_plan, generate_weekly, render_weekly, render_visuals
 from pipeline_fixture import URL, brief
 
 
@@ -66,10 +66,10 @@ class PracticalConceptTests(unittest.TestCase):
     def test_require_complete_explanation_and_retrieved_lesson_reference(self):
         doc = brief()
         plan = {"id": doc["concept"]["id"], "url": URL}
-        generate_daily.validate_draft(doc, doc["date"], {URL}, plan)
+        generate_weekly.validate_draft(doc, doc["date"], {URL}, plan)
         for key, value in (("id", "unrelated"), ("url", URL + "/other")):
             with self.assertRaises(ValueError):
-                generate_daily.validate_draft(doc, doc["date"], {URL}, {**plan, key: value})
+                generate_weekly.validate_draft(doc, doc["date"], {URL}, {**plan, key: value})
         for field in ("example", "sources", "technical_depth"):
             doc = brief()
             if field == "example":
@@ -79,12 +79,12 @@ class PracticalConceptTests(unittest.TestCase):
             else:
                 doc["concept"][field]["de"] = []
             with self.assertRaises((ValidationError, ValueError)):
-                generate_daily.validate_draft(doc, doc["date"], {URL})
+                generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_lesson_subheadings_and_continuity_links(self):
         for lang, headings in (("de", ["Worum geht es?", "Wie funktioniert das?", "Ein Beispiel aus dem Alltag", "Selbst ausprobieren"]),
                                ("en", ["What is it?", "How does it work?", "An everyday example", "Try it yourself"])):
-            html = render_daily.concept_html(brief()["concept"], lang)
+            html = render_weekly.concept_html(brief()["concept"], lang)
             positions = [html.index(f"<h3>{heading}</h3>") for heading in headings]
             self.assertEqual(positions, sorted(positions))
         history = [dict(id="prior", area="agents", first_seen="2026-12-11"),
@@ -97,10 +97,10 @@ class PracticalConceptTests(unittest.TestCase):
         self.save("data/archive", [])
         self.save("data/covers", {})
         (self.root / "data/research").mkdir()
-        with patch.object(render_daily, "ROOT", self.root):
-            render_daily.update_metadata(doc)
+        with patch.object(render_weekly, "ROOT", self.root):
+            render_weekly.update_metadata(doc)
             doc["concept"]["id"] = "replacement"
-            render_daily.update_metadata(doc)
+            render_weekly.update_metadata(doc)
         self.assertEqual([c["id"] for c in concept_plan.library(self.root)], ["replacement"])
 
     def test_news_and_lesson_are_independent_and_review_can_block(self):
@@ -113,16 +113,16 @@ class PracticalConceptTests(unittest.TestCase):
         client.call.side_effect = [dict(publish=True, stories=[], concept={}), doc,
                                    dict(approved=True, issues=[], checks=["Synthetic"], readability=dict(clear=False))]
         with self.assertRaisesRegex(ValueError, "readability"):
-            generate_daily.generate(doc["date"], self.root, client)
+            generate_weekly.generate(doc["date"], self.root, client)
         research, draft, review = [call.args[2] for call in client.call.call_args_list]
         self.assertEqual(research["evidence"], [])
         self.assertEqual(draft["dossier"]["concept"]["id"], lesson["id"])
         self.assertEqual(draft["evidence"][0]["text"], "Book")
         self.assertEqual(review["dossier"]["concept"], draft["dossier"]["concept"])
-        self.assertFalse((self.root / "daily-brief.json").exists())
+        self.assertFalse((self.root / "weekly-brief.json").exists())
 
     def test_readability_required_in_both_review_schemas(self):
-        for schema in (generate_daily.REVIEW_SCHEMA, generate_daily.RECHECK_SCHEMA):
+        for schema in (generate_weekly.REVIEW_SCHEMA, generate_weekly.RECHECK_SCHEMA):
             self.assertIn("readability", schema["required"])
             self.assertEqual(set(schema["properties"]["readability"]["required"]),
                              {"clear", "de", "en", "concept", "visuals"})

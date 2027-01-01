@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from automation import curation, fetch_evidence, generate_daily, prepare_daily_context as prepare
+from automation import curation, fetch_evidence, generate_weekly, prepare_weekly_context as prepare
 from automation import restore_checkpoint, selection_report as report
 from pipeline_fixture import brief, URL
 
@@ -111,13 +111,13 @@ class SelectionTests(unittest.TestCase):
     def test_local_source_history_counts_only_last_approved_run_per_prior_day(self):
         for day, run, qty in [("2026-09-30", "a", 1), ("2026-09-29", "a", 1),
                               ("2026-09-29", "b", 1), ("2026-09-28", "a", None), ("2026-09-15", "a", 1)]:
-            folder = self.root / day / f"run.{run}" / ".ai-daily"
+            folder = self.root / day / f"run.{run}" / ".ai-weekly"
             folder.mkdir(parents=True)
             data = dict(run_date=day, source_stats={"Feed": {"approved": qty or 0}})
             if qty:
                 data["approved"] = [{"title": "story"}]
             report.save_json(folder / "selection-review.json", data)
-        today = self.root / self.day / "run.a" / ".ai-daily"
+        today = self.root / self.day / "run.a" / ".ai-weekly"
         self.assertEqual(list(report.previous_days(today, self.day)), [{"Feed": {"approved": 1}}])
 
     def pipeline(self):
@@ -144,7 +144,7 @@ class SelectionTests(unittest.TestCase):
         dossier, doc = self.pipeline()
         client = Mock()
         client.call.side_effect = [dossier, doc, dict(approved=True, issues=[], checks=["OK"])]
-        generate_daily.generate(self.day, self.root, client)
+        generate_weekly.generate(self.day, self.root, client)
         calls = client.call.call_args_list
         self.assertEqual([c.args[0] for c in calls], ["research", "draft", "review"])
         self.assertIn(report.GUIDE, calls[0].args[1])
@@ -157,7 +157,7 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(data["source_stats"]["Feed 0"]["approved"], 1)
         self.assertEqual(data["source_stats"]["Feed 4"]["approved"], 0)
         self.assertIn("Undatiert", (self.root / "selection.md").read_text())
-        published = (self.root / "daily-brief.json").read_text()
+        published = (self.root / "weekly-brief.json").read_text()
         self.assertNotIn("research_id", published)
         self.assertNotIn("Undatiert", published)
 
@@ -167,7 +167,7 @@ class SelectionTests(unittest.TestCase):
         client = Mock()
         client.call.side_effect = [dossier, {"decisions": []}]
         with self.assertRaisesRegex(ValueError, "Missing candidate decisions"):
-            generate_daily.generate(self.day, self.root, client)
+            generate_weekly.generate(self.day, self.root, client)
         self.assertEqual(client.call.call_count, 2)
         self.assertIn("unvollständig", (self.root / "selection.md").read_text())
         self.assertNotIn("approved", self.read("selection-review.json"))
@@ -193,8 +193,8 @@ class SelectionTests(unittest.TestCase):
         client = Mock()
         client.call.side_effect = [original, revised, doc, dict(approved=True, issues=[], checks=["OK"])]
         failure = dict(url=URL + "/missing", status="error", error="HTTP 403")
-        with patch.object(generate_daily, "prefetch", return_value=[failure]):
-            generate_daily.generate(self.day, self.root, client)
+        with patch.object(generate_weekly, "prefetch", return_value=[failure]):
+            generate_weekly.generate(self.day, self.root, client)
         self.assertIn(report.GUIDE, client.call.call_args_list[1].args[1])
         self.assertEqual(self.read("selection-before-revision.json")["decisions"]["F005"]["reason"], "Vorher")
         self.assertEqual(self.read("selection-review.json")["decisions"]["F005"]["reason"], "Undatiert")
@@ -208,7 +208,7 @@ class SelectionTests(unittest.TestCase):
         doc["research_audit"]["claims"].pop()
         client = Mock()
         client.call.side_effect = [dossier, doc, dict(approved=True, issues=[], checks=["OK"])]
-        generate_daily.generate(self.day, self.root, client)
+        generate_weekly.generate(self.day, self.root, client)
         text = (self.root / "selection.md").read_text()
         self.assertIn("Nach Recherche ausgesondert", text)
         self.assertIn("Im Entwurf entfallen", text)
@@ -218,4 +218,4 @@ class SelectionTests(unittest.TestCase):
         _, doc = self.pipeline()
         doc["sections"][0]["stories"][0]["research_id"] = "1"
         with self.assertRaisesRegex(ValueError, "distinct research_id"):
-            generate_daily.validate_draft(doc, self.day, {URL}, research_ids=["0", "1", "2", "3"])
+            generate_weekly.validate_draft(doc, self.day, {URL}, research_ids=["0", "1", "2", "3"])

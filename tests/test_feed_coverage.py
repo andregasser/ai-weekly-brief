@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from automation import feed_coverage, generate_daily, validate_daily
+from automation import feed_coverage, generate_weekly, validate_weekly
 from pipeline_fixture import URL, brief
 
 
@@ -28,7 +28,7 @@ class FeedCoverageTests(unittest.TestCase):
             "editorial-context": dict(run_date=self.day),
             "evidence": [{"url": URL, "status": "ok", "text": "Article text"}],
         }.items():
-            generate_daily.write(self.output / f"{name}.json", data)
+            generate_weekly.write(self.output / f"{name}.json", data)
         self.objection = dict(paths=["$.draft.research_audit.source_coverage.feed_sources",
                                      "$.draft.research_audit.source_coverage.successful_feeds"],
                               issue="Counted 79 of 82", correction="Change the totals")
@@ -56,11 +56,11 @@ class FeedCoverageTests(unittest.TestCase):
         # The aggregate may agree while the identities of the failed feeds differ.
         self.snapshot["feeds"][0]["status"] = "error"
         self.snapshot["feeds"][80]["status"] = "ok"
-        generate_daily.write(self.output / "feed-items.json", self.snapshot)
-        generate_daily.write(self.output / "checkpoint-restored.json", {"phases": ["research"]})
+        generate_weekly.write(self.output / "feed-items.json", self.snapshot)
+        generate_weekly.write(self.output / "checkpoint-restored.json", {"phases": ["research"]})
         client = Mock()
         with self.assertRaisesRegex(ValueError, "feed snapshot"):
-            generate_daily.generate(self.day, self.output, client)
+            generate_weekly.generate(self.day, self.output, client)
         client.call.assert_not_called()
 
     def test_replacing_parent_or_editing_nested_observation_preserves_measurement(self):
@@ -72,7 +72,7 @@ class FeedCoverageTests(unittest.TestCase):
             dict(op="replace", path="/research_audit", value={"source_coverage": {}, "claims": []}),
         ]:
             with self.subTest(path=change["path"]):
-                fixed = generate_daily.apply_repairs(doc, {"changes": [change]})
+                fixed = generate_weekly.apply_repairs(doc, {"changes": [change]})
                 self.assertEqual(fixed["research_audit"]["source_coverage"], self.coverage)
 
     def test_mixed_review_keeps_text_changes_and_full_measurements_out_of_prompts(self):
@@ -104,9 +104,9 @@ class FeedCoverageTests(unittest.TestCase):
             self.assertEqual(inputs["previous_issues"], [text_issue, self.objection])
             return {"approved": True, "issues": [], "previous_issues_resolved": True}
 
-        generate_daily.generate(self.day, self.output, Mock(call=call))
+        generate_weekly.generate(self.day, self.output, Mock(call=call))
         self.assertEqual(calls, ["research", "draft", "review", "repair", "review_repaired"])
-        result = json.loads((self.output / "daily-brief.json").read_text())
+        result = json.loads((self.output / "weekly-brief.json").read_text())
         self.assertEqual(result["research_audit"]["source_coverage"], self.coverage)
         self.assertEqual(result["headline"]["de"], title)
 
@@ -117,10 +117,10 @@ class FeedCoverageTests(unittest.TestCase):
             {"approved": False, "issues": [self.objection], "previous_issues_resolved": False},
         ]
         with self.assertRaisesRegex(ValueError, "Material review issues"):
-            generate_daily.generate(self.day, self.output, client)
+            generate_weekly.generate(self.day, self.output, client)
         self.assertEqual([call.args[0] for call in client.call.call_args_list],
                          ["research", "draft", "review", "review_repaired"])
-        self.assertFalse((self.output / "daily-brief.json").exists())
+        self.assertFalse((self.output / "weekly-brief.json").exists())
 
     def test_publishing_checks_against_recorded_metrics(self):
         observed = copy.deepcopy(self.coverage["observations"])
@@ -131,8 +131,8 @@ class FeedCoverageTests(unittest.TestCase):
             "data/source_metrics.json": {"pipeline_observations": {self.day: observed}},
         }
         docs["data/archive.json"] = docs["data/latest.json"]
-        with patch.object(validate_daily.sys, "argv", ["validate_daily.py", self.day]), \
-             patch.object(validate_daily, "validate_html", return_value={}), \
-             patch.object(validate_daily, "load_json", side_effect=docs.__getitem__), \
+        with patch.object(validate_weekly.sys, "argv", ["validate_weekly.py", self.day]), \
+             patch.object(validate_weekly, "validate_html", return_value={}), \
+             patch.object(validate_weekly, "load_json", side_effect=docs.__getitem__), \
              self.assertRaisesRegex(AssertionError, "source metrics"):
-            validate_daily.main()
+            validate_weekly.main()

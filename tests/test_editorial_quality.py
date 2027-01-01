@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from jsonschema import ValidationError
 
-from automation import fetch_evidence, generate_daily, prepare_daily_context, render_daily
+from automation import fetch_evidence, generate_weekly, prepare_weekly_context, render_weekly
 from pipeline_fixture import URL, brief
 
 
@@ -16,17 +16,17 @@ class EditorialTests(unittest.TestCase):
             stories = doc["sections"][0]["stories"]
             stories[1]["title"][lang] = "  " + stories[0]["title"][lang].upper() + "!"
             with self.assertRaisesRegex(ValueError, "distinct"):
-                generate_daily.validate_draft(doc, doc["date"], {URL})
+                generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_news_does_not_use_boilerplate(self):
         doc = brief()
         for lang in ("de", "en"):
-            html = render_daily.render(doc, lang)
+            html = render_weekly.render(doc, lang)
             for label in ("Praxistest", "Practical check", "Signal vs. Hype", "confirmed_primary"):
                 self.assertNotIn(label, html)
         doc["sections"][0]["stories"][0]["engineering"] = doc["headline"]
         with self.assertRaises(ValidationError):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_reading_budgets_and_formats(self):
         for lang in ("de", "en"):
@@ -44,26 +44,26 @@ class EditorialTests(unittest.TestCase):
                     if field == "length":
                         doc["sections"][0]["stories"][0]["body"][lang] = ["Word " * 91]
                     with self.assertRaises(ValueError):
-                        generate_daily.validate_draft(doc, doc["date"], {URL})
+                        generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_story_cannot_copy_another_paragraph(self):
         doc = brief()
         doc["sections"][0]["stories"][0]["body"]["de"][0] = doc["sections"][0]["stories"][1]["body"]["de"][0]
         with self.assertRaisesRegex(ValueError, "repeats"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_no_forecasts_required_on_quiet_days(self):
         doc = brief()
         doc.update(predictions=[], what_next={"de": [], "en": []}, visuals=[])
-        generate_daily.validate_draft(doc, doc["date"], {URL})
+        generate_weekly.validate_draft(doc, doc["date"], {URL})
         for lang in ("de", "en"):
-            self.assertNotIn("digest-outlook", render_daily.render(doc, lang))
+            self.assertNotIn("digest-outlook", render_weekly.render(doc, lang))
 
     def test_outlook_and_predictions_correspond(self):
         doc = brief()
         doc["what_next"]["de"].append("Eine weitere Prognose ohne Kriterien.")
         with self.assertRaisesRegex(ValueError, "outlook"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_excerpt_retains_late_methodology_and_exclusions_in_order(self):
         lead = "Researchers report 51 percent. "
@@ -105,8 +105,8 @@ class EditorialTests(unittest.TestCase):
         data = {"data/predictions.json": {"predictions": predictions},
                 "data/claims.json": {"claims": claims}, "data/concepts.json": {"concepts": concepts}}
         key = "predictions_due_or_near_due"
-        with patch.object(prepare_daily_context, "load_json", side_effect=data.get):
-            packet = prepare_daily_context.editorial_packet("2026-12-21")
+        with patch.object(prepare_weekly_context, "load_json", side_effect=data.get):
+            packet = prepare_weekly_context.editorial_packet("2026-12-21")
             self.assertEqual(packet["recent_concepts"][0]["id"], "latest")
             self.assertEqual(packet["recent_or_contested_claims"][0]["id"], "new")
             self.assertEqual(packet["omitted_context"]["recent_or_contested_claims"], 26 - len(packet["recent_or_contested_claims"]))
@@ -116,4 +116,4 @@ class EditorialTests(unittest.TestCase):
             for field in ("prediction", "confirmation_criteria", "falsification_criteria"):
                 self.assertEqual(packet[key][0][field], due[field])
             predictions[0]["last_reviewed"] = "2026-12-21"
-            self.assertEqual(prepare_daily_context.editorial_packet("2026-12-22")[key][0]["id"], "p01")
+            self.assertEqual(prepare_weekly_context.editorial_packet("2026-12-22")[key][0]["id"], "p01")

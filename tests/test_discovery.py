@@ -7,8 +7,8 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from automation import curation, discovery, generate_daily as gen, github_activity as gh
-from automation import prepare_daily_context as prep, render_daily, selection_report, validate_daily
+from automation import curation, discovery, generate_weekly as gen, github_activity as gh
+from automation import prepare_weekly_context as prep, render_weekly, selection_report, validate_weekly
 from pipeline_fixture import brief, URL
 
 NOW = datetime(2026, 9, 30, 8, tzinfo=timezone.utc)
@@ -74,8 +74,8 @@ class WindowTests(unittest.TestCase):
 
     def test_read_older_snapshot_skip_bad_or_inherited_rows(self):
         with tempfile.TemporaryDirectory() as tmp:
-            target = Path(tmp) / "2026-09-30/run.test/.ai-daily"
-            src = Path(tmp) / "2026-09-29/run.test/.ai-daily"
+            target = Path(tmp) / "2026-09-30/run.test/.ai-weekly"
+            src = Path(tmp) / "2026-09-29/run.test/.ai-weekly"
             src.mkdir(parents=True)
             gen.write(src / "feed-items.json", dict(run_date="2026-09-29", items=[
                 lead(1, 32), lead(2, 51, archived_on="2026-09-28"), lead(3, published_at=None)]))
@@ -161,9 +161,9 @@ class ShortEdition(unittest.TestCase):
         pages = [URL, URL+"/project"]
         gen.validate_draft(doc, doc["date"], set(pages))
         for lang, label in (("de", "Neu entdeckt"), ("en", "New Discoveries")):
-            output = render_daily.render(doc, lang)
+            output = render_weekly.render(doc, lang)
             self.assertIn(label, output)
-            self.assertEqual(validate_daily.validate_newsletter(output, lang),
+            self.assertEqual(validate_weekly.validate_newsletter(output, lang),
                              [("models", 1), ("discoveries", 1)])
         doc["research_audit"]["claims"][1]["support"][0]["url"] = URL
         with self.assertRaisesRegex(ValueError, "distinct supporting"):

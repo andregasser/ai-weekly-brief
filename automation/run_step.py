@@ -68,7 +68,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("name")
     parser.add_argument("--timeout", type=float, default=60)
-    parser.add_argument("--output", type=Path, default=Path(".ai-daily/diagnostics"))
+    parser.add_argument("--output", type=Path, default=Path(".ai-weekly/diagnostics"))
     args, command = parser.parse_known_args()
     if args.name == "summary":
         report = summary(args.output)

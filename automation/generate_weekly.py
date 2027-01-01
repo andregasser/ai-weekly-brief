@@ -22,7 +22,7 @@ try:
     from . import artificial_analysis, concept_plan, curation, feed_coverage, newsletter, repair_context, update_intelligence
     from . import selection_report as editorial_report
     from .token_metrics import Monitor, format_usage, read_usage
-    from .prepare_daily_context import canonical_url, recent_stories
+    from .prepare_weekly_context import canonical_url, recent_stories
     from .evidence_cache import retrieval_warnings
     from .fetch_evidence import article_excerpt, prefetch
     from .render_visuals import validate_readability, validate_visuals
@@ -36,7 +36,7 @@ except ImportError:
     import repair_context
     import update_intelligence
     from token_metrics import Monitor, format_usage, read_usage
-    from prepare_daily_context import canonical_url, recent_stories
+    from prepare_weekly_context import canonical_url, recent_stories
     from evidence_cache import retrieval_warnings
     from fetch_evidence import article_excerpt, prefetch
     from render_visuals import validate_readability, validate_visuals
@@ -235,7 +235,7 @@ def align_retrieved_sources(value, known_urls):
 
 def draft_schema(research_ids=None):
     """Add a temporary mapping key only for drafts with an audited selection."""
-    schema = json.loads((ROOT / "config/daily_brief.schema.json").read_text())
+    schema = json.loads((ROOT / "config/weekly_brief.schema.json").read_text())
     if research_ids is not None:
         story = schema["$defs"]["story"]
         story["properties"]["research_id"] = {"type": "string", "enum": research_ids}
@@ -1096,7 +1096,7 @@ def generate(run_date, output, client):
         dossier["windows"] = research["windows"]
     research_ids = [story["id"] for story in dossier["stories"]] if tracked else None
     schema = draft_schema(research_ids)
-    instructions = (ROOT / ".github/codex/prompts/publish-daily-brief.md").read_text()
+    instructions = (ROOT / ".github/codex/prompts/publish-weekly-brief.md").read_text()
     instructions = instructions.replace("{{READER_GUIDE}}", newsletter.READER_GUIDE)
     instructions = instructions.replace("{{SECTION_GUIDE}}", newsletter.SECTION_GUIDE) + """\nUse the supplied original evidence and measured coverage records.
 Predictions must name an observable event and deadline, with non-tautological confirmation/falsification
@@ -1256,14 +1256,14 @@ remaining or newly discovered material issue and its exact paths. Never approve 
         final = [dict(item, research_id=story.pop("research_id"))
                  for item, (_, story) in zip(final, stories, strict=True)]
     selection_report(output, dossier, final, run_date=run_date, decisions=decisions)
-    write(output / "daily-brief.json", brief)
+    write(output / "weekly-brief.json", brief)
     write(output / "provenance.json", {"retrieved_urls": sorted(known_urls), "lesson": lesson})
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("run_date")
-    parser.add_argument("--output", type=Path, default=ROOT / ".ai-daily")
+    parser.add_argument("--output", type=Path, default=ROOT / ".ai-weekly")
     args = parser.parse_args()
     run_date = datetime.strptime(args.run_date, "%Y-%m-%d").date().isoformat()
     monitor = Monitor(args.output, run_date, os.environ.get("BRIEF_METRICS_DIR"))

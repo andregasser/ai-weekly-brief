@@ -149,7 +149,7 @@ def fetch_page(item: dict) -> dict:
     started = time.monotonic()
     result = {"url": item["url"], "source": item.get("source", item.get("name", "")), "status": "error"}
     try:
-        request = Request(public_url(item["url"]), headers={"User-Agent": "AI-Daily-Brief/1.0", "Accept": "text/html,text/plain"})
+        request = Request(public_url(item["url"]), headers={"User-Agent": "AI-Weekly-Brief/1.0", "Accept": "text/html,text/plain"})
         with build_opener(PublicRedirect()).open(request, timeout=10) as response:
             if response.headers.get_content_type() not in {"text/html", "text/plain", "application/xhtml+xml"}:
                 raise ValueError("Non-text source; use targeted web verification")

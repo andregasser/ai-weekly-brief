@@ -1,6 +1,6 @@
 FROM ubuntu:26.04
 
-LABEL org.opencontainers.image.title="AI Daily Brief"
+LABEL org.opencontainers.image.title="AI Weekly Brief"
 
 ARG USER_UID=1000
 ARG USER_GID=1000

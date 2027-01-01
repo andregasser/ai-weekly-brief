@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from automation import render_visuals, generate_daily, refresh_visuals
+from automation import render_visuals, generate_weekly, refresh_visuals
 from pipeline_fixture import brief, URL
 
 
@@ -17,7 +17,7 @@ class EditorialVisualTests(unittest.TestCase):
     def test_no_illustration_is_a_valid_editorial_choice(self):
         doc = brief()
         doc['visuals'] = []
-        generate_daily.validate_draft(doc, doc['date'], {URL})
+        generate_weekly.validate_draft(doc, doc['date'], {URL})
         doc['cover'] = {'illustration': {'src': 'stale.svg'}}
         with tempfile.TemporaryDirectory() as temp:
             render_visuals.materialize(doc, Path(temp))

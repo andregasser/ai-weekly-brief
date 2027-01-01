@@ -5,8 +5,9 @@ The collector saves feed entries every day. On Sundays a single editorial run
 selects the week's strongest developments, verifies them and teaches one
 practical concept. Allow up to ten minutes to read the edition.
 
-The repository, URLs, Docker service, state paths and command names retain
-`ai-daily-brief` for compatibility. Earlier daily editions remain in the archive.
+Read the [German edition](https://andregasser.github.io/ai-weekly-brief/?lang=de)
+or the [English edition](https://andregasser.github.io/ai-weekly-brief/?lang=en).
+Earlier editions remain in the archive with their original publication dates.
 
 ## Weekly output
 
@@ -102,8 +103,8 @@ follow the lesson.
 
 The [editorial policy](config/EDITORIAL_POLICY.md#5-editorial-format) explains
 selection, length targets, readability review and the bilingual contract.
-The [writer instructions](.github/codex/prompts/publish-daily-brief.md)
-and [schema](config/daily_brief.schema.json) implement the same reading order.
+The [writer instructions](.github/codex/prompts/publish-weekly-brief.md)
+and [schema](config/weekly_brief.schema.json) implement the same reading order.
 
 The 18,000-character context prioritizes the newest claims and concepts.
 It rotates unresolved forecasts due within 14 days or earlier, keeping their
@@ -162,16 +163,16 @@ Editorial work runs locally using [Codex CLI with ChatGPT sign-in](https://learn
 Use Bash, flock, Git, Python 3.11+ and a recent Codex CLI (flags tested with 0.179.0). From the project root, run the following commands under the account that will run the scheduler.
 
 ```bash
-python3 -m venv .ai-daily/venv
-source .ai-daily/venv/bin/activate
+python3 -m venv .ai-weekly/venv
+source .ai-weekly/venv/bin/activate
 python3 -m pip install -r automation/requirements.txt
 codex login  # select ChatGPT if not signed in yet
 codex login status
 python3 -m unittest discover -s tests
-automation/local_daily.sh
+automation/local_weekly.sh
 ```
 
-The last command uses live feeds and Codex quota. It creates an isolated copy of the local project files, prints its path and leaves the result there for inspection. No push occurs. Keep the run referenced by `.ai-daily/latest` when cleaning up old diagnostics. An existing valid edition for the Zurich date is skipped.
+The last command uses live feeds and Codex quota. It creates an isolated copy of the local project files, prints its path and leaves the result there for inspection. No push occurs. Keep the run referenced by `.ai-weekly/latest` when cleaning up old diagnostics. An existing valid edition for the Zurich date is skipped.
 
 Each phase runs in a fresh, read-only [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) session. The CLI selects its default OpenAI model. Only research and independent review enable live search. Research shortlists events from supplied material and skips search when excerpts suffice. Preparation sets the research search budget from the retrieved evidence. The editor batches unresolved questions and may use up to three web calls on thin weeks. Independent review checks the entire draft against supplied excerpts first. It skips search when those suffice and may batch unresolved material gaps or conflicts into one separate web call. Unsupported material claims still block approval. Both rechecks run with search disabled. These limits are prompt guidance. Check the actual counts in each stage’s `web_searches` metric. Python retrieves newly cited pages and rejects unavailable evidence. A schema repair or an editorial repair uses the first repair slot. The editorial budget is 30 minutes. Missing ChatGPT authentication, CLI errors, malformed output and failed checks stop publication.
 
@@ -243,7 +244,7 @@ Approval is still required. The published audit retains the full observations,
 which the publication validator checks against the source metrics.
 
 **Reader feedback.** The first preparation creates `feedback.json` in the
-persistent run directory (`.ai-daily` locally) from [the example](config/feedback.example.json).
+persistent run directory (`.ai-weekly` locally) from [the example](config/feedback.example.json).
 Edit the persistent file to keep your preferences across disposable checkouts.
 Set `BRIEF_FEEDBACK_FILE` to an absolute path to override its location.
 An empty array disables examples. Invalid JSON produces a warning and leaves
@@ -263,12 +264,12 @@ a public demo or free local tool. A documented free personal account is
 acceptable. Omit restricted and unlinked exercises before review.
 
 **Local selection report.** Each fresh editorial run writes a German Markdown report and
-three JSON files in its private `.ai-daily` directory. Use the run name printed
+three JSON files in its private `.ai-weekly` directory. Use the run name printed
 after `Edition and diagnostics`. On the Ubuntu host, substitute the actual date
 and run name in this example.
 
 ```bash
-RUN=/srv/data/ai-daily-brief/runs/2026-12-25/run.XXXXXXXX/.ai-daily
+RUN=/srv/data/ai-weekly-brief/runs/2027-01-03/run.XXXXXXXX/.ai-weekly
 less "$RUN/selection.md"
 ```
 
@@ -340,8 +341,8 @@ A second repair is possible only after an editorial recheck explicitly confirms 
 
 ### Daily collection and weekly submission
 
-Schedule `automation/local_daily.sh --submit` once per day. Monday through
-Saturday it saves a local feed snapshot in the run's `.ai-daily/feed-items.json`
+Schedule `automation/local_weekly.sh --submit` once per day. Monday through
+Saturday it saves a local feed snapshot in the run's `.ai-weekly/feed-items.json`
 with a 48-hour lookback for ordinary feeds. There is no model call or candidate push.
 Sunday's run prepares the full week and pushes one validated candidate commit
 to `brief/YYYY-MM-DD`. The local account needs push access and GitHub Actions
@@ -355,9 +356,9 @@ For daily operation on a machine with cron supporting CRON_TZ, adapt this exampl
 
 ```cron
 CRON_TZ=Europe/Zurich
-PATH=/absolute/path/to/ai-daily-brief/.ai-daily/venv/bin:/absolute/path/to/codex-bin:/usr/local/bin:/usr/bin:/bin
-0 7 * * 1-6 cd /absolute/path/to/ai-daily-brief && automation/local_daily.sh --submit >> .ai-daily/scheduler.log 2>&1
-0 8 * * 0 cd /absolute/path/to/ai-daily-brief && automation/local_daily.sh --submit >> .ai-daily/scheduler.log 2>&1
+PATH=/absolute/path/to/ai-weekly-brief/.ai-weekly/venv/bin:/absolute/path/to/codex-bin:/usr/local/bin:/usr/bin:/bin
+0 7 * * 1-6 cd /absolute/path/to/ai-weekly-brief && automation/local_weekly.sh --submit >> .ai-weekly/scheduler.log 2>&1
+0 8 * * 0 cd /absolute/path/to/ai-weekly-brief && automation/local_weekly.sh --submit >> .ai-weekly/scheduler.log 2>&1
 ```
 
 ## Visual editorial system

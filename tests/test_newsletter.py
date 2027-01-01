@@ -5,8 +5,8 @@ import unittest
 from unittest.mock import patch
 
 from jsonschema import ValidationError
-from automation import curation, fetch_evidence, generate_daily, newsletter, prepare_daily_context
-from automation import render_daily, validate_daily
+from automation import curation, fetch_evidence, generate_weekly, newsletter, prepare_weekly_context
+from automation import render_weekly, validate_weekly
 from pipeline_fixture import URL, brief, localized
 
 
@@ -88,8 +88,8 @@ class CurationTests(unittest.TestCase):
         self.assertTrue(record["summary"])
         data = {f"data/research/2026-12-{d}.json": {"selection": {"items": [record]}}
                 for d in (10, 11, 25, 26)}
-        with patch.object(prepare_daily_context, "load_json", side_effect=data.get):
-            history = list(prepare_daily_context.recent_stories("2026-12-25"))
+        with patch.object(prepare_weekly_context, "load_json", side_effect=data.get):
+            history = list(prepare_weekly_context.recent_stories("2026-12-25"))
         self.assertEqual([r["date"] for r in history], ["2026-12-11"])
         repeated = [
             dict(item("a", "Reposted"), url=URL + "/manual/?utm_medium=email#install", published_at=None),
@@ -107,19 +107,19 @@ class CurationTests(unittest.TestCase):
     def test_legacy_audit_and_updates_to_rolling_documents(self):
         data = {"data/research/2026-12-24.json": {"claims": ["old-id", {"claim": "old fact",
                 "support": [{"url": URL}]}]}}
-        with patch.object(prepare_daily_context, "load_json", side_effect=data.get):
-            history = list(prepare_daily_context.recent_stories("2026-12-25"))
+        with patch.object(prepare_weekly_context, "load_json", side_effect=data.get):
+            history = list(prepare_weekly_context.recent_stories("2026-12-25"))
         followup = dict(item("update", "The service now supports local AI"), url=URL)
         chosen, _ = curation.shortlist([followup], history, 5, 5)
         self.assertEqual(chosen[0]["previous"]["title"], "old fact")
 
     def test_discovery_extracts_originals(self):
-        parser = prepare_daily_context.NewsletterLinks()
+        parser = prepare_weekly_context.NewsletterLinks()
         parser.feed('<a href="https://tldr.tech/ai">Subscribe to this newsletter</a>'
                     '<a href="https://example.org/release?utm_source=roundup"><b>Try this</b> AI tool</a>')
         self.assertEqual(parser.links, [("Try this AI tool", "https://example.org/release")])
         trending = b'<article class="Box-row"><h2><a href="/acme/tool">acme/tool</a></h2><p>Local AI</p></article>'
-        self.assertEqual(list(prepare_daily_context.trending_projects(trending)),
+        self.assertEqual(list(prepare_weekly_context.trending_projects(trending)),
                          [("acme/tool", "https://github.com/acme/tool", "Local AI")])
 
     @patch.object(fetch_evidence, "MAX_PAGES", 2)
@@ -139,7 +139,7 @@ class CurationTests(unittest.TestCase):
         evidence = [dict(url=f"{URL}/{i}", status="ok", text="a" * 5000) for i in range(32)]
         research = dict(lesson_references=[evidence[-1]["url"]],
                         manual_checks=[dict(url=evidence[0]["url"], mandatory=True)])
-        news = generate_daily.research_excerpts(evidence, research)
+        news = generate_weekly.research_excerpts(evidence, research)
         self.assertEqual(len(news), 31)
         self.assertEqual(len(news[0]["text"]), 500)
         self.assertLessEqual(sum(len(p["text"]) for p in news), 90500)
@@ -164,10 +164,10 @@ class NewsletterTests(unittest.TestCase):
                 stories.append(story)
             doc["sections"].append(dict(kind=kind, stories=stories))
         doc["visuals"][1]["target"] = "story-12"
-        generate_daily.validate_draft(doc, doc["date"], {URL})
+        generate_weekly.validate_draft(doc, doc["date"], {URL})
         for lang in ("de", "en"):
-            output = render_daily.render(doc, lang)
-            counts = validate_daily.validate_newsletter(output, lang)
+            output = render_weekly.render(doc, lang)
+            counts = validate_weekly.validate_newsletter(output, lang)
             self.assertEqual([k for k, _ in counts], list(newsletter.SECTIONS))
             self.assertEqual(output.count('<h3><a href="https://'), 12)
             self.assertNotIn("news-lead", output)
@@ -181,49 +181,49 @@ class NewsletterTests(unittest.TestCase):
             self.assertEqual(positions, sorted(positions))
         doc["visuals"][1]["target"] = "story-13"
         with self.assertRaisesRegex(ValueError, "existing story"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_business_can_open_and_has_a_three_story_limit(self):
         doc = brief()
         section, quick = doc["sections"]
         section["kind"] = "business"
-        generate_daily.validate_draft(doc, doc["date"], {URL})
+        generate_weekly.validate_draft(doc, doc["date"], {URL})
         for lang in ("de", "en"):
-            output = render_daily.render(doc, lang)
-            self.assertEqual(validate_daily.validate_newsletter(output, lang), [("business", 3), ("quick", 1)])
+            output = render_weekly.render(doc, lang)
+            self.assertEqual(validate_weekly.validate_newsletter(output, lang), [("business", 3), ("quick", 1)])
             self.assertNotIn("news-models", output)
         section["stories"].extend(quick["stories"])
         doc["sections"].pop()
         with self.assertRaisesRegex(ValueError, "1–3 stories in business"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_old_news_is_readable_in_archived_html_only(self):
         doc = brief()
-        output = render_daily.render(doc, "de").replace("news-models", "news-news").replace(
+        output = render_weekly.render(doc, "de").replace("news-models", "news-news").replace(
             "Modelle &amp; Plattformen", "News &amp; Releases")
-        self.assertEqual(validate_daily.validate_newsletter(output, "de")[0], ("news", 3))
+        self.assertEqual(validate_weekly.validate_newsletter(output, "de")[0], ("news", 3))
         doc["sections"][0]["kind"] = "news"
         with self.assertRaises(ValidationError):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_optional_sections_may_start_with_tools(self):
         doc = brief()
         doc["sections"][0]["kind"] = "tools"
-        generate_daily.validate_draft(doc, doc["date"], {URL})
+        generate_weekly.validate_draft(doc, doc["date"], {URL})
         for kind in ("tools", "models"):
             doc["sections"][1]["kind"] = kind
             with self.assertRaisesRegex(ValueError, "once"):
-                generate_daily.validate_draft(doc, doc["date"], {URL})
+                generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_old_summary_and_oversized_quick_links_are_rejected(self):
         doc = brief()
         doc["executive_summary"] = []
         with self.assertRaises(ValidationError):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
         del doc["executive_summary"]
         doc["sections"][1]["stories"][0]["body"]["de"] = ["Word " * 31]
         with self.assertRaisesRegex(ValueError, "at most 30"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def activity(self):
         doc = brief()
@@ -238,27 +238,27 @@ class NewsletterTests(unittest.TestCase):
 
     def test_optional_activity_rendered_once_before_lesson_outside_news_count(self):
         doc = self.activity()
-        generate_daily.validate_draft(doc, doc["date"], {URL})
+        generate_weekly.validate_draft(doc, doc["date"], {URL})
         for lang, label in (("de", "Diese Woche ausprobieren"), ("en", "Try it this week")):
-            output = render_daily.render(doc, lang)
+            output = render_weekly.render(doc, lang)
             self.assertIn("A &amp; B", output)
             self.assertLess(output.index('id="story-4"'), output.index(label))
             self.assertLess(output.index(label), output.index('<section class="concept">'))
-            self.assertEqual(validate_daily.validate_newsletter(output, lang)[-1], ("try_today", 1))
-            self.assertNotIn(label, render_daily.render(brief(), lang))
+            self.assertEqual(validate_weekly.validate_newsletter(output, lang)[-1], ("try_today", 1))
+            self.assertNotIn(label, render_weekly.render(brief(), lang))
             damaged = output.replace('<p><strong>', '<p>', 1)
             with self.assertRaisesRegex(AssertionError, "try_today"):
-                validate_daily.validate_newsletter(damaged, lang)
+                validate_weekly.validate_newsletter(damaged, lang)
         doc["sections"][0]["stories"].pop()
         doc["research_audit"]["claims"].pop()
-        generate_daily.validate_draft(doc, doc["date"], {URL})
+        generate_weekly.validate_draft(doc, doc["date"], {URL})
         for lang in ("de", "en"):
-            html = render_daily.render(doc, lang)
-            self.assertEqual(validate_daily.validate_newsletter(html, lang),
+            html = render_weekly.render(doc, lang)
+            self.assertEqual(validate_weekly.validate_newsletter(html, lang),
                              [("models", 2), ("quick", 1), ("try_today", 1)])
         doc["sections"][0]["stories"].pop()
         with self.assertRaisesRegex(ValueError, "2 distinct topics"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_activity_and_sunday_forecasts_do_not_count_as_extra_stories(self):
         doc = self.activity()
@@ -266,30 +266,30 @@ class NewsletterTests(unittest.TestCase):
         doc["research_audit"]["prediction_scorecard"] = {
             key: 0 for key in ("confirmed", "falsified", "progress", "open", "expired")}
         for lang in ("de", "en"):
-            counts = validate_daily.validate_newsletter(render_daily.render(doc, lang), lang)
+            counts = validate_weekly.validate_newsletter(render_weekly.render(doc, lang), lang)
             self.assertEqual(counts, [("models", 3), ("quick", 1), ("try_today", 1)])
 
     def test_activity_requires_documentation_and_complete_translation(self):
         doc = self.activity()
         doc["try_today"]["sources"][0]["url"] = URL + "/other"
         with self.assertRaisesRegex(ValueError, "primary claim"):
-            generate_daily.validate_draft(doc, doc["date"], {URL, URL + "/other"})
+            generate_weekly.validate_draft(doc, doc["date"], {URL, URL + "/other"})
         doc = self.activity()
         for claim in doc["research_audit"]["claims"]:
             claim["support"][0]["role"] = "journalism"
         with self.assertRaisesRegex(ValueError, "primary claim"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
         doc = self.activity()
         del doc["try_today"]["action"]["en"]
         with self.assertRaises(ValidationError):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
         doc = self.activity()
         doc["try_today"]["action"]["en"] = "Long " * 81
         with self.assertRaisesRegex(ValueError, "80 words"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_activity_repair_keeps_its_sources_and_paired_language(self):
-        packet = generate_daily.repair_context.focused_inputs(
+        packet = generate_weekly.repair_context.focused_inputs(
             self.activity(), [{"paths": ["$.draft.try_today.action.de"]}],
             [{"status": "ok", "url": URL, "text": "Manual"}], [])
         self.assertEqual(set(packet["editable_paths"]), {"/try_today/action/de", "/try_today/action/en"})
@@ -300,4 +300,4 @@ class NewsletterTests(unittest.TestCase):
             doc = brief()
             doc["sections"][0]["stories"][0]["title"][lang] = "Word " * 17
             with self.assertRaisesRegex(ValueError, "16 words"):
-                generate_daily.validate_draft(doc, doc["date"], {URL})
+                generate_weekly.validate_draft(doc, doc["date"], {URL})

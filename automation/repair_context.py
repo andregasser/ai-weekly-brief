@@ -2,9 +2,9 @@
 import re
 
 try:
-    from .prepare_daily_context import canonical_url
+    from .prepare_weekly_context import canonical_url
 except ImportError:
-    from prepare_daily_context import canonical_url
+    from prepare_weekly_context import canonical_url
 
 
 # These entries reference the research dossier by ID, not the draft's story order.

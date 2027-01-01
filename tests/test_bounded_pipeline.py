@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from automation import fetch_evidence, generate_daily, prepare_daily_context, render_daily, render_visuals, restore_checkpoint, run_step, update_intelligence
+from automation import fetch_evidence, generate_weekly, prepare_weekly_context, render_weekly, render_visuals, restore_checkpoint, run_step, update_intelligence
 from pipeline_fixture import brief, URL
 
 
@@ -23,9 +23,9 @@ class PipelineTests(unittest.TestCase):
         self.path = Path(self.temp.name)
 
     def test_context_budget_and_source_roles(self):
-        packet = prepare_daily_context.editorial_packet("2026-09-30")
+        packet = prepare_weekly_context.editorial_packet("2026-09-30")
         self.assertLessEqual(len(json.dumps(packet, ensure_ascii=False)), 18_000)
-        sources = {x["name"]: x for x in prepare_daily_context.source_catalog()}
+        sources = {x["name"]: x for x in prepare_weekly_context.source_catalog()}
         self.assertEqual(sources["OpenAI"]["role"], "primary")
         self.assertIn("journalism", sources["Reuters AI"]["roles"])
         self.assertTrue(sources["OpenAI"]["mandatory"])
@@ -37,16 +37,16 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(timing["status"], "timeout")
         self.assertLess(timing["elapsed_seconds"], 2)
 
-    @patch("automation.generate_daily.subprocess.run")
+    @patch("automation.generate_weekly.subprocess.run")
     def test_only_chatgpt_login_allowed(self, run):
         for status in ("Logged in using an API key", "Not logged in"):
             run.return_value = subprocess.CompletedProcess([], 0, "", status)
             with self.assertRaisesRegex(RuntimeError, "ChatGPT login"):
-                generate_daily.Codex(self.path)
+                generate_weekly.Codex(self.path)
         self.assertEqual(run.call_count, 2)
 
     @patch.dict("os.environ", {"OPENAI_API_KEY": "secret", "CODEX_API_KEY": "secret"})
-    @patch("automation.generate_daily.subprocess.run")
+    @patch("automation.generate_weekly.subprocess.run")
     def test_codex_isolated_sessions(self, run):
         def execute(args, **kwargs):
             self.assertNotIn("OPENAI_API_KEY", kwargs["env"])
@@ -61,38 +61,38 @@ class PipelineTests(unittest.TestCase):
             Path(args[args.index("--output-last-message")+1]).write_text('{"ok":true}')
             return subprocess.CompletedProcess(args, 0)
         run.side_effect = execute
-        client = generate_daily.Codex(self.path)
+        client = generate_weekly.Codex(self.path)
         for stage in ("research", "draft"):
             self.assertEqual(client.call(stage, "private prompt", {}, seconds=5,
                                          search=stage == "research"), {"ok": True})
         self.assertIn('web_search="live"', run.call_args_list[1].args[0])
         self.assertIn('web_search="disabled"', run.call_args_list[2].args[0])
-        with self.assertRaises(generate_daily.ValidationError):
-            client.call("review", "private prompt", {}, seconds=5, schema=generate_daily.REVIEW_SCHEMA)
+        with self.assertRaises(generate_weekly.ValidationError):
+            client.call("review", "private prompt", {}, seconds=5, schema=generate_weekly.REVIEW_SCHEMA)
         self.assertFalse((self.path / "review.json").exists())
 
-    @patch("automation.generate_daily.subprocess.run")
+    @patch("automation.generate_weekly.subprocess.run")
     def test_codex_failure_no_retry_or_partial_draft(self, run):
         run.side_effect = [subprocess.CompletedProcess([], 0, "Logged in using ChatGPT", ""),
                            subprocess.CompletedProcess([], 1), subprocess.TimeoutExpired([], 1)]
-        client = generate_daily.Codex(self.path)
+        client = generate_weekly.Codex(self.path)
         for error in (RuntimeError, TimeoutError):
             with self.assertRaises(error):
                 client.call("draft", "JSON", {}, seconds=1)
         self.assertEqual(run.call_count, 3)
         self.assertFalse((self.path / "draft.json").exists())
 
-    @patch("automation.generate_daily.prefetch", return_value=[])
+    @patch("automation.generate_weekly.prefetch", return_value=[])
     def test_discovered_url_requires_successful_fetch(self, fetch):
         self.prepare_inputs()
         class Client:
             def call(_, *args, **kwargs):
                 return {"publish": True, "sources": [{"url": "https://example.org/unverified"}]}
         with self.assertRaisesRegex(ValueError, "did not retrieve"):
-            generate_daily.generate("2026-09-30", self.path, Client())
+            generate_weekly.generate("2026-09-30", self.path, Client())
         fetch.assert_called_once()
 
-    @patch("automation.generate_daily.prefetch")
+    @patch("automation.generate_weekly.prefetch")
     def test_revise_unavailable_citations_once(self, fetch):
         self.prepare_inputs()
         missing = "https://example.org/unavailable"
@@ -111,30 +111,30 @@ class PipelineTests(unittest.TestCase):
                 if stage == "draft":
                     return brief()
                 return {"approved": True, "issues": [], "checks": ["Evidence"]}
-        generate_daily.generate("2026-09-30", self.path, Client())
+        generate_weekly.generate("2026-09-30", self.path, Client())
         self.assertEqual(calls, ["research", "research_revision", "draft", "review"])
         self.assertNotIn(missing, json.loads((self.path / "provenance.json").read_text())["retrieved_urls"])
 
     def test_unknown_citations_and_missing_visuals_are_rejected(self):
         doc = brief()
-        generate_daily.validate_draft(doc, doc["date"], {URL})
+        generate_weekly.validate_draft(doc, doc["date"], {URL})
         doc["research_audit"]["claims"][0]["support"][0]["url"] = "https://example.org/invented"
         with self.assertRaisesRegex(ValueError, "Unretrieved"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
         doc = brief()
         doc["visuals"][0]["target"] = "story-1"
         with self.assertRaisesRegex(ValueError, "unique"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_primary_evaluation_is_primary_but_reporting_is_not(self):
         doc = brief()
         claim = doc["research_audit"]["claims"][0]
         claim["evidence_state"] = "confirmed_primary"
         claim["support"] = [{"role": "primary_evaluation", "name": "Original evaluation", "url": URL}]
-        generate_daily.validate_draft(doc, doc["date"], {URL})
+        generate_weekly.validate_draft(doc, doc["date"], {URL})
         claim["support"][0]["role"] = "independent_reporting"
         with self.assertRaisesRegex(ValueError, r"claims\[0\].*requires primary evidence"):
-            generate_daily.validate_draft(doc, doc["date"], {URL})
+            generate_weekly.validate_draft(doc, doc["date"], {URL})
 
     def test_ap_aliases_use_retrieved_urls_without_authorizing_other_articles(self):
         article_id = '89ac416717adbfb1d72f2d85e6ce83d1'
@@ -145,9 +145,9 @@ class PipelineTests(unittest.TestCase):
                 'https://apnews.com.evil.example/article/' + article_id,
                 'https://user@apnews.com/article/' + article_id]
         doc = {'stories': [{'sources': [{'url': url} for url in urls]}]}
-        generate_daily.align_retrieved_sources(doc, {retrieved})
+        generate_weekly.align_retrieved_sources(doc, {retrieved})
         self.assertEqual([s['url'] for s in doc['stories'][0]['sources']], [retrieved, *urls[1:]])
-        self.assertEqual(generate_daily.all_source_urls(doc) - {retrieved}, set(urls[1:]))
+        self.assertEqual(generate_weekly.all_source_urls(doc) - {retrieved}, set(urls[1:]))
 
     def test_completed_research_can_resume_without_a_draft_but_requires_new_review(self):
         source = self.path / 'source'
@@ -168,7 +168,7 @@ class PipelineTests(unittest.TestCase):
             def call(_, stage, *args, **kwargs):
                 calls.append(stage)
                 return brief() if stage == 'draft' else {'approved': True, 'issues': [], 'checks': ['Fresh review']}
-        generate_daily.generate('2026-09-30', self.path, Client())
+        generate_weekly.generate('2026-09-30', self.path, Client())
         self.assertEqual(calls, ['draft', 'review'])
         response['status'] = 'incomplete'
         (source / 'research.response.json').write_text(json.dumps(response))
@@ -194,7 +194,7 @@ class PipelineTests(unittest.TestCase):
             def call(_, stage, *args, **kwargs):
                 calls.append(stage)
                 return {"approved": True, "issues": [], "checks": ["Fresh review"]}
-        generate_daily.generate("2026-09-30", self.path, Client())
+        generate_weekly.generate("2026-09-30", self.path, Client())
         self.assertEqual(calls, ["review"])
         (source / "draft.json").write_text('{"date":"2026-09-30"}')
         self.assertFalse(restore_checkpoint.restore(source, self.path / "mismatch", "2026-09-30"))
@@ -203,9 +203,9 @@ class PipelineTests(unittest.TestCase):
         self.prepare_inputs()
         old = brief()
         old["sections"][0]["kind"] = "news"
-        generate_daily.write(self.path / "research.json", {"publish": True})
-        generate_daily.write(self.path / "draft.json", old)
-        generate_daily.write(self.path / "checkpoint-restored.json", {"phases": ["research", "draft"]})
+        generate_weekly.write(self.path / "research.json", {"publish": True})
+        generate_weekly.write(self.path / "draft.json", old)
+        generate_weekly.write(self.path / "checkpoint-restored.json", {"phases": ["research", "draft"]})
         calls = []
 
         class Client:
@@ -213,12 +213,12 @@ class PipelineTests(unittest.TestCase):
                 calls.append(stage)
                 return brief() if stage == "draft" else {"approved": True, "issues": [], "checks": ["Review"]}
 
-        generate_daily.generate("2026-09-30", self.path, Client())
+        generate_weekly.generate("2026-09-30", self.path, Client())
         self.assertEqual(calls, ["draft", "review"])
 
     def test_small_repairs_preserve_original_and_still_require_validation(self):
         doc = brief()
-        fixed = generate_daily.apply_repairs(doc, {"changes": [
+        fixed = generate_weekly.apply_repairs(doc, {"changes": [
             {"op": "replace", "path": "/headline/de", "value": "Korrigierter Titel · Redaktion · Test"},
             {"op": "add", "path": "/temporary", "value": True},
             {"op": "remove", "path": "/temporary"},
@@ -226,14 +226,14 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(fixed["headline"]["de"], "Korrigierter Titel · Redaktion · Test")
         self.assertNotEqual(doc["headline"]["de"], fixed["headline"]["de"])
         self.assertEqual(doc["sections"], fixed["sections"])
-        generate_daily.validate_draft(fixed, fixed["date"], {URL})
+        generate_weekly.validate_draft(fixed, fixed["date"], {URL})
         for path in ("", "/sections/-1", "/sections/999"):
             with self.assertRaises(ValueError):
-                generate_daily.apply_repairs(doc, {"changes": [{"op": "replace", "path": path, "value": "x"}]})
+                generate_weekly.apply_repairs(doc, {"changes": [{"op": "replace", "path": path, "value": "x"}]})
 
     def test_repair_appends_evidence_and_handles_cancelled_object_edit(self):
         original = {"support": [{"url": URL}], "body": {"de": "Original"}}
-        result = generate_daily.apply_repairs(original, {"changes": [
+        result = generate_weekly.apply_repairs(original, {"changes": [
             {"op": "add", "path": "/support/1", "value": {"url": "https://example.org/second"}},
             {"op": "replace", "path": "/body/ de", "value": "Temporary"},
             {"op": "remove", "path": "/body/ de"},
@@ -254,16 +254,16 @@ class PipelineTests(unittest.TestCase):
                 if stage == "repair": return {"changes": [{"op": "replace", "path": "/headline/de", "value": "Korrigiert · Redaktion · Test"}]}
                 return {"approved": False, "issues": ["Unsupported factual claim"], "checks": ["Evidence"]}
         with self.assertRaisesRegex(ValueError, "Material review issues"):
-            generate_daily.generate("2026-09-30", self.path, Client())
+            generate_weekly.generate("2026-09-30", self.path, Client())
         self.assertEqual(calls, ["research", "draft", "review", "repair", "review_repaired"])
-        self.assertFalse((self.path / "daily-brief.json").exists())
+        self.assertFalse((self.path / "weekly-brief.json").exists())
 
     def test_approved_generation_renders_and_validates_in_isolation(self):
         self.prepare_inputs()
         class Client:
             evidence_urls = set()
             def call(_, stage, *args, **kwargs):
-                self.assertIn(generate_daily.newsletter.SECTION_GUIDE, args[0])
+                self.assertIn(generate_weekly.newsletter.SECTION_GUIDE, args[0])
                 self.assertNotIn("{{SECTION_GUIDE}}", args[0])
                 if stage == "research": return {"publish": True, "stories": [], "continuity_reviews": []}
                 if stage == "draft": return brief()
@@ -273,8 +273,8 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(audit['selection']['selected_stories'], sum(len(s['stories']) for s in args[1]['draft']['sections']))
                 self.assertEqual(len(audit['visual_provenance']), 3)
                 return {"approved": True, "issues": [], "checks": ["Evidence and bilingual equivalence"]}
-        generate_daily.generate("2026-09-30", self.path, Client())
-        output = json.loads((self.path / "daily-brief.json").read_text())
+        generate_weekly.generate("2026-09-30", self.path, Client())
+        output = json.loads((self.path / "weekly-brief.json").read_text())
         self.assertTrue(output["research_audit"]["red_team_report"]["approved"])
         self.assertEqual(len(output["research_audit"]["visual_plan"]), 3)
         selected = output["research_audit"]["selection"]["items"]
@@ -284,11 +284,11 @@ class PipelineTests(unittest.TestCase):
             shutil.copytree(ROOT / folder, self.path / folder, ignore=shutil.ignore_patterns("__pycache__"))
         # The fixture reuses a published date. Keep its empty feed log isolated from the real edition.
         (self.path / "data/source_metrics.json").write_text(json.dumps({"sources": {}}))
-        subprocess.run([sys.executable, str(self.path / "automation/render_daily.py"), str(self.path / "daily-brief.json"), "--date", "2026-09-30", "--approved"], check=True, capture_output=True)
-        subprocess.run([sys.executable, str(self.path / "automation/validate_daily.py"), "2026-09-30"], check=True, capture_output=True)
+        subprocess.run([sys.executable, str(self.path / "automation/render_weekly.py"), str(self.path / "weekly-brief.json"), "--date", "2026-09-30", "--approved"], check=True, capture_output=True)
+        subprocess.run([sys.executable, str(self.path / "automation/validate_weekly.py"), "2026-09-30"], check=True, capture_output=True)
         self.assertEqual(json.loads((self.path / "data/latest.json").read_text())["date"], "2026-09-30")
 
-    @patch("automation.generate_daily.prefetch")
+    @patch("automation.generate_weekly.prefetch")
     def test_review_discoveries_need_local_evidence_before_citation(self, fetch):
         self.prepare_inputs()
         blocked = "https://apnews.com/article/" + "a" * 32
@@ -296,7 +296,7 @@ class PipelineTests(unittest.TestCase):
         checks = [{"url": url, "excerpt": "Independent check", "assessment": "Check scope"}
                   for url in (blocked, discovered, discovered + "/")]
         path = self.path / "evidence.json"
-        generate_daily.write(path, json.loads(path.read_text()) +
+        generate_weekly.write(path, json.loads(path.read_text()) +
                              [{"url": blocked, "status": "error", "error": "HTTP 403"}])
         fetch.return_value = [{"url": discovered, "status": "ok", "text": "Retrieved analysis"}]
 
@@ -326,15 +326,15 @@ class PipelineTests(unittest.TestCase):
                 self.assertIn(fetch.return_value[0], inputs["evidence"])
                 return {"approved": True, "issues": [], "previous_issues_resolved": True, "checks": ["OK"]}
 
-        generate_daily.generate("2026-09-30", self.path, Client())
+        generate_weekly.generate("2026-09-30", self.path, Client())
         fetch.assert_called_once_with([{"url": discovered}], [])
-        audit = json.loads((self.path / "daily-brief.json").read_text())["research_audit"]
+        audit = json.loads((self.path / "weekly-brief.json").read_text())["research_audit"]
         self.assertEqual([p["status"] for p in audit["retrieval"]], ["ok", "error", "ok"])
         self.assertEqual(audit["initial_review_source_checks"], checks)
         urls = json.loads((self.path / "provenance.json").read_text())["retrieved_urls"]
         self.assertEqual(set(urls), {URL, discovered})
 
-    @patch("automation.generate_daily.prefetch")
+    @patch("automation.generate_weekly.prefetch")
     def test_failed_review_discovery_cannot_be_added_by_repair(self, fetch):
         self.prepare_inputs()
         blocked = "https://example.org/unavailable"
@@ -354,8 +354,8 @@ class PipelineTests(unittest.TestCase):
                                      "value": blocked}]}
 
         with self.assertRaisesRegex(ValueError, "Unretrieved citation URLs"):
-            generate_daily.generate("2026-09-30", self.path, Client())
-        self.assertFalse((self.path / "daily-brief.json").exists())
+            generate_weekly.generate("2026-09-30", self.path, Client())
+        self.assertFalse((self.path / "weekly-brief.json").exists())
 
     def test_repair_retains_supplementary_review_evidence(self):
         self.prepare_inputs()
@@ -391,9 +391,9 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(audit["claims"][0]["claim"], checks[0]["excerpt"])
                 return {"approved": True, "previous_issues_resolved": True, "issues": [], "checks": ["Corrected"], "source_checks": []}
 
-        generate_daily.generate("2026-09-30", self.path, Client())
+        generate_weekly.generate("2026-09-30", self.path, Client())
         self.assertEqual(calls, ["research", "draft", "review", "repair", "review_repaired"])
-        audit = json.loads((self.path / "daily-brief.json").read_text())["research_audit"]
+        audit = json.loads((self.path / "weekly-brief.json").read_text())["research_audit"]
         self.assertEqual(audit["initial_review_source_checks"], checks)
         self.assertIn(gap, audit["coverage_gaps"][0])
         self.assertEqual(audit["red_team_report"]["source_checks"], [])
@@ -408,8 +408,8 @@ class PipelineTests(unittest.TestCase):
                 if stage == "review": return {"approved": False, "issues": ["Remove unverified continuity observation"], "checks": ["Continuity"]}
                 if stage == "repair": return {"changes": [{"op": "replace", "path": "/research_audit/continuity_reviews", "value": []}]}
                 return {"approved": True, "previous_issues_resolved": True, "issues": [], "checks": ["Corrected continuity"]}
-        generate_daily.generate("2026-09-30", self.path, Client())
-        final = json.loads((self.path / "daily-brief.json").read_text())
+        generate_weekly.generate("2026-09-30", self.path, Client())
+        final = json.loads((self.path / "weekly-brief.json").read_text())
         self.assertEqual(final["research_audit"]["continuity_reviews"], [])
 
     def prepare_inputs(self):

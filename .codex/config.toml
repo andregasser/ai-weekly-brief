@@ -6,7 +6,7 @@
 network_proxy = true
 
 [permissions.workspace-net]
-description = "Workspace editing with unrestricted public web access for Daily Brief research."
+description = "Workspace editing with unrestricted public web access for Weekly Brief research."
 extends = ":workspace"
 
 [permissions.workspace-net.network]

@@ -10,7 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class LocalDailyTests(unittest.TestCase):
+class LocalWeeklyTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -18,27 +18,27 @@ class LocalDailyTests(unittest.TestCase):
         for name in ("automation", "config", ".github", "assets/illustrations", "briefings", "weekly", "data"):
             (self.root / name).mkdir(parents=True)
         (self.root / "index.html").touch()
-        shutil.copy(ROOT / "automation/local_daily.sh", self.root / "automation")
+        shutil.copy(ROOT / "automation/local_weekly.sh", self.root / "automation")
         for name, body in {
             "date": 'if [[ $1 == +%F ]]; then echo "$TEST_DATE"; else exec /usr/bin/date "$@"; fi',
             "python3": '''
 if [[ $1 == automation/run_step.py ]]; then
   echo "$2" >> "$CALLS"
-elif [[ $1 == automation/render_daily.py ]]; then
+elif [[ $1 == automation/render_weekly.py ]]; then
   touch "briefings/$TEST_DATE-de.html"
-elif [[ $1 == automation/validate_daily.py ]]; then
+elif [[ $1 == automation/validate_weekly.py ]]; then
   test -z "$FAIL_VALIDATION"
 fi''',
         }.items():
             path = self.root / name
             path.write_text("#!/bin/bash\n" + body + "\n")
             path.chmod(0o755)
-        (self.root / "automation/generate_daily.py").write_text("class Codex: pass")
+        (self.root / "automation/generate_weekly.py").write_text("class Codex: pass")
         self.calls = self.root / "calls"
         self.state = self.root / "home" / "runs"
 
     def invoke(self, day, mode="--local", fail=""):
-        return subprocess.run(["bash", "automation/local_daily.sh", mode], cwd=self.root,
+        return subprocess.run(["bash", "automation/local_weekly.sh", mode], cwd=self.root,
                               capture_output=True, text=True,
                               env=dict(os.environ, PATH=f"{self.root}:{os.environ['PATH']}",
                                        BRIEF_STATE_DIR=str(self.state), CALLS=str(self.calls),
@@ -96,13 +96,16 @@ fi''',
         self.git("init", "-q", "-b", "main")
         self.git("add", "automation", "config", ".github", "assets", "briefings", "weekly", "data", "index.html")
         self.git("-c", "user.name=Fixture", "-c", "user.email=test@example.org",
-                 "commit", "-qm", "test: prepare isolated daily source")
+                 "commit", "-qm", "test: prepare isolated weekly source")
+
+    def test_installed_launcher_can_still_open_the_weekly_runner(self):
+        self.assertTrue((ROOT / "automation/local_daily.sh").samefile(ROOT / "automation/local_weekly.sh"))
 
     def test_container_submit_uses_one_fresh_clone_and_preserves_candidate(self):
         self.prepare_remote()
-        with (self.root / "automation/local_daily.sh").open("a") as script:
+        with (self.root / "automation/local_weekly.sh").open("a") as script:
             script.write("\n# Uncommitted host edits must not be used\nexit 42\n")
-        result = self.launcher("bash", "automation/local_daily.sh", "--submit")
+        result = self.launcher("bash", "automation/local_weekly.sh", "--submit")
         self.assertEqual(result.returncode, 0, result.stderr)
         events = [json.loads(line) for line in (self.root / "git-trace.jsonl").read_text().splitlines()]
         self.assertEqual(sum(e.get("name") == "clone" for e in events if e["event"] == "cmd_name"), 1)
